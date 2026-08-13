@@ -48,11 +48,6 @@ yarn-error.log*
 # env — local files hold secrets, never commit (keep .env.example tracked)
 .env
 .env.*
-# …but the templates must be committed — they are the only record of which
-# variable names exist, and preflight checks names rather than values.
-!.env.*.example
-!.env.example
-!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -67,3 +62,11 @@ package-lock.json
 
 # Runtime image uploads (no-storage local fallback)
 /public/uploads/
+.env*
+# …except the templates. These must stay committed: they are the only record
+# of which variable names exist, and preflight checks names, not values.
+# This block has to sit after `.env*` above — in .gitignore the last matching
+# pattern wins, so a negation placed earlier is silently overridden. `vercel
+# link` appended that `.env*` line, which is how the earlier ordering broke.
+!.env.example
+!.env.*.example
