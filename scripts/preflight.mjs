@@ -47,6 +47,24 @@ const remote = run('git', ['remote', 'get-url', 'origin']);
 if (remote.ok) add('pass', 'git-remote', `Remote: ${remote.out.trim()}`);
 else add('warning', 'git-remote', 'No `origin` remote configured');
 
+// A local build can succeed with an ignored source file that never reaches
+// GitHub. That exact failure once left every Git-triggered Vercel deployment
+// unable to resolve the database schema while direct local deploys worked.
+const REQUIRED_TRACKED_FILES = ['src/config/db/schema.ts'];
+const missingTracked = REQUIRED_TRACKED_FILES.filter(
+  (file) => !run('git', ['ls-files', '--error-unmatch', file]).ok
+);
+if (missingTracked.length) {
+  add(
+    'blocker',
+    'required-tracked',
+    `${missingTracked.length} required source file(s) are not tracked`,
+    missingTracked.join('\n       ')
+  );
+} else {
+  add('pass', 'required-tracked', 'Required production source files are tracked');
+}
+
 // --- secrets never enter the repository -----------------------------------
 
 const SECRET_PATTERNS = [
