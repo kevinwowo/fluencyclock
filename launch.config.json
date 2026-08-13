@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "_note": "Same shape as the launch-saas-production skill's manifest. Vercel deployment as that skill assumes, but the rest of the stack differs: TanStack Start rather than Next, Turso rather than Postgres/Prisma, and no auth, payments or object storage — those modules were deleted from the boilerplate and CLAUDE.md forbids restoring them. The Operating Contract and launch states apply verbatim.",
+  "project": {
+    "name": "FluencyClock",
+    "framework": "tanstack-start",
+    "packageManager": "pnpm",
+    "nodeVersion": "22.x"
+  },
+  "launchMode": "content",
+  "modes": {
+    "content": {
+      "description": "Public calculator and content site. No accounts, no payments, no uploads.",
+      "capabilities": [
+        "hosting",
+        "domain",
+        "seo",
+        "analytics",
+        "email",
+        "database"
+      ]
+    }
+  },
+  "repository": {
+    "provider": "github",
+    "owner": "kevinwowo",
+    "name": "fluencyclock",
+    "visibility": "private",
+    "defaultBranch": "main",
+    "remote": "origin",
+    "_todo": "Not created yet. Nothing committed or pushed."
+  },
+  "deployment": {
+    "provider": "vercel",
+    "projectName": "fluencyclock",
+    "productionBranch": "main",
+    "buildCommand": "pnpm build",
+    "installCommand": "pnpm install --frozen-lockfile",
+    "framework": "nitro (auto-detected)",
+    "_note": "Nitro selects its Vercel preset from the VERCEL env var, so no preset flag is needed in the build command. Verified locally with NITRO_PRESET=vercel — output lands in .vercel/output."
+  },
+  "domain": {
+    "apex": "fluencyclock.com",
+    "www": "www.fluencyclock.com",
+    "canonicalHost": "fluencyclock.com",
+    "registrar": null,
+    "_note": "Canonical is the apex. www 301s to it via vercel.json — two hosts serving the same 100 pages is the duplicate-content problem this site already fixed at the /zh level."
+  },
+  "database": {
+    "provider": "neon",
+    "dialect": "postgresql",
+    "driver": "@neondatabase/serverless via drizzle-orm/neon-http",
+    "tables": [
+      "outbound_clicks",
+      "subscribers"
+    ],
+    "migrations": "pnpm db:push",
+    "_note": "Single dialect. The boilerplate's four-driver compatibility proxy, the SQLite/D1 drivers and the schema-template copier are all deleted — see D-012. `outbound_clicks` must never be reset: the validation gates in docs/PRODUCT.md are unanswerable without its history."
+  },
+  "secrets": {
+    "required": [
+      "VITE_APP_URL",
+      "DATABASE_URL"
+    ],
+    "optionalByFeature": {
+      "newsletter": [
+        "RESEND_API_KEY",
+        "RESEND_SENDER_EMAIL"
+      ],
+      "analytics": [
+        "VITE_GOOGLE_ANALYTICS_ID"
+      ],
+      "tipJar": [
+        "VITE_BUYMEACOFFEE_URL"
+      ],
+      "affiliate": [
+        "AFFILIATE_URL_BABBEL",
+        "AFFILIATE_URL_ITALKI",
+        "AFFILIATE_URL_PREPLY",
+        "AFFILIATE_URL_ROCKET_LANGUAGES",
+        "AFFILIATE_URL_PIMSLEUR"
+      ]
+    },
+    "_note": "Names only, never values. Every optional group degrades to absence rather than breakage: no affiliate URL falls back to the merchant's public page, no BMC URL hides the tip block, no analytics id loads no script."
+  },
+  "acceptance": {
+    "pages": 100,
+    "hardChecks": [
+      "no /go/ link on any content, tool or blog page",
+      "exactly one /go/ link per course page",
+      "canonical on every page points at the production host",
+      "no hreflang=zh on a page without a Chinese translation",
+      "no TODO(launch) anywhere in src/",
+      "robots.txt and sitemap.xml reference the production host"
+    ]
+  },
+  "rollback": {
+    "method": "vercel rollback / promote a previous deployment",
+    "_note": "Vercel deployments are immutable, so rollback promotes an earlier build rather than rebuilding. The database is not rolled back: both tables are append-only in practice and no deploy migrates them destructively."
+  }
+}

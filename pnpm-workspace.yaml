@@ -1,0 +1,14 @@
+# pnpm 11 no longer reads the `pnpm` field from package.json — settings live
+# here now. Without an explicit decision per package, pnpm blocks their build
+# scripts and every `pnpm <script>` invocation fails its pre-run dependency
+# check with exit 1.
+#
+# All four are first-party toolchain packages that genuinely need a postinstall
+# step (native binary download or compile): esbuild is the bundler Vite uses,
+# workerd is the Cloudflare Workers runtime, sharp is image processing, msw is
+# the request-mocking library.
+allowBuilds:
+  esbuild: true
+  msw: true
+  sharp: true
+  workerd: true

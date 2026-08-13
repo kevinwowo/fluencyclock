@@ -1,0 +1,155 @@
+import type { ComponentType } from 'react';
+
+import { baseLocale } from '@/paraglide/runtime.js';
+
+/**
+ * Local blog posts written as MDX files in this directory.
+ * File naming: `<slug>.<locale>.mdx` (falls back to the base locale).
+ * Register every local post slug here — it drives loading and the sitemap.
+ *
+ * This module is isomorphic (safe in client bundles).
+ *
+ * The boilerplate's demo posts about ShipAny itself were removed rather than
+ * left on a public homepage. What replaced them has a specific brief, set out
+ * in docs/CONTENT-PLAN.md: each post traces one widely repeated number to its
+ * source, or shows that it has none. Posts that do not do that belong on a
+ * scenario page instead, and posts that restate "how long does X take" would
+ * compete with one.
+ */
+export const BLOG_POST_SLUGS = [
+  'ten-thousand-hours',
+  'fifteen-minutes-a-day',
+  'app-only-ceiling',
+  'fsi-category-confusion',
+  'japanese-vs-chinese-difficulty',
+  'fluent-has-no-definition',
+  'no-ilr-cefr-crosswalk',
+  'writing-system-is-the-small-part',
+  'why-self-study-stalls',
+  'hsk-cefr-dispute',
+  'cefr-levels-explained',
+  'dutch-easiest-and-hardest',
+  'the-free-route',
+  'buy-once-or-subscribe',
+  'fsi-600-hours-misquoted',
+  'listening-is-the-time-sink',
+  'related-language-head-start',
+  'where-this-model-is-wrong',
+  'immersion-how-much-faster',
+  'how-many-words-fluent',
+  'adults-vs-children',
+  'duolingo-34-hours',
+  'hardest-language-lists-disagree',
+  'what-unreachable-means',
+  'two-languages-at-once',
+  'cantonese-is-not-a-dialect',
+  'arabic-which-arabic',
+  'streaks-measure-the-wrong-thing',
+  'plateau-is-the-shape',
+  'what-a-tutor-actually-buys',
+] as const satisfies readonly string[];
+
+export type BlogPostMeta = {
+  title: string;
+  description: string;
+  created_at: string;
+  author_name?: string;
+  author_image?: string;
+  image?: string;
+  /**
+   * Written but not signed off. Drafts render at their own URL so they can be
+   * read and corrected, and are kept out of the index, the sitemap, and the
+   * nav count until a person has checked them.
+   *
+   * This is the review gate CLAUDE.md asks for. These posts trace other
+   * people's sourcing errors, which is precisely the genre where an
+   * unreviewed mistake is most embarrassing — so nothing publishes itself.
+   */
+  draft?: boolean;
+};
+
+type PostModule = {
+  default: ComponentType;
+  meta: BlogPostMeta;
+};
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  description: string;
+  image?: string;
+  /** ISO date string — serializable across loader/server-fn boundaries */
+  createdAt: string;
+  authorName?: string;
+  authorImage?: string;
+  /**
+   * Always 'local'. Kept as a discriminant so a future source (an imported
+   * feed, say) is additive rather than a breaking change.
+   */
+  source: 'local';
+  /** Awaiting human review. Excluded from the index and the sitemap. */
+  draft: boolean;
+};
+
+export type BlogPostDetail = BlogPost;
+
+// Eagerly bundle the local MDX posts (small markdown files), mirroring the
+// static-pages pattern. Keys are absolute from the project root.
+const postModules = import.meta.glob<PostModule>('/src/content/posts/*.mdx', {
+  eager: true,
+});
+
+export function loadLocalPost(
+  slug: string,
+  locale: string
+): PostModule | null {
+  if (!BLOG_POST_SLUGS.includes(slug as (typeof BLOG_POST_SLUGS)[number])) {
+    return null;
+  }
+  return (
+    postModules[`/src/content/posts/${slug}.${locale}.mdx`] ??
+    postModules[`/src/content/posts/${slug}.${baseLocale}.mdx`] ??
+    null
+  );
+}
+
+function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
+  return {
+    slug,
+    title: meta.title,
+    description: meta.description,
+    image: meta.image,
+    draft: meta.draft ?? false,
+    createdAt: new Date(meta.created_at).toISOString(),
+    authorName: meta.author_name,
+    authorImage: meta.author_image,
+    source: 'local',
+  };
+}
+
+/** Reviewed and publishable. What the index, the sitemap and the nav use. */
+export function publishedPosts(locale: string = baseLocale): BlogPost[] {
+  return getLocalPosts(locale).filter((p) => !p.draft);
+}
+
+/** All local posts for a locale, newest first — drafts included. */
+export function getLocalPosts(locale: string): BlogPost[] {
+  return BLOG_POST_SLUGS.map((slug) => ({
+    slug: slug as string,
+    mod: loadLocalPost(slug, locale),
+  }))
+    .filter((m): m is { slug: string; mod: PostModule } => m.mod !== null)
+    .map(({ slug, mod }) => localPostToItem(slug, mod.meta))
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+}
+
+export function formatPostDate(dateIso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
+    year: 'numeric',
+    month: locale === 'zh' ? 'long' : 'short',
+    day: 'numeric',
+  }).format(new Date(dateIso));
+}
