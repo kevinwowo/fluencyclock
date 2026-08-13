@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { envConfigs } from '@/config';
 import { Link } from '@/core/i18n/navigation';
 import { publishedScenarios } from '@/content/scenarios';
-import { AUTHOR } from '@/data/author';
+import { AUTHOR, PUBLISHER } from '@/data/author';
 import { freeMerchants, listMerchants } from '@/data/merchants';
 import { SOURCES } from '@/data/sources';
 import { liveTools } from '@/data/tools';
@@ -20,10 +20,8 @@ import { getLocale } from '@/paraglide/runtime.js';
  * Required by docs/SEO.md for E-E-A-T, but it earns its place regardless: a
  * site that publishes numbers has to say who is publishing them.
  *
- * TODO(content): the author block below is a placeholder written from what is
- * verifiably true of the project. Replace it with the operator's own name and
- * background before launch — an "About" page with no actual person on it is a
- * weaker signal than no page at all, and inventing one is out of the question.
+ * The named author must remain a real, reachable person. Do not add credentials
+ * or expertise that cannot be verified.
  */
 
 /**
@@ -49,11 +47,26 @@ function AboutPage() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: envConfigs.app_name,
-          url: envConfigs.app_url,
-          description:
-            'A free calculator estimating how long a language takes, built on published FSI class-hour data.',
+          '@graph': [
+            {
+              '@type': 'Organization',
+              '@id': `${envConfigs.app_url}${PUBLISHER.id}`,
+              name: PUBLISHER.name,
+              url: envConfigs.app_url,
+              logo: `${envConfigs.app_url}${PUBLISHER.logo}`,
+              founder: { '@id': `${envConfigs.app_url}${AUTHOR.id}` },
+              description:
+                'A free calculator estimating how long a language takes, built on published FSI class-hour data.',
+            },
+            {
+              '@type': 'Person',
+              '@id': `${envConfigs.app_url}${AUTHOR.id}`,
+              name: AUTHOR.name,
+              url: `${envConfigs.app_url}${AUTHOR.url}`,
+              jobTitle: AUTHOR.role,
+              worksFor: { '@id': `${envConfigs.app_url}${PUBLISHER.id}` },
+            },
+          ],
         }}
       />
       <Header />

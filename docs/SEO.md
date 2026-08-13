@@ -87,7 +87,7 @@ AIO 让信息型查询首位 CTR 降约 58%。场景页会被吃掉一部分流�
 
 ## Core Web Vitals
 
-- 场景页预渲染（Nitro prerender），零客户端 JS
+- 公开内容页由 Nitro 在构建时预渲染；交互工具只加载实际需要的客户端 JS
 - 计算器是唯一允许重 JS 的区域
 - 图片全部 WebP + 显式 width/height
 - 字体 `font-display: swap`，只加载用到的字重

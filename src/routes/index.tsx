@@ -9,7 +9,7 @@ import { CTA } from "@/blocks/cta";
 import { Footer } from "@/blocks/footer";
 import { JsonLd, websiteSchema } from "@/components/seo/json-ld";
 import { envConfigs } from "@/config";
-import { AUTHOR } from "@/data/author";
+import { AUTHOR, PUBLISHER } from "@/data/author";
 import { absoluteUrl, alternateLinks, asLocale, ogImageUrl, canonicalUrl } from "@/lib/urls";
 import { m } from "@/paraglide/messages.js";
 import { getLocale, locales } from "@/paraglide/runtime.js";
@@ -30,6 +30,11 @@ function HomePage() {
           url: envConfigs.app_url,
           authorName: AUTHOR.name,
           authorUrl: `${envConfigs.app_url}${AUTHOR.url}`,
+          authorId: `${envConfigs.app_url}${AUTHOR.id}`,
+          publisherName: PUBLISHER.name,
+          publisherUrl: envConfigs.app_url,
+          publisherId: `${envConfigs.app_url}${PUBLISHER.id}`,
+          inLanguage: locale,
         })}
       />
       <Header />

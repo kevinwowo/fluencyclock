@@ -1,5 +1,8 @@
 # 技术架构
 
+> 当前生产环境是 **Vercel + Neon Postgres**。下方提到的 Cloudflare/D1
+> 是最初模板记录，不再是本项目的生产部署目标。
+
 ## 底座
 
 **ShipAny TanStack 版**（`shipany-tanstack-main`）。
@@ -9,11 +12,11 @@
 | 框架 | TanStack Start 1.168 + TanStack Router 1.170 |
 | 构建 | Vite 8 + Nitro 3 |
 | UI | React 19 + Tailwind 4 + shadcn + base-ui |
-| DB | Drizzle ORM（D1 / SQLite / Postgres / MySQL 可切） |
+| DB | Drizzle ORM + Neon Postgres |
 | i18n | Paraglide (inlang) — en 不带前缀，zh 在 `/zh` |
 | 内容 | `@mdx-js/rollup` + `import.meta.glob` eager |
 | 邮件 | Resend |
-| 部署 | **Cloudflare Workers + D1**（`pnpm cf:deploy`），托管成本 ≈ $0 |
+| 部署 | **Vercel + Neon Postgres** |
 
 选它的理由：用户已发过 2 个 ShipAny 站；用户优先级明确「框架排最后」。TanStack Start 比 Next.js 新，但 SSR 出的是完整 HTML + meta，Google 不关心框架，SEO 风险接近零。
 
@@ -33,11 +36,10 @@ MDX 管线是关键 — 双语内容 + sitemap 自动收录已打通，不需要
 
 ## 必须补的四样
 
-### 1. Nitro 预渲染
+### 1. Nitro 预渲染（已完成）
 
-`vite.config.ts` 无 prerender 配置，全部 SSR on-demand。场景页是纯静态内容，应预渲染。
-
-加 Nitro `prerender.routes`，把 `/how-long-to-learn/*`、`/how-we-test`、`/compare/*` 静态化。
+Nitro 从首页及各内容 hub 爬取已审核的公开页面并在构建时生成静态 HTML。
+`/api`、`/go`、`/results`、`/unsubscribe` 保持动态，不参与预渲染。
 
 ### 2. JSON-LD
 

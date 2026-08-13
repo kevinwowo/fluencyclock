@@ -11,6 +11,8 @@
  * is worse than a thin one.
  */
 export const AUTHOR = {
+  /** Stable entity identifier used across WebSite, Article and About schema. */
+  id: '/about#kevin-fan',
   name: 'Kevin Fan',
   /** Rendered as the byline on articles. */
   role: 'Built and maintains FluencyClock',
@@ -40,4 +42,11 @@ export const AUTHOR = {
    * deadlines that start when the message is sent, not when it is read.
    */
   email: 'kevin.fan@large.net',
+} as const;
+
+export const PUBLISHER = {
+  name: 'FluencyClock',
+  id: '/#organization',
+  url: '/',
+  logo: '/logo.png',
 } as const;

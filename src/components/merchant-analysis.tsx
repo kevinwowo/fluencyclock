@@ -1,4 +1,5 @@
 import { Link } from '@/core/i18n/navigation';
+import { LanguagePageLink } from '@/components/language-page-link';
 import {
   ONE_OFF_AMORTISATION_MONTHS,
   describePrice,
@@ -100,12 +101,11 @@ export function MerchantAnalysis({ merchant }: { merchant: Merchant }) {
                   className="border-b border-border last:border-0"
                 >
                   <td className="py-3 pr-4">
-                    <Link
-                      href={`/how-long-to-learn/${r.language.code}`}
+                    <LanguagePageLink
+                      code={r.language.code}
+                      name={r.language.name}
                       className="underline underline-offset-4"
-                    >
-                      {r.language.name}
-                    </Link>
+                    />
                   </td>
                   <td className="py-3 pr-4 tabular-nums">
                     {r.hours.toLocaleString()}

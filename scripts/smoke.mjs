@@ -9,7 +9,7 @@
 // at the wrong host, an affiliate link on a page that must not have one, a
 // Chinese alternate on a page with no Chinese.
 
-import { argv, exit } from 'node:process';
+import { argv } from 'node:process';
 
 const arg = (name, fallback) => {
   const hit = argv.find((a) => a.startsWith(`--${name}=`));
@@ -19,7 +19,8 @@ const base = (arg('base-url') ?? '').replace(/\/$/, '');
 const strict = argv.includes('--strict');
 if (!base) {
   console.error('Usage: node scripts/smoke.mjs --base-url=https://example.com [--strict]');
-  exit(2);
+  process.exitCode = 2;
+  throw new Error('missing --base-url');
 }
 
 const checks = [];
@@ -47,7 +48,7 @@ try {
         offHost.length ? `${offHost.length} point at another host, e.g. ${offHost[0]}` : undefined);
 
     const paths = locs.map((l) => l.replace(/^https?:\/\/[^/]+/, ''));
-    let affiliateLeaks = 0, badCanonical = 0, falseAlternate = 0, notOk = 0, noCard = 0;
+    let affiliateLeaks = 0, badCanonical = 0, falseAlternate = 0, badTranslated = 0, notOk = 0, noCard = 0;
 
     for (const path of paths) {
       const page = await get(path);
@@ -61,9 +62,22 @@ try {
       const canonical = html.match(/rel="canonical"[^>]*href="([^"]+)"/)?.[1];
       if (!canonical || !canonical.startsWith(base)) { badCanonical++; add('fail', `${path} canonical is ${canonical ?? 'missing'}`); }
 
-      if (!TRANSLATED.has(path) && /hrefLang="zh"|hreflang="zh"/.test(html)) {
+      const sourcePath = path === '/zh' ? '/' : path.replace(/^\/zh/, '');
+      if (!TRANSLATED.has(sourcePath) && /hrefLang="zh"|hreflang="zh"/.test(html)) {
         falseAlternate++;
         add('fail', `${path} declares a Chinese alternate it does not have`);
+      }
+      if (path.startsWith('/zh') && !TRANSLATED.has(sourcePath)) {
+        badTranslated++;
+        add('fail', `${path} is listed as Chinese but has no translated content`);
+      }
+      if (TRANSLATED.has(sourcePath)) {
+        const hasEn = /hrefLang="en"|hreflang="en"/.test(html);
+        const hasZh = /hrefLang="zh"|hreflang="zh"/.test(html);
+        if (!hasEn || !hasZh) {
+          badTranslated++;
+          add('fail', `${path} is missing reciprocal en/zh alternates`);
+        }
       }
 
       if (!/property="og:image"/.test(html)) { noCard++; add('fail', `${path} has no og:image`); }
@@ -72,6 +86,7 @@ try {
     if (!affiliateLeaks) add('pass', 'Affiliate boundary intact across every page');
     if (!badCanonical) add('pass', `Every canonical points at ${base}`);
     if (!falseAlternate) add('pass', 'No page claims a translation it does not have');
+    if (!badTranslated) add('pass', 'Translated pages have reciprocal en/zh alternates');
     if (!noCard) add('pass', 'Every page has a social card');
     if (!notOk) add('pass', `All ${paths.length} pages returned 200`);
   }
@@ -105,4 +120,4 @@ for (const c of checks) {
   if (c.detail) console.log(`       ${c.detail}`);
 }
 console.log(`\n${totals.pass ?? 0} pass / ${totals.fail ?? 0} fail`);
-exit((totals.fail ?? 0) > 0 ? 1 : 0);
+process.exitCode = (totals.fail ?? 0) > 0 ? 1 : 0;

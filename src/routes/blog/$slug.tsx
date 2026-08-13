@@ -8,9 +8,9 @@ import { mdxComponents } from '@/components/mdx-components';
 import { JsonLd, articleSchema, breadcrumbSchema } from '@/components/seo/json-ld';
 import { Sources } from '@/components/sources';
 import { envConfigs } from '@/config';
-import { AUTHOR } from '@/data/author';
+import { AUTHOR, PUBLISHER } from '@/data/author';
 import { relatedPosts } from '@/content/posts/related';
-import { postSourceIds } from '@/data/sources';
+import { listSources, postSourceIds } from '@/data/sources';
 import { absoluteUrl, ogImageUrl, canonicalUrl } from '@/lib/urls';
 import { formatPostDate, loadLocalPost } from '@/content/posts';
 import { getBlogPostFn } from '@/content/posts/server';
@@ -83,8 +83,14 @@ function BlogPostPage() {
           dateModified: post.createdAt,
           authorName: post.authorName ?? AUTHOR.name,
           authorUrl: `${envConfigs.app_url}${AUTHOR.url}`,
+          authorId: `${envConfigs.app_url}${AUTHOR.id}`,
           image: post.image ? `${envConfigs.app_url}${post.image}` : undefined,
-          publisherName: envConfigs.app_name,
+          publisherName: PUBLISHER.name,
+          publisherUrl: envConfigs.app_url,
+          publisherId: `${envConfigs.app_url}${PUBLISHER.id}`,
+          publisherLogo: `${envConfigs.app_url}${PUBLISHER.logo}`,
+          inLanguage: locale,
+          citations: listSources(sourceIds).map((source) => source.url),
         })}
       />
       <JsonLd

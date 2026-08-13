@@ -75,8 +75,56 @@ export default defineConfig({
     }),
     tanstackStart({
       srcDirectory: 'src',
+      router: {
+        routeFileIgnorePattern: '\\.test\\.',
+      },
+      pages: [
+        { path: '/' },
+        { path: '/zh' },
+        { path: '/zh/privacy-policy' },
+        { path: '/zh/terms-of-service' },
+        { path: '/calculator' },
+        { path: '/how-we-test' },
+        { path: '/how-long-to-learn' },
+        { path: '/blog' },
+        { path: '/courses' },
+        { path: '/compare' },
+        { path: '/tools' },
+      ],
+      // TanStack Start owns the application route graph. Its prerenderer can
+      // therefore render these pages correctly; Nitro's lower-level crawler
+      // runs before Start routes are registered and sees only 404s.
+      prerender: {
+        enabled: true,
+        autoStaticPathsDiscovery: false,
+        crawlLinks: true,
+        failOnError: true,
+        concurrency: 4,
+        filter: ({ path }) => {
+          const pathname = path.split('?')[0];
+          if (/^\/(?:api|go|results|unsubscribe)(?:\/|$)/.test(pathname)) {
+            return false;
+          }
+          if (path.includes('?')) return false;
+          if (
+            pathname.startsWith('/zh/') &&
+            !['/zh/privacy-policy', '/zh/terms-of-service'].includes(pathname)
+          ) {
+            return false;
+          }
+          return true;
+        },
+      },
+      sitemap: { enabled: false },
     }),
     viteReact(),
-    nitro(),
+    nitro({
+      routeRules: {
+        '/api/**': { prerender: false },
+        '/go/**': { prerender: false },
+        '/results': { prerender: false },
+        '/unsubscribe': { prerender: false },
+      },
+    }),
   ],
 });

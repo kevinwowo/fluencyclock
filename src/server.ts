@@ -1,6 +1,7 @@
 import handler from '@tanstack/react-start/server-entry';
 
 import { paraglideMiddleware } from './paraglide/server.js';
+import { untranslatedLocaleRedirect } from './lib/locale-redirect';
 
 // On Cloudflare Workers, stash the binding env (D1, ASSETS, …) on globalThis
 // so synchronous code paths (e.g. the db() singleton with DATABASE_PROVIDER=d1)
@@ -27,6 +28,8 @@ function ensureCloudflareEnv(): Promise<void> {
 // getLocale() resolves per-request (AsyncLocalStorage) during SSR.
 export default {
   async fetch(req: Request): Promise<Response> {
+    const localeRedirect = untranslatedLocaleRedirect(req);
+    if (localeRedirect) return localeRedirect;
     await ensureCloudflareEnv();
     return paraglideMiddleware(req, () => handler.fetch(req));
   },

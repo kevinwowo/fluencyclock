@@ -96,8 +96,14 @@ export function articleSchema(opts: {
   dateModified: string;
   authorName: string;
   authorUrl: string;
+  authorId: string;
   image?: string;
   publisherName: string;
+  publisherUrl: string;
+  publisherId: string;
+  publisherLogo: string;
+  inLanguage: string;
+  citations?: string[];
 }) {
   return {
     '@context': 'https://schema.org',
@@ -108,12 +114,21 @@ export function articleSchema(opts: {
     mainEntityOfPage: { '@type': 'WebPage', '@id': opts.url },
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
+    inLanguage: opts.inLanguage,
     author: {
       '@type': 'Person',
+      '@id': opts.authorId,
       name: opts.authorName,
       url: opts.authorUrl,
     },
-    publisher: { '@type': 'Organization', name: opts.publisherName },
+    publisher: {
+      '@type': 'Organization',
+      '@id': opts.publisherId,
+      name: opts.publisherName,
+      url: opts.publisherUrl,
+      logo: { '@type': 'ImageObject', url: opts.publisherLogo },
+    },
+    ...(opts.citations?.length ? { citation: opts.citations } : {}),
     ...(opts.image ? { image: opts.image } : {}),
   };
 }
@@ -132,6 +147,11 @@ export function websiteSchema(opts: {
   url: string;
   authorName: string;
   authorUrl: string;
+  authorId: string;
+  publisherName: string;
+  publisherUrl: string;
+  publisherId: string;
+  inLanguage: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -139,16 +159,18 @@ export function websiteSchema(opts: {
     name: opts.name,
     description: opts.description,
     url: opts.url,
-    inLanguage: 'en',
+    inLanguage: opts.inLanguage,
     author: {
       '@type': 'Person',
+      '@id': opts.authorId,
       name: opts.authorName,
       url: opts.authorUrl,
     },
     publisher: {
-      '@type': 'Person',
-      name: opts.authorName,
-      url: opts.authorUrl,
+      '@type': 'Organization',
+      '@id': opts.publisherId,
+      name: opts.publisherName,
+      url: opts.publisherUrl,
     },
   };
 }

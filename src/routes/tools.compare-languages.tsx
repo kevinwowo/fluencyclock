@@ -12,6 +12,7 @@ import {
   toolHead,
 } from '@/components/tool-shell';
 import { Link } from '@/core/i18n/navigation';
+import { LanguagePageLink } from '@/components/language-page-link';
 import {
   DISPLAY_CATEGORY_LABELS,
   estimate,
@@ -41,12 +42,11 @@ function Row({ e, cheapest }: { e: Estimate; cheapest: number }) {
   return (
     <tr className="border-b border-border last:border-0">
       <td className="py-3 pr-4">
-        <Link
-          href={`/how-long-to-learn/${e.language.code}`}
+        <LanguagePageLink
+          code={e.language.code}
+          name={e.language.name}
           className="font-medium underline underline-offset-4"
-        >
-          {e.language.name}
-        </Link>
+        />
       </td>
       <td className="py-3 pr-4 tabular-nums">
         {e.totalHours.toLocaleString()}

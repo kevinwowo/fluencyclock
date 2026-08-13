@@ -112,10 +112,10 @@ export const SOURCES: Record<string, Source> = {
     id: 'actflGuidelines',
     title: 'ACTFL Proficiency Guidelines',
     publisher: 'American Council on the Teaching of Foreign Languages',
-    url: 'https://www.actfl.org/educator-resources/actfl-proficiency-guidelines',
+    url: 'https://www.actfl.org/proficiency-guidelines-overview',
     supports:
       'The proficiency scale ASL is assessed on. Like CEFR and unlike FSI, it describes what a learner can do and deliberately makes no claim about how long getting there takes.',
-    verifiedAt: '2026-08-08',
+    verifiedAt: '2026-08-13',
   },
   handspeakLevels: {
     id: 'handspeakLevels',
@@ -124,7 +124,8 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.handspeak.com/learn/204/',
     supports:
       'That the level of an ASL course does not indicate a signer\'s proficiency, because course hours and content vary between institutions — which is precisely why no single hour figure for ASL can be sourced.',
-    verifiedAt: '2026-08-08',
+    verifiedAt: '2026-08-13',
+    botBlocked: true,
   },
   ericsson1993: {
     id: 'ericsson1993',

@@ -1,4 +1,5 @@
 import { Link } from '@/core/i18n/navigation';
+import { LanguagePageLink } from '@/components/language-page-link';
 import { describePrice, type Merchant } from '@/data/merchants';
 import { cefrRank, estimate, getMethodProfile } from '@/lib/fsi';
 
@@ -98,12 +99,11 @@ export function ComparisonAnalysis({ a, b }: { a: Merchant; b: Merchant }) {
                     className="border-b border-border last:border-0"
                   >
                     <td className="py-3 pr-4">
-                      <Link
-                        href={`/how-long-to-learn/${r.code}`}
+                      <LanguagePageLink
+                        code={r.code}
+                        name={r.name}
                         className="underline underline-offset-4"
-                      >
-                        {r.name}
-                      </Link>
+                      />
                     </td>
                     <td className="py-3 pr-4 tabular-nums">
                       {r.a.totalHours.toLocaleString()} h

@@ -14,8 +14,8 @@ import {
 import { MethodChart } from '@/components/method-chart';
 import { CourseOptions } from '@/components/course-options';
 import { Sources } from '@/components/sources';
-import { AUTHOR } from '@/data/author';
-import { BASELINE_SOURCE_IDS, noBaselineSourceIds } from '@/data/sources';
+import { AUTHOR, PUBLISHER } from '@/data/author';
+import { BASELINE_SOURCE_IDS, listSources, noBaselineSourceIds } from '@/data/sources';
 import { envConfigs } from '@/config';
 import { absoluteUrl, ogImageUrl, canonicalUrl } from '@/lib/urls';
 import { SCENARIO_SLUGS, loadScenario } from '@/content/scenarios';
@@ -62,6 +62,7 @@ function ScenarioPage() {
   const labels = language
     ? DISPLAY_CATEGORY_LABELS[language.tier]
     : null;
+  const sourceIds = language ? BASELINE_SOURCE_IDS : noBaselineSourceIds(meta.slug);
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -75,8 +76,14 @@ function ScenarioPage() {
           dateModified: meta.updated_at,
           authorName: AUTHOR.name,
           authorUrl: `${envConfigs.app_url}${AUTHOR.url}`,
+          authorId: `${envConfigs.app_url}${AUTHOR.id}`,
           image: ogImageUrl(meta.ogImage),
-          publisherName: envConfigs.app_name,
+          publisherName: PUBLISHER.name,
+          publisherUrl: envConfigs.app_url,
+          publisherId: `${envConfigs.app_url}${PUBLISHER.id}`,
+          publisherLogo: `${envConfigs.app_url}${PUBLISHER.logo}`,
+          inLanguage: locale,
+          citations: listSources(sourceIds).map((source) => source.url),
         })}
       />
       <JsonLd
@@ -210,7 +217,7 @@ function ScenarioPage() {
               Citing FSI there would be worse than citing nothing — it would
               imply a figure that does not exist. */}
           <Sources
-            ids={language ? BASELINE_SOURCE_IDS : noBaselineSourceIds(meta.slug)}
+            ids={sourceIds}
             intro={
               language
                 ? 'Where the baseline figure on this page comes from. Everything applied on top of it is our own estimate.'

@@ -3,8 +3,8 @@ import { m } from "@/paraglide/messages.js";
 import type { ComponentType } from 'react';
 
 import { envConfigs } from '@/config';
-import { ogImageUrl } from '@/lib/urls';
-import { baseLocale, getLocale, localizeUrl } from '@/paraglide/runtime.js';
+import { alternateLinks, canonicalUrl, ogImageUrl } from '@/lib/urls';
+import { baseLocale, getLocale } from '@/paraglide/runtime.js';
 
 type PageMeta = {
   title: string;
@@ -48,9 +48,7 @@ export function staticPageRouteOptions(slug: string) {
     head: ({ loaderData }: { loaderData?: LoaderData }) => {
       if (!loaderData) return {};
       const { meta, locale } = loaderData;
-      const canonical = localizeUrl(`${envConfigs.app_url}/${slug}`, {
-        locale: locale as ReturnType<typeof getLocale>,
-      }).href;
+      const canonical = canonicalUrl(`/${slug}`, locale);
       // These carried a bare title with no site name and no OG tags, unlike
       // every other page type. A legal page is rarely a landing page and it
       // is frequently the one a cautious reader checks first.
@@ -66,7 +64,15 @@ export function staticPageRouteOptions(slug: string) {
           { property: 'og:image', content: ogImageUrl() },
           { name: 'twitter:card', content: 'summary_large_image' },
         ],
-        links: [{ rel: 'canonical', href: canonical }],
+        links: [
+          { rel: 'canonical', href: canonical },
+          ...alternateLinks(`/${slug}`),
+          {
+            rel: 'alternate',
+            hrefLang: 'x-default',
+            href: canonicalUrl(`/${slug}`, baseLocale),
+          },
+        ],
       };
     },
     component: StaticPage,

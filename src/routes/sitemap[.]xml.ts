@@ -7,6 +7,7 @@ import { listComparisons } from '@/data/comparisons';
 import { listMerchants } from '@/data/merchants';
 import { liveTools, toolHref } from '@/data/tools';
 import { baseLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
+import { hasTranslation } from '@/lib/urls';
 
 /**
  * Indexable fixed paths.
@@ -51,17 +52,21 @@ function urlFor(path: string, locale: string): string {
   }).href;
 }
 
-function entryXml(e: Entry): string {
-  const alternates = locales
-    .map(
-      (loc) =>
-        `    <xhtml:link rel="alternate" hreflang="${loc}" href="${urlFor(e.path, loc)}"/>`
-    )
-    .join('\n');
+function entryXml(e: Entry, locale: (typeof locales)[number]): string {
+  const translated = locales.filter((loc) => hasTranslation(e.path || '/', loc));
+  const alternates = translated.length > 1
+    ? [
+        ...translated.map(
+          (loc) =>
+            `    <xhtml:link rel="alternate" hreflang="${loc}" href="${urlFor(e.path, loc)}"/>`
+        ),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(e.path, baseLocale)}"/>`,
+      ].join('\n')
+    : '';
   return [
     '  <url>',
-    `    <loc>${urlFor(e.path, baseLocale)}</loc>`,
-    alternates,
+    `    <loc>${urlFor(e.path, locale)}</loc>`,
+    alternates || null,
     e.lastModified ? `    <lastmod>${e.lastModified}</lastmod>` : null,
     `    <changefreq>${e.changeFrequency}</changefreq>`,
     `    <priority>${e.priority}</priority>`,
@@ -71,66 +76,71 @@ function entryXml(e: Entry): string {
     .join('\n');
 }
 
+export function sitemapEntries(): Entry[] {
+  const entries: Entry[] = STATIC_PATHS.map((path) => ({
+    path,
+    changeFrequency: path === '/blog' ? 'daily' : 'weekly',
+    priority: path === '' ? 1 : 0.8,
+  }));
+
+  for (const post of publishedPosts(baseLocale)) {
+    entries.push({
+      path: `/blog/${post.slug}`,
+      lastModified: post.createdAt,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    });
+  }
+
+  for (const scenario of publishedScenarios(baseLocale)) {
+    entries.push({
+      path: `/how-long-to-learn/${scenario.slug}`,
+      lastModified: scenario.updated_at,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    });
+  }
+
+  for (const merchant of listMerchants()) {
+    entries.push({
+      path: `/courses/${merchant.slug}`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    });
+  }
+
+  for (const comparison of listComparisons()) {
+    entries.push({
+      path: `/compare/${comparison.slug}`,
+      lastModified: comparison.updated_at,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    });
+  }
+
+  return entries;
+}
+
+export function buildSitemapXml(): string {
+  const urls = sitemapEntries().flatMap((entry) =>
+    locales
+      .filter((locale) => hasTranslation(entry.path || '/', locale))
+      .map((locale) => entryXml(entry, locale))
+  );
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
       GET: async () => {
-        const entries: Entry[] = STATIC_PATHS.map((path) => ({
-          path,
-          changeFrequency: path === '/blog' ? 'daily' : 'weekly',
-          priority: path === '' ? 1 : 0.8,
-        }));
-
-        // Posts are MDX files in git — no database branch to fall back to.
-        for (const post of publishedPosts(baseLocale)) {
-          entries.push({
-            path: `/blog/${post.slug}`,
-            lastModified: post.createdAt,
-            changeFrequency: 'monthly',
-            priority: 0.6,
-          });
-        }
-
-        // Scenario pages — the entry points that carry search volume.
-        // Drafts are excluded: content ships after a human has read it.
-        for (const scenario of publishedScenarios(baseLocale)) {
-          entries.push({
-            path: `/how-long-to-learn/${scenario.slug}`,
-            lastModified: scenario.updated_at,
-            changeFrequency: 'monthly',
-            priority: 0.9,
-          });
-        }
-
-        // Merchant pages, generated from the registry rather than hardcoded so
-        // adding a merchant cannot silently leave it out of the sitemap.
-        for (const merchant of listMerchants()) {
-          entries.push({
-            path: `/courses/${merchant.slug}`,
-            changeFrequency: 'monthly',
-            priority: 0.7,
-          });
-        }
-
-        // Curated comparisons — a short hand-written list, not every pair.
-        for (const comparison of listComparisons()) {
-          entries.push({
-            path: `/compare/${comparison.slug}`,
-            lastModified: comparison.updated_at,
-            changeFrequency: 'monthly',
-            priority: 0.8,
-          });
-        }
-
-        const xml = [
-          '<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-          ...entries.map(entryXml),
-          '</urlset>',
-          '',
-        ].join('\n');
-
-        return new Response(xml, {
+        return new Response(buildSitemapXml(), {
           headers: { 'Content-Type': 'application/xml' },
         });
       },
