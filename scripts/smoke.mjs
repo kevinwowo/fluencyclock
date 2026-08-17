@@ -109,6 +109,26 @@ try {
   if (go.status === 302 || go.status === 301) add('pass', `/go/babbel redirects (${go.status})`);
   else add('fail', `/go/babbel returned ${go.status}, expected a redirect`);
 
+  // The calculator fingerprint has to survive /results → /courses → /go, or
+  // outbound_clicks.profile is empty and the validation gate in
+  // docs/PRODUCT.md ("conversions came from at least two query clusters")
+  // cannot be evaluated.
+  //
+  // This is checked here rather than in a unit test because the way it broke
+  // was a build setting, not code: prerendering /courses/* baked the HTML at
+  // build time, when no request and no `?p=` exist. Every unit test stayed
+  // green — they assert the link exists and that content pages carry no /go,
+  // both of which remained true. Only a request to the deployed site with a
+  // fingerprint on it can tell the difference.
+  const probe = 'smoke-probe-1';
+  const course = await get(`/courses/babbel?p=${probe}`);
+  const goHref = course.body.match(/href="(\/go\/babbel[^"]*)"/)?.[1] ?? '';
+  if (course.status !== 200) add('fail', `/courses/babbel returned ${course.status}`);
+  else if (!goHref) add('fail', '/courses/babbel has no /go link at all');
+  else if (goHref.includes(`p=${probe}`)) add('pass', 'Calculator fingerprint survives into the /go link');
+  else add('fail', 'The calculator fingerprint is dropped on the course page',
+           `Got ${goHref} — expected it to carry p=${probe}. Most likely /courses/* is being prerendered; it must be server-rendered.`);
+
 } catch (error) {
   add('fail', 'Smoke run aborted', String(error));
 }

@@ -105,6 +105,23 @@ export default defineConfig({
           if (/^\/(?:api|go|results|unsubscribe)(?:\/|$)/.test(pathname)) {
             return false;
           }
+          // /courses/* must stay server-rendered.
+          //
+          // These pages forward the calculator fingerprint from /results into
+          // the /go link. Prerendering bakes the HTML at build time, when no
+          // request and therefore no `?p=` exists, so every visitor arriving
+          // with a fingerprint got a link without one — the chain that
+          // CLAUDE.md requires end to end went dead the moment prerendering
+          // was switched on, silently and with every test still green.
+          //
+          // Without that fingerprint `outbound_clicks.profile` is empty, and
+          // the validation gate in docs/PRODUCT.md — "conversions came from
+          // at least two query clusters" — cannot be evaluated at all.
+          //
+          // Seven merchant pages rendered per request against ninety-six
+          // still static is the right trade: these are the only pages where
+          // the answer depends on who is asking.
+          if (/^\/courses\/[^/]+$/.test(pathname)) return false;
           if (path.includes('?')) return false;
           if (
             pathname.startsWith('/zh/') &&
@@ -123,6 +140,7 @@ export default defineConfig({
         '/api/**': { prerender: false },
         '/go/**': { prerender: false },
         '/results': { prerender: false },
+        '/courses/**': { prerender: false },
         '/unsubscribe': { prerender: false },
       },
     }),
