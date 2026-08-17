@@ -96,3 +96,11 @@ describe('every page route sets its own head', () => {
     }
   });
 });
+
+describe('site ownership', () => {
+  it('keeps the Google Search Console verification tag in the root head', () => {
+    const root = read('src/routes/__root.tsx');
+    expect(root).toContain("name: 'google-site-verification'");
+    expect(root).toMatch(/content: '[A-Za-z0-9_-]{20,}'/);
+  });
+});

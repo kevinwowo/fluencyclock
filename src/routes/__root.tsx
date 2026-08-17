@@ -41,6 +41,12 @@ export const Route = createRootRoute({
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        // Google Search Console URL-prefix ownership. This token is designed
+        // to be public and must remain in the page after verification.
+        {
+          name: 'google-site-verification',
+          content: 'OOcODWIGsOUoDuD8inAOnJrGw6TVlrP-Gp5GAQ1ELIs',
+        },
         { title: envConfigs.app_name },
         { name: 'description', content: envConfigs.app_description },
         // Social card defaults. Individual routes override title/description
