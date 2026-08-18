@@ -119,6 +119,13 @@ function RootDocument({ children }: { children: ReactNode }) {
     <html lang={getLocale()} suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* Impact verifies publisher ownership by looking for this exact
+            public meta tag on the homepage. Its verifier expects `value`
+            rather than the usual `content` attribute. */}
+        <meta
+          name="impact-site-verification"
+          {...{ value: 'a23233e0-27e6-406d-9ba9-999ffc456a48' }}
+        />
       </head>
       <body className="font-sans antialiased">
         {children}

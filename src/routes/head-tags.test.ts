@@ -103,4 +103,10 @@ describe('site ownership', () => {
     expect(root).toContain("name: 'google-site-verification'");
     expect(root).toMatch(/content: '[A-Za-z0-9_-]{20,}'/);
   });
+
+  it('keeps the Impact publisher verification tag in the root head', () => {
+    const root = read('src/routes/__root.tsx');
+    expect(root).toContain('name="impact-site-verification"');
+    expect(root).toMatch(/value: '[a-f0-9-]{36}'/);
+  });
 });
