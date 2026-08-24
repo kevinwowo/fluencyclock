@@ -109,4 +109,23 @@ describe('site ownership', () => {
     expect(root).toContain('name="impact-site-verification"');
     expect(root).toMatch(/value: '[a-f0-9-]{36}'/);
   });
+
+  it('keeps the validated AdSense connection script in the root head', () => {
+    const root = read('src/routes/__root.tsx');
+    const script = read('src/components/adsense/adsense-script.tsx');
+
+    expect(root).toContain('<AdSenseScript clientId={adsenseClientId} />');
+    expect(root.indexOf('<AdSenseScript')).toBeLessThan(
+      root.indexOf('</head>')
+    );
+    expect(script).toContain('pagead2.googlesyndication.com/pagead/js');
+    expect(script).toContain('crossOrigin="anonymous"');
+    expect(script).toContain('async');
+  });
+
+  it('publishes the authorized Google seller at the site root', () => {
+    expect(read('public/ads.txt').trim()).toBe(
+      'google.com, pub-7648360268202626, DIRECT, f08c47fec0942fa0'
+    );
+  });
 });

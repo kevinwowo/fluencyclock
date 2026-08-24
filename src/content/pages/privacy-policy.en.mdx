@@ -2,15 +2,15 @@ export const meta = {
   title: 'Privacy Policy',
   description:
     'What this site stores, what it does not, and how the affiliate links work. Short, because there is not much.',
-  updated_at: '2026-08-11',
+  updated_at: '2026-08-24',
 };
 
 {/*
   Rewritten 2026-08-08 from the boilerplate template, which described a SaaS
   with accounts, payments and billing — none of which exist here — and did not
   mention the two things that do happen: outbound click logging and the mailing
-  list. Every claim below matches src/config/db/schema.ts and the live cookie
-  state, and must be re-checked against them if either changes.
+  list. Every claim below matches src/config/db/schema.ts and the advertising
+  implementation, and must be re-checked against them if either changes.
 
 */}
 
@@ -20,10 +20,10 @@ This page says what is actually stored. It is short because the answer is short.
 
 ## What this site does not do
 
-- **No accounts.** There is no sign-up, no password, no login. Nothing on this site is personalised to you.
+- **No accounts.** There is no sign-up, no password, no login, and FluencyClock does not build an account profile about you.
 - **No payments reach us.** Nothing is sold here. There is a voluntary tip link to Buy Me a Coffee, which is a separate company: they hold the account, take the payment and see the payer's details. No card information ever touches this site, and we are told a name and an amount at most.
-- **No analytics or advertising trackers.** No Google Analytics, no Meta pixel, no ad network, no session recording.
-- **No IP addresses are stored.** See below for what is stored instead.
+- **No session recording or social-media pixel.** FluencyClock does not run session-replay tools or a Meta pixel. Google AdSense is described separately below.
+- **No IP addresses are stored in FluencyClock's database.** Google and its advertising partners may process an IP address while serving or measuring ads; see below.
 
 ## What is stored
 
@@ -37,14 +37,22 @@ Why keep this at all: the whole site rests on a claim that its recommendations a
 
 If you unsubscribe, the row is kept with an unsubscribed flag rather than deleted. That is on purpose: a deleted row can be re-added by a later import and you would be mailed again. The flag makes that impossible. If you would rather the record were erased entirely, ask and it will be.
 
+## Advertising and Google AdSense
+
+FluencyClock uses Google AdSense to connect this site to Google's advertising services. Google and its advertising partners may use cookies, IP addresses, browser or device identifiers, web beacons and similar technologies to serve, secure and measure ads. Depending on your location, consent choices and Google settings, those ads may be personalised, non-personalised or limited.
+
+For visitors in the European Economic Area, the United Kingdom and Switzerland, a Google-certified consent platform is used to ask for the choices required before advertising cookies or personalised ads are used. You can revisit those choices through the privacy controls shown on the site. You can also manage how Google personalises ads at [Google's Ads Settings](https://adssettings.google.com/).
+
+Google explains how it handles information from sites that use its services on its [Business Data Responsibility page](https://business.safety.google/privacy/). FluencyClock does not receive the identity, IP address, browser identifier or browsing history that Google and its partners may process for advertising.
+
 ## Cookies and browser storage
 
-Two things, both set by your own use of the site and neither used for tracking:
+FluencyClock itself uses two preference values, neither for cross-site tracking:
 
 - `PARAGLIDE_LOCALE` — a cookie remembering whether you are reading in English or Chinese.
 - `theme` — a local-storage entry remembering light or dark mode.
 
-That is the complete list. No third-party scripts run on these pages.
+When AdSense is enabled, Google and its advertising partners may also set or read advertising and measurement cookies on Google or DoubleClick domains. The exact names and lifetimes can vary by location, consent choice, browser and advertising vendor, so a fixed list here would quickly become inaccurate. The consent controls describe the purposes and vendors currently available to you.
 
 ## What happens after you click through to a merchant
 
@@ -62,7 +70,7 @@ Recommendations are produced by matching rules written before the merchant list 
 
 ## Sharing
 
-Nothing collected here is sold, rented, or shared for marketing. The only third parties involved are the hosting provider that serves these pages and the email provider that sends the newsletter, both acting on instruction.
+The click and mailing-list records described above are not sold, rented or shared for marketing. The service providers that host the site and send the newsletter process only what they need to provide those services. Google and its advertising partners process advertising data as described in the AdSense section; FluencyClock does not sell that data or receive it in identifiable form.
 
 Data may be disclosed if required by law.
 

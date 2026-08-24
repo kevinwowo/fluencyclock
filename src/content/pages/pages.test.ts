@@ -97,6 +97,22 @@ describe('legal pages describe this site', () => {
     }
   });
 
+  it('discloses AdSense without reviving contradictory no-ad claims', () => {
+    for (const file of LEGAL.filter((f) => f.startsWith('privacy'))) {
+      const body = withoutComments(read(file));
+      expect(body, `${file} omits Google AdSense`).toMatch(/Google AdSense/i);
+      expect(body, `${file} omits advertising cookie disclosure`).toMatch(
+        /advertising.{0,30}cookies|广告.{0,12}cookie/is
+      );
+      expect(body, `${file} omits consent controls`).toMatch(
+        /Google-certified consent platform|Google 认证的同意管理平台/i
+      );
+      expect(body, `${file} still promises that no ad technology runs`).not.toMatch(
+        /No analytics or advertising trackers|没有分析或广告追踪|No third-party scripts run|不运行任何第三方脚本/i
+      );
+    }
+  });
+
   it('promises no learning outcome', () => {
     // CLAUDE.md forbids claiming any method has a guaranteed effect.
     for (const file of LEGAL) {

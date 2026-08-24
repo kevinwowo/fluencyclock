@@ -10,6 +10,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ThemeProvider } from 'next-themes';
 import type { ReactNode } from 'react';
 
+import { AdSenseScript } from '@/components/adsense/adsense-script';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { Plausible } from '@/components/analytics/plausible';
 import { Toaster } from '@/components/ui/sonner';
@@ -33,6 +34,8 @@ const analytics = {
   plausibleDomain: envConfigs.plausible_domain?.trim() || '',
   plausibleSrc: envConfigs.plausible_src?.trim() || '',
 };
+
+const adsenseClientId = envConfigs.adsense_client_id?.trim() || '';
 
 export const Route = createRootRoute({
   head: () => {
@@ -119,6 +122,9 @@ function RootDocument({ children }: { children: ReactNode }) {
     <html lang={getLocale()} suppressHydrationWarning>
       <head>
         <HeadContent />
+        {adsenseClientId ? (
+          <AdSenseScript clientId={adsenseClientId} />
+        ) : null}
         {/* Impact verifies publisher ownership by looking for this exact
             public meta tag on the homepage. Its verifier expects `value`
             rather than the usual `content` attribute. */}

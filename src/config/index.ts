@@ -42,6 +42,11 @@ export const envConfigs: Record<string, string> = {
   plausible_domain: publicEnv('VITE_PLAUSIBLE_DOMAIN') ?? '',
   plausible_src: publicEnv('VITE_PLAUSIBLE_SRC') ?? '',
 
+  // AdSense site connection (public). This only loads Google's account
+  // script; ad units remain absent until the site is approved and placements
+  // are deliberately designed.
+  adsense_client_id: publicEnv('VITE_ADSENSE_CLIENT_ID') ?? '',
+
   /**
    * Buy Me a Coffee page (public). Empty disables the tip link everywhere.
    *
