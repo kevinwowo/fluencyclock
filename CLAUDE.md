@@ -18,6 +18,7 @@
 | `docs/CONVENTIONS.md` | 代码规范 + code review 流程 | 每次提交前 |
 | `docs/DECISIONS.md` | 已做的决定和被推翻的判断 | 想改变方向时 |
 | `docs/MISTAKES.md` | 犯过的错 | 每次开工时扫一遍 |
+| `docs/BLOG-HANDOFF.md` | **写博客的完整流程**（四步缺一测试就红）+ 已写的 30 篇 | 要写/改博客时 |
 | `docs/KEYWORDS.md` | **关键词架构 + SEMrush 实测数据** | 想新建落地页时 |
 | `docs/KEYWORD-PULL.md` | 还没拉的关键词清单 | 有 SEMrush 访问时 |
 | `docs/LAUNCH.md` | 上线检查清单 | 准备部署时 |
