@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -28,6 +28,40 @@ const sourceOf = (slug: string) =>
 describe('post registry integrity', () => {
   it('loads every registered slug', () => {
     expect(posts.map((p) => p.slug).sort()).toEqual([...BLOG_POST_SLUGS].sort());
+  });
+
+  it('registers every post file, and every registered post has a file', () => {
+    // The check above cannot fail: `posts` is built by mapping over
+    // BLOG_POST_SLUGS, so it compares the registry with itself. A new .mdx
+    // file that nobody registered was invisible to the router, the sitemap
+    // and this suite at once — written, committed, green, and unreachable.
+    //
+    // This reads the directory instead, so the two directions are compared
+    // against different sources of truth.
+    const onDisk = readdirSync(dir)
+      .filter((f) => f.endsWith('.en.mdx'))
+      .map((f) => f.replace(/\.en\.mdx$/, ''))
+      .sort();
+
+    expect(onDisk, 'a post file is not in BLOG_POST_SLUGS').toEqual(
+      [...BLOG_POST_SLUGS].sort()
+    );
+  });
+
+  it('states draft explicitly on every post', () => {
+    // `draft` is required on the TypeScript type, but MDX exports are not
+    // checked against it — removing the line from a post compiles clean. So
+    // the guard has to read the source.
+    //
+    // It matters because the omission is silent and one-directional: a post
+    // with no `draft` line is published the moment it is registered, skipping
+    // the human review gate that the whole blog brief rests on. Forgetting to
+    // publish is visible; forgetting to withhold is not.
+    for (const p of posts) {
+      expect(sourceOf(p.slug), `${p.slug} does not state draft`).toMatch(
+        /^\s*draft:\s*(true|false),/m
+      );
+    }
   });
 
   it('dates and attributes every post', () => {
@@ -115,7 +149,12 @@ describe('editorial brief', () => {
     // the other direction slips in.
     for (const p of posts) {
       expect(sourceOf(p.slug), p.slug).not.toMatch(
-        /\bwe guarantee\b|\bguaranteed to (reach|learn|become)\b/i
+        // Wider than it was. The old pattern caught `we guarantee` and
+        // `guaranteed to reach`, and let `you are guaranteed fluency` and
+        // `we promise you will master Spanish` straight through — the two
+        // phrasings a marketing-flavoured sentence is most likely to take.
+        // Verified against all thirty published posts with no false positive.
+        /\b(we|you are|you will be)\s+(guarantee|guaranteed|promise|promised)\b|\bguarantee[sd]?\s+(you|that you|fluency|results|success)\b|\bpromise[sd]?\s+(you|that you|fluency)\b|\bguaranteed to (reach|learn|become|speak)\b/i
       );
     }
   });

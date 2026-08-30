@@ -27,6 +27,10 @@ smoke 里有专门一条锁死（`Calculator fingerprint survives into the /go l
 
 缺任何一步测试会红。**四步必须一起做完再提交。**
 
+（第 2 步以前是抓不到的：`loads every registered slug` 比较的两边都来自
+`BLOG_POST_SLUGS`，是同义反复。一个没注册的 .mdx 文件对路由、sitemap 和测试
+同时隐形 —— 写完、提交、全绿、访问不到。现在多了一条读目录的双向检查。）
+
 ### 1. 写文件 `src/content/posts/<slug>.en.mdx`
 
 **格式是 `export const meta`，不是 YAML frontmatter。** 照抄这个结构：
@@ -39,10 +43,20 @@ export const meta = {
   created_at: '2026-08-08',
   author_name: 'Kevin Fan',
   image: '/og/<slug>.jpg',
+  draft: true,        // ← 必填。新文章一律先 true
 };
 
 正文从这里开始，直接进入主题，不要 "In this article we will..."。
 ```
+
+**`draft` 必须显式写出来，漏写测试会红**（`states draft explicitly on every post`）。
+新文章一律先写 `draft: true` —— 草稿能按 URL 打开预览、带 noindex 和横幅，
+不进索引/sitemap/导航。**改成 `false` 只能在真人审过之后**，这是 CLAUDE.md
+要求的审核门，机器替不了。
+
+（它原先是可选、默认 `false`：最容易忘的那个字段，恰好就是绕过审核门的那个。
+类型上它现在是必填，但 **MDX 的 `meta` 导出不受类型约束** —— 删掉那行仍然编译得过，
+所以真正拦住它的是那条读源码的测试，不是 tsc。）
 
 正文写作规范见下面第四节。
 
@@ -143,10 +157,19 @@ why-self-study-stalls           writing-system-is-the-small-part
 | 来源少于 2 条 | `cites sources on every post` |
 | 正文没有站内链接 | `links back into the site from every post` |
 | 没配 OG 卡片 | `gives every post its own social card` |
-| 写了保证性表述 | `makes no guarantee...` |
+| 写了保证性表述 | `makes no guarantee...`（**是启发式，不是合规保证**，见下） |
 | 主题和场景页重合 | `does not restate a scenario page` |
 | 新文章成孤儿 | `leaves no post unreachable once everything is published` |
 | 已发文章链到草稿 | `never surfaces a draft from a published post` |
+
+### 关于保证性表述那条检查
+
+它匹配 `we/you are/you will be + guarantee/promise`、`guarantee(s|d) you/fluency/results/success`、
+`promise(s|d) you/fluency`、`guaranteed to reach/learn/become/speak`。
+
+**这是启发式，不是合规审查。** 换一种说法就能绕过去（比如把主语藏进从句）。
+FTC 管的是整体印象，不是关键词。**把 `draft: true` 拿掉之前，人要自己读一遍全文**，
+问的是「读者会不会以为这是承诺」，而不是「有没有触发正则」。
 
 ---
 

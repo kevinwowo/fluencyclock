@@ -165,7 +165,7 @@ baselineHours: null, // 不是 1100
 **工具**：`src/data/tools.ts` 每条必须填 `distinctBecause` —— 写不出就不该建。
 明确禁止：每语种一个计算器、每 CEFR 等级一页。
 
-**审核门**：博客默认 `draft: true`。草稿可按 URL 打开、带 noindex + 横幅，
+**审核门**：博客 `draft` 必须**显式写出**（漏写测试红；MDX 导出不受类型约束，tsc 拦不住），新文章一律先 `true`。草稿可按 URL 打开、带 noindex + 横幅，
 不进索引/sitemap/导航。删掉 `draft: true` 即发布。队列见 `docs/REVIEW-QUEUE.md`。
 
 **图片**：不用 stock 摄影。只允许 ①生成的排版卡（兼作 OG）②CC0 文物。

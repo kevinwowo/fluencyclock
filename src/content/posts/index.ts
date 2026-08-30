@@ -64,8 +64,13 @@ export type BlogPostMeta = {
    * This is the review gate CLAUDE.md asks for. These posts trace other
    * people's sourcing errors, which is precisely the genre where an
    * unreviewed mistake is most embarrassing — so nothing publishes itself.
+   *
+   * Required, not optional. It was optional and defaulted to false, which
+   * meant the one thing an author is most likely to forget was also the thing
+   * that silently skipped the review gate. Omitting it is now a type error,
+   * so the choice has to be made rather than defaulted into.
    */
-  draft?: boolean;
+  draft: boolean;
 };
 
 type PostModule = {
@@ -119,7 +124,7 @@ function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
     title: meta.title,
     description: meta.description,
     image: meta.image,
-    draft: meta.draft ?? false,
+    draft: meta.draft,
     createdAt: new Date(meta.created_at).toISOString(),
     authorName: meta.author_name,
     authorImage: meta.author_image,
