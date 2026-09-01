@@ -30,7 +30,7 @@ import {
  * the model says it stops, and what the same money buys elsewhere.
  */
 
-/** Languages used for the cost table: one per FSI band, most-searched first. */
+/** Languages used for the cost table: one per NFATC category, most-searched first. */
 const BAND_SAMPLE = ['es', 'de', 'ru', 'ja'];
 
 export function MerchantAnalysis({ merchant }: { merchant: Merchant }) {
@@ -80,7 +80,7 @@ export function MerchantAnalysis({ merchant }: { merchant: Merchant }) {
         <h2 className="font-serif text-xl">What this costs in hours</h2>
         <p className="mt-3 text-sm text-muted-foreground">
           {merchant.name} delivers {profile.label.toLowerCase()}, which our
-          model prices at {profile.factorLow}× the FSI baseline at A1 rising to{' '}
+          model prices at {profile.factorLow}× the NFATC baseline at A1 rising to{' '}
           {profile.factorHigh}× at C1. Below is what reaching{' '}
           <strong>{ceiling}</strong> — the level this product supports — takes
           at an hour a day, five days a week.
@@ -131,15 +131,16 @@ export function MerchantAnalysis({ merchant }: { merchant: Merchant }) {
           </p>
           <p className="mt-3 text-muted-foreground">
             Spanish to B2 with a tutor is about{' '}
-            <strong>{b2Gap.toLocaleString()} hours</strong>. No amount of{' '}
-            {profile.label.toLowerCase()} reliably arrives there, because the
-            levels above B1 are made of producing sentences you have not seen
-            and finding out which ones were wrong —{' '}
+            <strong>{b2Gap.toLocaleString()} hours</strong> in this model. Its
+            assumed ceiling for {profile.label.toLowerCase()} is{' '}
+            <strong>{profile.ceiling}</strong>, motivated by the need for
+            sustained production and corrective feedback above the early
+            levels. The ceiling is a planning judgement, not a product trial —{' '}
             <Link
               href="/blog/app-only-ceiling"
               className="underline underline-offset-4"
             >
-              which is a structural limit, not a slow climb
+              why the model surfaces a ceiling instead of a long bar
             </Link>
             .
           </p>
@@ -211,8 +212,9 @@ export function MerchantAnalysis({ merchant }: { merchant: Merchant }) {
             <strong className="text-foreground">
               The method coefficients are estimates.
             </strong>{' '}
-            FSI publishes hours for its own classes and nothing else, so the{' '}
-            {profile.factorLow}× and {profile.factorHigh}× above are ours.{' '}
+            The cited NFATC timeline publishes no method or merchant
+            comparison, so the {profile.factorLow}× and {profile.factorHigh}×
+            above are ours.{' '}
             <Link href="/how-we-test" className="underline underline-offset-4">
               How they were set
             </Link>

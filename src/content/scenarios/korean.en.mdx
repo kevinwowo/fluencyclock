@@ -3,10 +3,10 @@ export const meta = {
   languageCode: 'ko',
   title: 'How long does it take to learn Korean?',
   description:
-    'FSI puts Korean at 2,200 class hours — its hardest band. The alphabet takes an afternoon; almost everything after that is where the time goes.',
+    'The current State Department training page lists Korean at 2,200 class hours to integrated oral ILR 3. The alphabet takes an afternoon; almost everything after that is where the time goes.',
   shortAnswer:
-    'The US Foreign Service Institute needs 2,200 class hours to reach professional working proficiency in Korean, its hardest band alongside Mandarin, Japanese and Arabic. At an hour a day with a tutor, conversational Korean (B1) takes roughly four and a half years. The famously easy alphabet is real — and it is a rounding error against the total.',
-  updated_at: '2026-08-08',
+    'The current State Department training page lists 2,200 class hours to integrated ILR 3 in speaking and listening for Korean, its highest category alongside Mandarin, Japanese and Arabic. At an hour a day with a tutor, our model puts conversational Korean (roughly B1) at about four and a half years. The famously easy alphabet is real — and it is a rounding error against the total.',
+  updated_at: '2026-09-01',
   ogImage: 'korean',
   faqs: [
     {
@@ -37,21 +37,26 @@ export const meta = {
   ],
 };
 
-Korean sits in the Foreign Service Institute's top band: **2,200 class hours** to reach Speaking-3 / Reading-3, the same tier as Mandarin, Japanese and Arabic. Spanish takes 600.
+Korean sits in the current NFATC page's highest category: **2,200 class hours**
+to reach an integrated ILR 3 in speaking and listening, the same tier as
+Mandarin, Japanese and Arabic. Spanish's 30-week schedule is transparently
+derived to 690 class hours using the page's typical 23-hour class week.
 
 The two standing warnings:
 
-**Those are classroom hours, not app minutes.** Full-time small-group instruction with qualified teachers, plus homework.
+**Those are classroom hours, not app minutes.** The current NFATC page describes a typical week as 23 class hours plus 17 hours of self-study.
 
-**2,200 is professional proficiency**, not conversational. Most people asking are aiming much lower, and the number that matters to them is a fraction of it.
+**2,200 targets a high integrated speaking-and-listening score**, not conversation. Treating that endpoint as roughly C1 is our planning assumption, not an official crosswalk. Most people asking are aiming much lower, and the number that matters to them is a fraction of it.
 
 ## The alphabet really is easy — and it does not save you
 
 Hangul is the most over-weighted fact in Korean learning. Every guide leads with "you can learn to read Korean in a day", and it is true. It was designed in the fifteenth century to be learnable: 24 basic letters, consonants shaped to sketch what the mouth does, and letters packed into neat syllable blocks.
 
-Most people read hangul in an afternoon or two.
-
-Now hold that against 2,200 hours. The writing system — the thing every introduction sells you on — is roughly a **tenth of one percent** of the total. Korean is in the hardest band *despite* having the friendliest script of any language in it.
+Many introductions teach basic Hangul decoding in a short first unit. That is a
+useful property of the script, but it cannot be turned into a percentage of the
+2,200: the NFATC number is an integrated speaking-and-listening benchmark and
+the public page publishes no literacy budget. Korean remains in the highest
+oral training band despite having a deliberately learnable alphabet.
 
 Knowing that up front is worth more than the trick itself, because the wall arrives about a week later and it is nothing to do with the alphabet.
 
@@ -93,16 +98,19 @@ No cognates worth the name. Korean has borrowed a lot of English — *커피*, *
 
 | Goal | Method | Estimate |
 |---|---|---|
-| A2 — simple everyday exchanges | App, 20 min/day | around 1,100 hours |
+| A2 — simple everyday exchanges | App, 20 min/day | around 1,099 hours, ~9.1 years |
 | B1 — hold a conversation | Tutor, 1 hr/day, 5 days | around 1,155 hours, ~4.4 years |
-| B1 — hold a conversation | Self-study, 1 hr/day, 5 days | around 1,620 hours |
-| C1 — professional proficiency | Intensive class, FSI-style | 2,200 hours, ~1.4 years full-time |
+| B1 — hold a conversation | Self-study, 1 hr/day, 5 days | around 1,623 hours, ~6.2 years |
+| C1 — advanced independent use | Intensive class, FSI-style | 2,200 hours, ~20 months full-time |
 
 <CalculatorCta />
 
 ## If you already speak Japanese
 
-This is the strongest transfer in the whole model, and our estimate cuts roughly a quarter off — bringing conversational Korean down to about **3.3 years** at an hour a day rather than 4.4.
+This is the strongest transfer coefficient in the model. It assigns roughly a
+quarter off — bringing the modelled conversational plan to about **3.3 years**
+at an hour a day rather than 4.4. The coefficient is our estimate, not a result
+measured by the cited transfer study.
 
 The two languages are unrelated by descent and share no writing system, so the discount surprises people. What transfers is everything structural: verb-final sentences, particles doing the same jobs, agglutinative endings, topic marking, and honorific systems that work along the same lines. A Japanese speaker learning Korean is not rebuilding their intuition for how a sentence is assembled — they are relabelling one they already have.
 
@@ -110,7 +118,9 @@ Both languages also carry a large layer of Chinese-derived vocabulary, so a grea
 
 ## If you already speak Chinese
 
-A smaller discount, and a narrower one. Roughly half the Korean lexicon is Sino-Korean — words built from the same morphemes as their Chinese equivalents — so a Chinese speaker recognises a great deal of vocabulary once they hear past the Korean pronunciation.
+The model assigns a smaller, narrower discount. Korean contains a large
+Sino-Korean vocabulary layer built from morphemes related to Chinese
+equivalents; the precise hour reduction remains a planning assumption.
 
 That is where it stops. Hangul shares nothing with Han characters, and Chinese grammar is about as far from Korean grammar as two grammars get: analytic versus agglutinative, SVO versus SOV. You get a vocabulary head start and pay full price for the rest.
 

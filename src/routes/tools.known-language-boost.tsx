@@ -28,10 +28,10 @@ import { getLocale } from '@/paraglide/runtime.js';
  * rather than one language on its own. It exists because "it helps" is the
  * universal answer to this question and is useless — the difference between
  * Spanish→Portuguese and Spanish→Japanese is the whole point, and one of them
- * is worth nothing at all.
+ * receives no hours discount in this model.
  *
  * Reporting zero is a feature. A tool that always finds an encouraging number
- * is not measuring anything.
+ * is not modelling a bounded relationship.
  */
 
 const PATH = '/tools/known-language-boost';
@@ -42,7 +42,7 @@ function describe(r: BoostResult, targetName: string, level: string) {
   if (r.hoursSaved === 0) {
     return {
       tone: 'warning' as const,
-      headline: `No measurable head start.`,
+      headline: `No modelled head start.`,
       body: (
         <>
           <p>
@@ -51,10 +51,10 @@ function describe(r: BoostResult, targetName: string, level: string) {
             <strong>{r.fromScratch.toLocaleString()} hours</strong> either way.
           </p>
           <p>
-            This is the honest and slightly unwelcome answer. What transfers
-            between unrelated languages is the skill of learning one — study
-            habits, tolerance for ambiguity, knowing what a case is — and that
-            is real but not measurable in hours.
+            This model gives the pair no linguistic head-start coefficient.
+            Learning experience may still transfer as study habits, tolerance
+            for ambiguity and familiarity with grammar, but we have no sourced
+            way to convert that into hours.
           </p>
         </>
       ),
@@ -63,13 +63,13 @@ function describe(r: BoostResult, targetName: string, level: string) {
 
   return {
     tone: 'normal' as const,
-    headline: `About ${r.hoursSaved.toLocaleString()} hours saved — ${pct}% off.`,
+    headline: `Model estimate: ${r.hoursSaved.toLocaleString()} hours saved — ${pct}% off.`,
     body: (
       <>
         <p>
-          {targetName} to {level} would take{' '}
+          The model estimates {targetName} to {level} at{' '}
           <strong>{r.fromScratch.toLocaleString()} hours</strong> from English
-          alone. With what you already speak it comes out at{' '}
+          alone. With what you already speak, its estimate is{' '}
           <strong>{r.withKnown.toLocaleString()}</strong>.
         </p>
         <ul className="space-y-2">
@@ -79,9 +79,9 @@ function describe(r: BoostResult, targetName: string, level: string) {
         </ul>
         {pct < 10 && (
           <p>
-            Worth noticing how small this is. A single-digit discount is real
-            and will not change what you should do — it is not a reason to pick
-            one language over another.
+            Worth noticing how small this is. A single-digit modelled discount
+            will not change what you should do — it is not a reason to pick one
+            language over another.
           </p>
         )}
       </>
@@ -99,11 +99,12 @@ function KnownLanguageBoostPage() {
       url={url}
       slug="known-language-boost"
       schemaName="Related language head start calculator"
-      schemaDescription="Converts the head start from a language you already speak into hours saved on a new one."
+      schemaDescription="Estimates the language-transfer discount this planning model assigns, in hours, and discloses that the pair coefficients are assumptions."
       intro={
         <p>
-          Everyone says a related language helps. This says how much, in hours,
-          and says zero when the answer is zero.
+          Research documents cross-linguistic influence. This tool applies our
+          disclosed pair coefficients to estimate a planning discount in hours,
+          and reports zero when the model assigns none.
         </p>
       }
     >
@@ -169,7 +170,7 @@ export const Route = createFileRoute('/tools/known-language-boost')({
       locale: loaderData?.locale ?? 'en',
       title: 'How much does a language you already speak help?',
       description:
-        'Turns "a related language helps" into hours saved on a specific pair — and reports zero when there is no measurable head start.',
+        'Turns "a related language helps" into modelled hours saved on a specific pair — and reports zero when this model assigns no head start.',
     }),
   component: KnownLanguageBoostPage,
 });

@@ -1,8 +1,9 @@
 export const meta = {
-  title: 'Cantonese and Mandarin are both 2,200 hours, separately',
+  title: 'Cantonese and Mandarin are both 2,200 class hours, separately',
   description:
-    'FSI lists them as two languages with two full price tags. Learning one does not get you the other, and the word "dialect" is doing damage to people planning around it.',
+    'The current NFATC page lists them separately at the same 2,200-class-hour oral benchmark. Learning one does not get you the other, and the word "dialect" is doing damage to people planning around it.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/cantonese-is-not-a-dialect.jpg',
   draft: false,
@@ -10,7 +11,7 @@ export const meta = {
 
 "Chinese" is not a language you can learn. It is a family, and the two members most learners are choosing between are priced separately by the only institution that publishes prices.
 
-**Mandarin: 2,200 class hours. Cantonese: 2,200 class hours.** Two entries, two figures, in FSI's hardest band.
+**Mandarin: 2,200 class hours. Cantonese: 2,200 class hours.** The current NFATC page lists both in Category IV for the same integrated ILR 3 Speaking-and-Listening target.
 
 Not 2,200 and a discount. Two full price tags.
 
@@ -28,9 +29,9 @@ This is the part that makes the confusion reasonable rather than silly.
 
 Written standard Chinese is largely shared. A literate Cantonese speaker and a literate Mandarin speaker can read the same newspaper, because both read a written standard based on Mandarin. Characters are a genuinely shared asset, and character knowledge is a large fraction of what makes Chinese expensive.
 
-So the honest picture is asymmetric: **substantial overlap in reading, effectively none in listening and speaking.** Which is precisely why FSI does not discount the second one — its figures are for professional working proficiency across all four skills, and [listening and speaking are where the hours go](/blog/listening-is-the-time-sink).
+So the honest picture is asymmetric: **substantial overlap in reading, effectively none in listening and speaking.** The current NFATC benchmark itself covers integrated ILR 3 in Speaking and Listening, not four-skill “professional working proficiency.” Its public table assigns each language the same 2,200-class-hour baseline; it does not publish a “Mandarin already known” discount.
 
-Our model handles this the same way, and treats the two as separate languages with a related-language relationship rather than as one language with variants.
+Our model therefore keeps two separate baselines. If a learner already knows one, it applies a separately labelled **estimated** related-language adjustment rather than pretending NFATC published that transfer discount.
 
 ## How to choose
 

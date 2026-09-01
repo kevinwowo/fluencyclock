@@ -81,7 +81,7 @@ describe('editorial requirements', () => {
     }
     for (const s of scenarios.filter((x) => x.unmodelled)) {
       expect(s.shortAnswer, s.slug).toMatch(
-        /no authoritative figure|no figure|nobody can/i
+        /no (?:current )?authoritative (?:hour )?figure|no (?:comparable )?(?:universal )?(?:hour )?figure|nobody can/i
       );
     }
   });

@@ -7,7 +7,26 @@ Keyword Magic Tool → 输入种子词 → **Broad Match** → Export（CSV）�
 
 需要的列（默认就有）：`Keyword` `Volume` `KD %` `Intent` `CPC`
 
-导出后把 CSV 发我，或者截图前 30-50 行也行。
+导出后把 CSV 放进 `keywords/`（**不进 git**，见 `keywords/README.md`），
+然后跑：
+
+```bash
+pnpm keywords:report
+```
+
+---
+
+## 状态（2026-08-30 实测）
+
+| 批次 | 状态 |
+|---|---|
+| 1 语种量级 | ✅ 已拉已消化 |
+| 2 `is X hard to learn` | ✅ 已拉，结论：不拆 |
+| 3 排行页 | ✅ 已拉，easiest 改单数 |
+| **4 考试学时** | ❌ **仍缺 —— 唯一还在阻塞内容的一批** |
+| 5 工具词 | ✅ 已拉，计算器簇确认是死的 |
+| 6 商业词 | ✅ 已拉，整簇 8,690/月 |
+| **7 竞对 Organic Positions** | ⬜ **新增，见下** |
 
 ---
 
@@ -112,9 +131,38 @@ best app to learn
 
 ---
 
+## 批次 7 — 竞对 Organic Positions（新增）
+
+Domain Overview → Organic Research → **Positions** → Export，US 数据库。
+五个域名，一个一份：
+
+```
+fluentu.com
+lingoda.com
+blog.thelinguist.com
+berlitz.com
+migaku.com
+```
+
+这五个是 2026-08-30 实查两个主战场词（`how long does it take to learn spanish`、
+`what is the hardest language to learn`）时 SERP 上真实出现的。
+另外还有 pimsleur / babbel / italki / expanish / fluencycorp，但前三者同时是
+商家、后两者站小，优先级低。
+
+**这批喂的是 `/blog-topics` 的第 2 步** —— 他们排上去的页面，就是可以逐个抽数字、
+逐个查有没有出处的原料。见 `docs/BLOG-WORKFLOW.md`。
+
+⚠️ **拉之前先看一眼域名卖的是什么。** studytogether.com 那份 708 行里 0 条语言
+学习词，白拉一次（详见 `docs/KEYWORDS.md` 末节）。
+
+---
+
 ## 如果只能跑一批
 
-**跑批次 1。** 它决定接下来 3 个月的内容方向，其余都是优化。
+**跑批次 4。** 批次 1 已经拉过并消化了；现在唯一还在阻塞内容的是考试学时 ——
+它卡着 `docs/CONTENT-PLAN.md` 的 A3、A4 两篇和最多 6 个考试类工具。
+
+次优先是批次 7，它决定选题池能不能持续补货。
 
 ---
 

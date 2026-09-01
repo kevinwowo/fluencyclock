@@ -12,12 +12,13 @@ import { Link } from '@/core/i18n/navigation';
 import {
   DISPLAY_CATEGORY_LABELS,
   FSI_BASELINE_CEFR_PROVENANCE,
+  FSI_MODEL,
   HSK_TO_CEFR_PROVENANCE,
   METHOD_PROFILES,
   RELATED_LANGUAGE_PROVENANCE,
   TARGET_LEVEL_FACTOR,
   TARGET_LEVEL_FACTOR_PROVENANCE,
-  TIER_HOURS,
+  TIER_HOUR_RANGES,
   listMethods,
 } from '@/lib/fsi';
 import { getLocale } from '@/paraglide/runtime.js';
@@ -36,12 +37,12 @@ const FAQS = [
   {
     question: 'Are FSI hours the same as app hours?',
     answer:
-      'No. FSI hours are intensive small-group classroom instruction with qualified instructors, plus homework. Quoting them at someone using a language app understates the work by roughly two to three times, which is why this calculator applies a separate coefficient per study method.',
+      'No. The current NFATC page describes a typical week as 23 class hours plus 17 hours of self-study. An app is a different activity; this calculator applies an explicitly estimated method coefficient, which reaches roughly two to three times the intensive-class baseline at higher levels.',
   },
   {
     question: 'Does FSI use four categories or five?',
     answer:
-      'Both numbering schemes are in circulation for the same underlying data. The State Department currently publishes four categories, with Category IV as the super-hard group; community sources and older material commonly use five, with Category V as super-hard. The class-hour figures are identical either way, so this site keys on hours and shows both labels.',
+      'The current NFATC page uses four categories and targets an integrated ILR 3 in speaking and listening. Older and community tables often use five categories, older hour values, and an S-3/R-3 endpoint. They are useful historical context but are not interchangeable datasets; model v2 labels the five-category form as legacy.',
   },
   {
     question: 'Is there an official HSK to CEFR mapping?',
@@ -51,7 +52,7 @@ const FAQS = [
   {
     question: 'Can an app alone get me to C1?',
     answer:
-      'On the evidence, no. Apps are recognition-heavy: you select correct answers far more often than you produce language under pressure, and nothing corrects errors as they form. The calculator caps app-only study at B1 and says so rather than showing a large hour count that implies it is merely slow.',
+      'This planning model says no. Apps are recognition-heavy: you select correct answers far more often than you produce language under pressure, and nothing corrects errors as they form. The B1 ceiling is our conservative modelling judgement, not a limit established by the NFATC source. The calculator says so rather than showing a large hour count that implies the method is merely slow.',
   },
 ];
 
@@ -69,25 +70,27 @@ function HowWeTestPage() {
             How we work it out
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Every number the calculator shows is one published figure and four
-            coefficients. The published figure is sourced. The coefficients are
-            our estimates, and this page says so for each one rather than
-            dressing them up as research.
+            Every number the calculator shows starts with one source-backed
+            programme baseline and four coefficients. Categories II–IV are
+            printed as hours; Category I is transparently derived from the
+            page's weeks and typical class week. The coefficients are our
+            estimates, and this page says so rather than dressing them up as
+            research.
           </p>
 
-          <Section title="1. The baseline — published, not ours">
+          <Section title="1. The baseline — source-backed, with derivation shown">
             <p>
-              The US Foreign Service Institute publishes how many class hours
-              its students need to reach ILR Speaking-3 / Reading-3, described
-              as General Professional Proficiency. That is the only number here
-              we did not invent.
+              The current US National Foreign Affairs Training Center page
+              publishes timelines to an integrated ILR 3 in Speaking and
+              Listening. Model <code>{FSI_MODEL.version}</code> uses that
+              endpoint and was verified {FSI_MODEL.fetchedAt}.
             </p>
             <table className="mt-4 w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left">
                   <th className="py-2 font-medium">Group</th>
-                  <th className="py-2 font-medium">Four-category</th>
-                  <th className="py-2 font-medium">Five-category</th>
+                  <th className="py-2 font-medium">Current</th>
+                  <th className="py-2 font-medium">Legacy label</th>
                   <th className="py-2 text-right font-medium">Hours</th>
                 </tr>
               </thead>
@@ -104,25 +107,38 @@ function HowWeTestPage() {
                       {DISPLAY_CATEGORY_LABELS[tier].fiveTier}
                     </td>
                     <td className="py-2 text-right tabular-nums">
-                      {TIER_HOURS[tier]}
+                      {TIER_HOUR_RANGES[tier].min ===
+                      TIER_HOUR_RANGES[tier].max
+                        ? TIER_HOUR_RANGES[tier].min.toLocaleString()
+                        : `${TIER_HOUR_RANGES[tier].min.toLocaleString()}–${TIER_HOUR_RANGES[
+                            tier
+                          ].max.toLocaleString()}`}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p className="mt-3 text-sm text-muted-foreground">
-              Two numbering schemes circulate for this same data — the State
-              Department currently publishes four categories, most community
-              sources use five. The hours are identical, so we key on hours and
-              show both labels rather than picking one and calling it official.
+              Category I is a real range: the current page lists French and
+              Spanish at 30 weeks and seven other languages at 24. Their 690 and
+              552 values are 30×23 and 24×23 from the page's typical class week.
+              Categories II–IV print 828, 1,012 and 2,200 directly.
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              A typical week also includes 17 hours of self-study. The model
+              anchors its method comparisons to source-backed class-contact hours
+              and does not silently add those homework hours to every method.
+              Category IV is preserved at the page's explicit 2,200 even though
+              88×23 would be 2,024. {FSI_MODEL.note}
             </p>
           </Section>
 
           <Section title="2. Which CEFR level you actually want — estimated">
             <p>
-              FSI measures one endpoint. Most people are not aiming at it. We
-              scale the baseline using the shape of the published Cambridge
-              guided-learning-hour bands, normalised against C1.
+              The current NFATC page publishes timelines to one endpoint. Most
+              people are not aiming at it. We scale the baseline using the
+              shape of the published Cambridge guided-learning-hour bands,
+              normalised against C1.
             </p>
             <ul className="mt-3 grid grid-cols-3 gap-2 text-sm sm:grid-cols-6">
               {Object.entries(TARGET_LEVEL_FACTOR).map(([level, factor]) => (
@@ -137,17 +153,19 @@ function HowWeTestPage() {
             </ul>
             <Provenance note={TARGET_LEVEL_FACTOR_PROVENANCE.basis} />
             <p className="mt-3 text-sm text-muted-foreground">
-              This rests on treating FSI's endpoint as roughly C1.{' '}
+              This rests on treating NFATC's integrated oral endpoint as roughly
+              C1 solely for the planning curve.{' '}
               {FSI_BASELINE_CEFR_PROVENANCE.dispute}
             </p>
           </Section>
 
           <Section title="3. How you study — estimated, and level-dependent">
             <p>
-              A single multiplier per method misprices both ends. An app's
-              weakness is that it never makes you produce language under
-              pressure and never corrects you — which barely matters at A1 and
-              matters enormously at B2. Immersion runs the other way.
+              The model assumes a single multiplier per method would misprice
+              both ends. Recognition-heavy app study gets a widening estimated
+              penalty because it supplies less spontaneous production and
+              correction; the immersion assumption runs the other way. These
+              curves are judgement calls, not findings from the NFATC page.
             </p>
             <table className="mt-4 w-full text-sm">
               <thead>
@@ -178,7 +196,7 @@ function HowWeTestPage() {
             </table>
             <Provenance
               note={
-                'Reasoned from what each method provides — corrective feedback, forced output, unpredictable input — relative to the FSI classroom the baselines were measured in. No published research assigns coefficients to these categories.'
+                'Reasoned from what each method provides — corrective feedback, forced output, unpredictable input — relative to the intensive programme context the NFATC timelines describe. No published research assigns coefficients to these categories.'
               }
             />
             <p className="mt-3 text-sm text-muted-foreground">
@@ -191,12 +209,11 @@ function HowWeTestPage() {
 
           <Section title="4. Languages you already speak — estimated">
             <p>
-              A Spanish speaker learning Portuguese is not doing the same work
-              as a monolingual English speaker. Transfer effects in third-language
-              acquisition are well attested; their size is not published as a
-              coefficient anyone can cite, so ours are set conservatively and
-              capped so that stacking several known languages cannot produce an
-              implausible discount.
+              Empirical third-language studies document cross-linguistic
+              influence, including effects of structural similarity. They do
+              not publish transferable hours-saved coefficients for our
+              language pairs, so every discount here is an explicit model
+              assumption and the combined reduction is capped.
             </p>
             <Provenance note={RELATED_LANGUAGE_PROVENANCE.basis} />
           </Section>
@@ -212,7 +229,8 @@ function HowWeTestPage() {
           <Section title="What this cannot tell you">
             <p>
               Nothing here predicts <em>your</em> outcome. It is a planning
-              figure built from a published average and four judgement calls,
+              figure built from a published or transparently derived programme
+              baseline and four judgement calls,
               and individual variation swamps all of it. Treat a result as an
               order of magnitude, not a date.
             </p>
@@ -224,7 +242,7 @@ function HowWeTestPage() {
 
           <Sources
             ids={MODEL_SOURCE_IDS}
-            intro="Everything the model rests on. Two of these are published figures; the rest document where no official answer exists, which is why several of our coefficients are labelled estimates."
+            intro="Everything the model rests on: current training timelines and endpoint, the separate FAM table we do not mix into them, the CEFR level-shape source, the missing official crosswalks, and transfer evidence that supports the phenomenon but not our hours-saved coefficients."
           />
 
           <p className="mt-12 border-t border-border pt-8 text-sm text-muted-foreground">
@@ -282,7 +300,7 @@ export const Route = createFileRoute('/how-we-test')({
     const url = loaderData?.url ?? `${envConfigs.app_url}/how-we-test`;
     const title = `How we work out language learning times | ${envConfigs.app_name}`;
     const description =
-      'Every coefficient behind our estimates, with sources — and which ones are our own judgement rather than published research.';
+      'Every input behind our estimates, labelled as official, derived, or our own judgement — with sources and reasoning you can inspect.';
     return {
       meta: [
         { title },

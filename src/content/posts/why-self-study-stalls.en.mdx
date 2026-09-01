@@ -1,8 +1,9 @@
 export const meta = {
-  title: 'Why self-study costs 30% more at A2 and 70% more at C1',
+  title: 'Why our model adds 30% at A2 and 70% at C1 for self-study',
   description:
-    'The penalty for studying alone is not a constant. It grows with the level, because what you are learning changes from recall to production — and production needs someone to be wrong in front of.',
+    'The modelled self-study penalty grows with level because the task shifts from recall toward production. The percentages are planning assumptions, not measured effects.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/why-self-study-stalls.jpg',
   draft: false,
@@ -34,11 +35,14 @@ Each method now has two coefficients, one at the bottom of the range and one at 
 
 Three things in that table are worth reading slowly.
 
-**Self-study starts cheap and gets expensive.** 25% overhead at A1, 70% at C1. At the bottom you are memorising forms, and a good textbook is nearly as good as a teacher at presenting them. At the top you are producing novel sentences, and a textbook cannot tell you that the one you just produced was wrong.
+**The model makes self-study start cheap and get expensive.** It assigns 25% overhead at A1 and 70% at C1. The rationale is that early work emphasises forms a textbook can present, while upper-level production benefits from correction. Those percentages are not measured outcomes.
 
-**App-only degrades faster and then stops.** From 1.3× to 3.5×, and above B1 the model refuses to return a figure at all. [Where an app actually stops](/blog/app-only-ceiling) covers that in full.
+**The model makes app-only degrade faster and then applies a ceiling.** Its
+estimated factor runs from 1.3× to 3.5×, and above B1 the model refuses to
+present the arithmetic as a prediction. [Why the planning model uses that
+ceiling](/blog/app-only-ceiling) covers the assumption in full.
 
-**Immersion improves with level — the only method that does.** 0.9× at A1, 0.75× at C1. Immersion is a poor way to learn your first hundred words and an unbeatable way to learn your last thousand, because the thing it supplies is precisely what the upper levels are made of: unpredictable input and constant correction.
+**Immersion is the only method this model makes more efficient with level.** It assigns 0.9× at A1 and 0.75× at C1. The rationale is that unpredictable input becomes more usable after a learner has a foundation; the curve itself is our assumption.
 
 ## What the shape means in practice
 
@@ -46,13 +50,13 @@ Spanish to B2, an hour a day, five days a week:
 
 | Method | Hours |
 |---|---|
-| Living in-country | 345 |
-| Intensive class | 438 |
-| 1-on-1 tutor | 460 |
-| Structured self-study | 695 |
-| App only | 1,292 — and does not arrive |
+| Living in-country | 397 |
+| Intensive class | 504 |
+| 1-on-1 tutor | 529 |
+| Structured self-study | 800 |
+| App only | 1,486 — and does not arrive |
 
-Self-study to B2 costs about **235 extra hours** against a tutor. At an hour a day that is roughly eight months of your life.
+Self-study to B2 costs about **271 extra hours** against a tutor. At an hour a day, five days a week, that is roughly a year of elapsed time.
 
 Which suggests a genuinely useful strategy, and it is not "hire a tutor from day one":
 
@@ -64,8 +68,8 @@ The classic mistake is the reverse: paying for tutoring at A1 when a textbook wo
 
 ## The honest caveat
 
-**These coefficients are estimates.** FSI publishes hours for its own intensive classes and nothing else; it does not publish a self-study comparison, because it does not run self-study courses.
+**These coefficients are estimates.** The cited NFATC timeline publishes no controlled self-study comparison. It supports the intensive programme baseline, not the method multipliers layered on top.
 
-The relationships are well attested — that self-study is slower, that the gap widens at higher levels, that immersion improves with level — and the specific numbers are ours. They are marked as estimates in the code and in the caveats under every result.
+The mechanism is plausible, but the public NFATC timeline does not test whether self-study is slower, how that gap changes by level, or whether immersion follows this curve. Both the direction and the specific values are planning assumptions. They are marked as estimates in the code and in the caveats under every result.
 
 [The full methodology](/how-we-test), including which figures are published and which are ours, and [the calculator](/calculator) if you want to see the difference for your own case.

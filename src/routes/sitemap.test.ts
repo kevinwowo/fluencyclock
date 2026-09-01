@@ -2,7 +2,36 @@ import { describe, expect, it } from 'vitest';
 
 import { buildSitemapXml, sitemapEntries } from './sitemap[.]xml';
 
+const RELEASE_2026_09_01_SLUGS = [
+  'bilingualism-and-dementia',
+  'cantonese-six-or-nine-tones',
+  'character-counts-two-official-lists',
+  'critical-period-is-not-a-cliff',
+  'ebbinghaus-measured-savings',
+  'how-many-languages-there-are',
+  'hsk-levels-changed-underneath',
+  'jlpt-nine-hundred-hours',
+  'native-vocabulary-counting-methods',
+  'spanish-speaker-counts',
+  'supermemo-ninety-percent-is-a-setting',
+  'thousand-hour-fluency-claim',
+] as const;
+
 describe('sitemap locale coverage', () => {
+  it('includes all 42 published posts and the user-approved release batch', () => {
+    const xml = buildSitemapXml();
+    const blogLocs = [...xml.matchAll(/<loc>([^<]+\/blog\/[^<]+)<\/loc>/g)].map(
+      (match) => match[1]
+    );
+
+    expect(blogLocs).toHaveLength(42);
+    for (const slug of RELEASE_2026_09_01_SLUGS) {
+      expect(blogLocs.some((loc) => loc.endsWith(`/blog/${slug}`)), slug).toBe(
+        true
+      );
+    }
+  });
+
   it('lists every English URL plus the three genuine Chinese URLs', () => {
     const xml = buildSitemapXml();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

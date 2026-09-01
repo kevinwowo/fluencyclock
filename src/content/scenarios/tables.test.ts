@@ -3,10 +3,10 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { estimate } from '@/lib/fsi';
+import { LANGUAGES, estimate, getLanguage } from '@/lib/fsi';
 import type { CefrLevel, EstimateInput, StudyMethod } from '@/lib/fsi/types';
 
-import { SCENARIO_SLUGS } from './index';
+import { SCENARIO_SLUGS, listScenarios } from './index';
 
 /**
  * Every scenario page ends with a "What each level actually costs" table whose
@@ -58,6 +58,13 @@ const METHODS: Record<string, Pick<EstimateInput, 'method' | 'minutesPerDay' | '
 /** `| A2 — simple everyday exchanges | App, 20 min/day | around 550 hours, … |` */
 const ROW = /^\|\s*([ABC][12])\b[^|]*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/gm;
 
+const scenarioSources = new Map<string, string>(
+  SCENARIO_SLUGS.map((slug) => [
+    slug,
+    readFileSync(join(dir, `${slug}.en.mdx`), 'utf8'),
+  ])
+);
+
 describe('published hour figures match the model', () => {
   for (const slug of SCENARIO_SLUGS) {
     const src = readFileSync(join(dir, `${slug}.en.mdx`), 'utf8');
@@ -96,4 +103,76 @@ describe('published hour figures match the model', () => {
       });
     }
   }
+});
+
+describe('current NFATC model copy stays aligned with model v2', () => {
+  const scenarios = listScenarios('en');
+  const modelled = scenarios.filter((scenario) => !scenario.unmodelled);
+
+  it('maps all 30 modelled scenario pages to the 31-language registry, with Malay as the sole editorial omission', () => {
+    // LANGUAGES has 31 current NFATC entries. There are deliberately only 30
+    // handwritten scenario pages: Malay is omitted because it would duplicate
+    // the Indonesian search intent. Adding a second omission should fail here.
+    expect(LANGUAGES, 'model v2 language registry changed').toHaveLength(31);
+    expect(modelled, 'modelled scenario count changed').toHaveLength(30);
+
+    const scenarioCodes = modelled
+      .map((scenario) => scenario.languageCode)
+      .sort();
+    const expectedCodes = LANGUAGES.filter(
+      (language) => language.code !== 'ms'
+    )
+      .map((language) => language.code)
+      .sort();
+
+    expect(scenarioCodes).toEqual(expectedCodes);
+  });
+
+  it('names each modelled page baseline exactly as LANGUAGES defines it', () => {
+    for (const scenario of modelled) {
+      const language = getLanguage(scenario.languageCode);
+      expect(language, scenario.slug).toBeDefined();
+
+      // Permit either 1012 or editorial 1,012 formatting, but require the
+      // number to be identified as class hours rather than merely appearing
+      // coincidentally in a derived method-table row.
+      const formattedHours = language!.baselineHours
+        .toLocaleString('en-US')
+        .replaceAll(',', ',?');
+      const baselineClaim = new RegExp(
+        `\\b${formattedHours}\\s+class(?:room)?(?:-| )hours?\\b`,
+        'i'
+      );
+
+      expect(
+        scenarioSources.get(scenario.slug),
+        `${scenario.slug} does not state its ${language!.baselineHours} class-hour baseline`
+      ).toMatch(baselineClaim);
+    }
+  });
+
+  it('keeps Tagalog explicitly outside the current model', () => {
+    expect(getLanguage('tl')).toBeUndefined();
+    expect(
+      scenarios.find((scenario) => scenario.slug === 'tagalog')
+    ).toMatchObject({
+      languageCode: 'tl',
+      unmodelled: true,
+    });
+  });
+
+  it('rejects legacy endpoint labels only in current modelled scenarios', () => {
+    // Scope this guard to current-facing modelled scenario pages. Historical
+    // reconciliation posts intentionally quote old S-3/R-3 and legacy
+    // "professional working proficiency" labels and must remain publishable.
+    const legacyEndpoint =
+      /\bprofessional(?: working)? proficiency\b|\bS(?:peaking)?[- ]?3\s*(?:\/|\+|and)\s*R(?:eading)?[- ]?3\b/i;
+
+    for (const scenario of modelled) {
+      expect(
+        scenarioSources.get(scenario.slug),
+        `${scenario.slug} presents a legacy endpoint as current copy`
+      ).not.toMatch(legacyEndpoint);
+    }
+  });
 });

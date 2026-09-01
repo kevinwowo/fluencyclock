@@ -19,6 +19,7 @@
 | `docs/DECISIONS.md` | 已做的决定和被推翻的判断 | 想改变方向时 |
 | `docs/MISTAKES.md` | 犯过的错 | 每次开工时扫一遍 |
 | `docs/BLOG-HANDOFF.md` | **写博客的完整流程**（四步缺一测试就红）+ 已写的 30 篇 | 要写/改博客时 |
+| `docs/BLOG-WORKFLOW.md` | **博客流水线**（`/blog-topics` → `research` → `draft` → `check` → `publish`） | 要写博客时先读这条，机械步骤仍看 HANDOFF |
 | `docs/KEYWORDS.md` | **关键词架构 + SEMrush 实测数据** | 想新建落地页时 |
 | `docs/KEYWORD-PULL.md` | 还没拉的关键词清单 | 有 SEMrush 访问时 |
 | `docs/LAUNCH.md` | 上线检查清单 | 准备部署时 |
@@ -112,10 +113,10 @@ baselineHours: null, // 不是 1100
 
 ## 当前状态
 
-阶段：**100 页就绪，三个上线阻塞项已清**。352 个测试通过，全站无底座残留（含法务页与二进制资产）。
+阶段：**115 页就绪，三个上线阻塞项已清**。399 个测试通过，全站无底座残留（含法务页与二进制资产）。
 
 - ✅ 底座已导入，SaaS 模块已删（119 文件 / 142 包）
-- ✅ `src/lib/fsi/` 算法层，用 FSI 官方学时反向校准（中文 C1 精确 2200h，西语 600h）
+- ✅ `src/lib/fsi/` 算法层已迁移到 `nfatc-integrated-ilr3-v2`：现行 NFATC 口语+听力综合 ILR 3 端点；中文 2,200h，西语 30 周 × 23 课时 = 690h（透明推导）
 - ✅ DB 重写：`outbound_clicks` + `subscribers`，只留 sqlite/D1 dialect
 - ✅ `/go/$merchant` 追踪路由
 - ✅ `src/data/merchants.ts` 商家注册表（7 家，含 2 个零佣金）
@@ -123,7 +124,7 @@ baselineHours: null, // 不是 1100
 - ✅ `/calculator`（零 JS 原生表单）→ `/results`（noindex）→ `/courses/$slug` → `/go`
 - ✅ `/how-we-test` 方法论页、`/courses` 与 `/compare` 索引页
 - ✅ `/compare/$pair` 对比页（4 组**手写策展**配对，非批量生成）
-- ✅ 场景页 **33 篇**（模型 32 个语种全覆盖 + 手语 + 拉丁语）
+- ✅ 场景页 **33 篇**（模型 31 个语种全覆盖 + Tagalog 无现行基准分支 + 手语 + 拉丁语）
   马来语**刻意不写** —— 和印尼语正文会 80% 重合，按判据是一个意图
 - ✅ 无 FSI 基准的语种（ASL、拉丁）走 `unmodelled: true` 分支：不显示学时、不出方法图，
   改引各自领域的能力框架，**来源按页归属**（曾误把聋人翻译认证机构引到拉丁语页）
@@ -143,7 +144,7 @@ baselineHours: null, // 不是 1100
 - ✅ `/compare` **10 组**手写策展配对（测试禁止反向重复）
 - ✅ 自定义 search 序列化（`src/lib/search-params.ts`）—— 原生表单勾选两项以上
   不再 307 重定向，分享 URL 保持可读
-- ✅ 博客 30 篇**全部审核通过并发布**，选题统一为「追一个没人能溯源的数字」
+- ✅ 博客 42 篇已发布；2026-09-01 的 12 篇由用户明确选择同日发布，选题仍统一为「追一个没人能溯源的数字」
 - ✅ 博客互链由**共享来源的 IDF 权重算出**（`posts/related.ts`），**按边分配**：
   轮次发放保证每篇先拿到第一条边 → 覆盖 → 连通。测试查的是**渲染后**的图，
   不是抽象图 —— 前两版都因为查错对象而漏掉孤儿
@@ -180,7 +181,7 @@ baselineHours: null, // 不是 1100
 
 **两个图表**，都是内联 SVG、零 JS、`currentColor` 跟随主题：
 
-- `hours-chart.tsx` —— 30 个语种的 FSI 学时，在排行页。story 是「难度不是渐变，是四级台阶」
+- `hours-chart.tsx` —— 31 个模型语种的当前 NFATC 学时，在排行页。story 是「Category I 有两个日程，其余三类是台阶」
 - `method-chart.tsx` —— 同一语言不同学习方法，在每篇场景页。story 是
   **「怎么学比学什么影响更大」**，且 app-only 那根是斜纹条 + 「never reaches B2」
 

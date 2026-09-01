@@ -109,7 +109,11 @@ function ScenarioPage() {
           {language && labels && (
             <dl className="mt-8 grid gap-x-8 gap-y-3 border-y border-border py-5 text-sm sm:grid-cols-3">
               <div>
-                <dt className="text-muted-foreground">FSI baseline</dt>
+                <dt className="text-muted-foreground">
+                  {language.baselineKind === 'derived-from-official'
+                    ? 'Derived NFATC baseline'
+                    : 'NFATC baseline'}
+                </dt>
                 <dd className="mt-0.5">{language.baselineHours} class hours</dd>
               </div>
               <div>
@@ -119,13 +123,13 @@ function ScenarioPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-muted-foreground">FSI category</dt>
+                <dt className="text-muted-foreground">NFATC category</dt>
                 <dd className="mt-0.5">
                   {labels.fourTier}
                   {labels.fourTier !== labels.fiveTier && (
                     <span className="text-muted-foreground">
-                      {' '}
-                      / {labels.fiveTier}
+                      {' · '}
+                      {labels.fiveTier} legacy
                     </span>
                   )}
                 </dd>
@@ -213,15 +217,15 @@ function ScenarioPage() {
               language has no matched merchants to show. */}
           {language && <CourseOptions languageCode={language.code} />}
 
-          {/* A page without a modelled language has no FSI baseline to cite.
-              Citing FSI there would be worse than citing nothing — it would
+          {/* A page without a modelled language has no NFATC baseline to cite.
+              Citing NFATC there would be worse than citing nothing — it would
               imply a figure that does not exist. */}
           <Sources
             ids={sourceIds}
             intro={
               language
                 ? 'Where the baseline figure on this page comes from. Everything applied on top of it is our own estimate.'
-                : 'FSI publishes no figure for this language. These are the frameworks that do exist, and the evidence that no hour standard does.'
+                : 'NFATC publishes no figure for this language. These are the frameworks that do exist, and the evidence that no hour standard does.'
             }
           />
 

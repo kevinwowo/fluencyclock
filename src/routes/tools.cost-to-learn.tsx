@@ -64,7 +64,7 @@ function CostPage() {
       url={url}
       slug="cost-to-learn"
       schemaName="Language learning cost calculator"
-      schemaDescription="Estimates total spend to a CEFR level by study method, from published merchant pricing and FSI class-hour data."
+      schemaDescription="Estimates total spend to a CEFR level from dated merchant pricing, current NFATC programme baselines and disclosed model assumptions."
       intro={
         <p>
           Money, not time. The answer can be zero, and for a beginner it usually
@@ -118,14 +118,14 @@ function CostAnswer({
   if (!e.reachable) {
     return (
       <Answer
-        headline="No amount of money buys this level by this method."
+        headline="This model caps the method below this level."
         tone="warning"
       >
         <p>
-          {label} tops out around <strong>{e.ceiling}</strong>. Spending more on
-          it does not move the ceiling, so there is no total to give you — the
-          honest answer is that the budget question is the wrong one here, and
-          the method question is the right one.
+          The planning model caps {label} around <strong>{e.ceiling}</strong>.
+          Spending more does not change that model input, so the tool returns
+          the assumption instead of a misleading price. The cap is our
+          judgement, not an NFATC finding.
         </p>
         <p className="text-sm">
           <Link href="/blog/app-only-ceiling" className="underline underline-offset-4">

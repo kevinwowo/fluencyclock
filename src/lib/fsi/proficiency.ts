@@ -3,7 +3,7 @@
  *
  * Three scales collide here and none of them were designed together:
  *
- *   - ILR  (0–5)     what FSI actually measures; the baseline targets S-3/R-3
+ *   - ILR  (0–5)     what NFATC actually measures; v2 targets integrated 3
  *   - CEFR (A1–C2)   what learners recognise
  *   - HSK  (1–9)     what Chinese learners actually sit exams for
  *
@@ -24,19 +24,18 @@ export function cefrRank(level: CefrLevel): number {
 /**
  * What FSI's baseline actually measures.
  *
- * "General Professional Proficiency", ILR Speaking-3 / Reading-3 — roughly,
- * holding a fluent discussion on a familiar professional topic and reading a
- * newspaper without a dictionary.
+ * The current NFATC page describes an integrated score of 3 in Speaking and
+ * Listening. A separate current FAM table still publishes S-3/R-3 course
+ * lengths; those are a different target and are not mixed into model v2.
  */
-export const FSI_TARGET_ILR = 'S-3/R-3';
+export const FSI_TARGET_ILR = 'integrated ILR 3 (Speaking + Listening)';
 
 /**
  * The CEFR level we treat the FSI baseline as equivalent to.
  *
- * Sources disagree: some crosswalks put ILR 3/3+ at C1, others put C1 as high
- * as ILR 4. We take the more common ILR-3 ≈ C1 reading, which makes our
- * estimates the *more conservative* of the two (a higher equivalence would
- * make every sub-C1 target look cheaper than we show).
+ * No standards body publishes a crosswalk for NFATC's integrated oral score.
+ * We retain ILR 3 ≈ C1 as an explicit modelling assumption, not as a label for
+ * the official endpoint.
  */
 export const FSI_BASELINE_CEFR: CefrLevel = 'C1';
 
@@ -46,10 +45,12 @@ export const FSI_BASELINE_CEFR_PROVENANCE: Provenance = {
   fetchedAt: '2026-08-07',
   basis:
     'ILR and CEFR were developed independently with different testing ' +
-    'methodologies. We adopt the common ILR-3 ≈ C1 correspondence.',
+    'methodologies. Model v2 treats NFATC integrated ILR 3 in Speaking and ' +
+    'Listening as approximately C1 solely to scale the CEFR planning curve.',
   dispute:
-    'No official ILR↔CEFR crosswalk exists. Published academic tables place ' +
-    'ILR 3/3+ at C1; others place C1 nearer ILR 4.',
+    'No official ILR↔CEFR crosswalk exists, and the current NFATC endpoint is ' +
+    'an integrated Speaking + Listening score rather than the S-3/R-3 pair ' +
+    'used by the separate Foreign Affairs Manual course table.',
 };
 
 /**
@@ -80,11 +81,10 @@ export const TARGET_LEVEL_FACTOR_PROVENANCE: Provenance = {
   fetchedAt: '2026-08-08',
   basis:
     'Cambridge guided-learning-hour bands per CEFR level, normalised against ' +
-    'the C1 band. Captures the non-linear shape of the curve; absolute hours ' +
-    'come from FSI, not from Cambridge. Checked against the published table ' +
-    'on 2026-08-08: every factor above lands inside its band — A2 202 against ' +
-    '180-200, B1 375 against 350-400, B2 548 against 500-600, C1 750 against ' +
-    '700-800, C2 1102 against 1000-1200.',
+    'the C1 band to approximate the non-linear shape of the curve; absolute ' +
+    'hours come from the NFATC baseline, not from Cambridge. This is not a ' +
+    'level-by-level fit: for example, 0.27 × the 750-hour C1 midpoint gives ' +
+    '202.5 hours at A2, slightly above Cambridge\'s 180–200 band.',
 };
 
 // ---------------------------------------------------------------------------

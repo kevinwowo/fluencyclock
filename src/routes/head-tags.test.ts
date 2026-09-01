@@ -28,6 +28,7 @@ const PAGE_ROUTES = [
   'src/routes/how-long-to-learn.index.tsx',
   'src/routes/how-long-to-learn.$language.tsx',
   'src/routes/hardest-languages-to-learn.tsx',
+  'src/routes/language-levels.$language.tsx',
   'src/routes/easiest-languages-to-learn.tsx',
   'src/routes/courses/index.tsx',
   'src/routes/courses/$slug.tsx',

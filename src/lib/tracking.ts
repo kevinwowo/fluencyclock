@@ -110,12 +110,14 @@ export function sanitiseField(
  * docs/PRODUCT.md actually require. Deliberately not a user identifier.
  */
 export function buildProfileKey(parts: {
+  modelVersion?: string;
   language?: string;
   target?: string;
   method?: string;
   budgetBand?: string;
 }): string {
   return [
+    parts.modelVersion && `model:${parts.modelVersion}`,
     parts.language && `lang:${parts.language}`,
     parts.target && `to:${parts.target}`,
     parts.method && `via:${parts.method}`,

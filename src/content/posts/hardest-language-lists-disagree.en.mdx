@@ -3,6 +3,7 @@ export const meta = {
   description:
     'Because most of them are ranking a feeling. The one list built from published data has four steps, not a gradient — and it refuses to name a single winner.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/hardest-language-lists-disagree.jpg',
   draft: false,
@@ -14,28 +15,28 @@ They disagree because most of them are not measuring anything.
 
 ## What a defensible list looks like
 
-There is one dataset with standing here: the Foreign Service Institute's published class hours, derived from decades of teaching adults to a defined proficiency and recording how long it took.
+There is one dataset with standing here: the current State Department training timelines for English-speaking students aiming at a defined integrated speaking-and-listening score.
 
 And it does not produce a ranked list. It produces **four steps**:
 
 | Class hours | Languages |
 |---|---|
-| 600 | Spanish, French, Italian, Portuguese, Dutch, Romanian… |
-| 900 | German |
-| 1,100 | Russian, Greek, Polish, Hebrew, Turkish, Vietnamese… |
+| 552–690 | Category I: Spanish and French at 690; Dutch, Italian, Portuguese and others at 552 |
+| 828 | German, Indonesian, Malay and Swahili |
+| 1,012 | Russian, Greek, Polish, Hebrew, Turkish, Vietnamese… |
 | 2,200 | Mandarin, Cantonese, Japanese, Korean, Arabic |
 
-Inside a step there is **no ordering at all**. Mandarin, Cantonese, Korean and Arabic are the same figure. Russian and Greek are the same figure. FSI does not claim Russian is harder than Greek, because its own data does not support the claim.
+Inside the three upper plateaus there is **no ordering at all**. Mandarin, Cantonese, Japanese, Korean and Arabic are the same figure. Russian and Greek are the same figure. NFATC does not claim Russian is harder than Greek, because its own data does not support the claim. Category I is the exception: the current page assigns individual languages either 24 or 30 weeks, so it is a range rather than one plateau.
 
-The only differentiation FSI publishes within a step is a marking on Japanese as usually harder than its peers — [with no second number attached](/blog/japanese-vs-chinese-difficulty).
+Older reproduced charts sometimes mark Japanese as usually harder than its peers, [with no second number attached](/blog/japanese-vs-chinese-difficulty). The current NFATC page puts all five Category IV languages at 2,200 and provides no numerical Japanese penalty, so neither does our current model.
 
 ## Where the ranked lists come from
 
-Once you know the data is four steps, the mechanics of the disagreement become obvious.
+Once you know the data is one range followed by three plateaus, the mechanics of the disagreement become obvious.
 
 **Ranking within a step requires inventing an order.** A list that puts Arabic above Korean has added a judgement to a dataset that contains none. It may be a reasonable judgement. It is not a finding.
 
-**Most lists include languages FSI never measured.** Navajo, Basque, Hungarian in some tables, Icelandic — FSI teaches what its diplomats need, so plenty of genuinely difficult languages are simply absent. A list including them has switched sources mid-table, usually without saying so.
+**Most lists mix source versions or add languages the current page does not name.** Icelandic appears in legacy material but not on the current NFATC page; Navajo and Basque are absent there too. A current ranking that inserts them without naming a different source has switched datasets mid-table.
 
 **"Hard" is not defined.** Hard to pronounce, hard to read, hard to get grammatical, hard to find materials for, hard to find anyone to practise with — these produce different orders. [Dutch is the easiest band and among the hardest to practise](/blog/dutch-easiest-and-hardest), and any list with a single axis loses that entirely.
 
@@ -43,17 +44,17 @@ Once you know the data is four steps, the mechanics of the disagreement become o
 
 ## What our ranking page does about it
 
-Ours is built from the same four steps, and it **refuses to name a single hardest language**, because five share the top figure.
+Ours is built from the same four categories and current language timelines, and it **refuses to name a single hardest language**, because five share the top figure.
 
 That refusal is the most useful thing on the page. The alternative — picking one for the headline — would mean adding a personal judgement to public data and presenting the result as the data.
 
-The chart there is deliberately drawn to make the step structure visible: bars in the same band are exactly equal length, so the four plateaus emerge on their own. Colour carries none of it, because the bands are already in the bar lengths and encoding the same thing twice is decoration.
+The chart there is deliberately drawn to make the structure visible: Category I shows its two current timelines, while the other categories form equal-length plateaus. Colour carries none of it, because the values are already in the bar lengths and encoding the same thing twice is decoration.
 
 ## What to actually take from this
 
-**Use the steps, not the ranks.** "Same band as Russian" is a real statement. "Seventh hardest" is not.
+**Use the published timelines, not invented ranks.** "Same 1,012-hour category as Russian" is a real statement. "Seventh hardest" is not.
 
-**Use the ratios.** Mandarin is 3.7× Spanish. That relation survives every disagreement about methodology, and it is the number that should drive a decision.
+**Use ratios with their conditions attached.** Mandarin's 2,200 class hours are about 3.2× Spanish's derived 690 under the same NFATC programme. That is useful for planning, but it is a comparison of programme timelines, not a universal law about every learner.
 
 **Ask what "hard" means to you.** If it is time, use the hours. If it is finding people to practise with, the hours are actively misleading, and no published list measures it.
 

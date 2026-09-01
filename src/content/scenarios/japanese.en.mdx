@@ -3,16 +3,16 @@ export const meta = {
   languageCode: 'ja',
   title: 'How long does it take to learn Japanese?',
   description:
-    'FSI puts Japanese in its hardest band and singles it out as harder still than the rest of it. What 2,200+ class hours means in practice, and the three walls learners actually hit.',
+    'The current NFATC page places Japanese in its 2,200-hour Category IV and gives no extra numerical penalty. What that benchmark means, and the three walls learners actually hit.',
   shortAnswer:
-    'The US Foreign Service Institute needs 2,200 class hours for its super-hard languages, and marks Japanese as usually harder than the others in that group — our estimate puts an English speaker at about 2,500. At an hour a day with a tutor, conversational Japanese (B1) takes roughly five years; the writing system alone accounts for a large part of that.',
-  updated_at: '2026-08-08',
+    'The current NFATC page places Japanese in Category IV at 2,200 class hours to an integrated ILR 3 in speaking and listening, tied with Arabic, Cantonese, Mandarin and Korean. Model v2 adds no Japanese-only penalty because the current official page publishes none. At an hour a day with a tutor, our model puts conversational Japanese (roughly B1) at about four and a half years.',
+  updated_at: '2026-09-01',
   ogImage: 'japanese',
   faqs: [
     {
-      question: 'Why is Japanese harder than the other super-hard languages?',
+      question: 'Does NFATC say Japanese is harder than the other Category IV languages?',
       answer:
-        'Mostly the writing system. Chinese asks you to learn one script; Japanese asks for three at once — hiragana, katakana, and around 2,000 kanji, most of which have several readings depending on the word they appear in. Chinese characters have essentially one reading each. That multiplicity is the single biggest reason FSI flags Japanese specifically.',
+        'Not on the current page. It lists Japanese with Arabic, Cantonese, Mandarin and Korean at the same 2,200 class hours. Older reproduced charts sometimes add a Japanese asterisk, but the current primary source gives no extra number, so model v2 keeps the tie. Japanese still has three writing systems and multiple kanji readings; those explain where a learner may struggle, not a sourced numerical surcharge.',
     },
     {
       question: 'Is Japanese grammar hard?',
@@ -37,13 +37,13 @@ export const meta = {
   ],
 };
 
-Japanese sits in the Foreign Service Institute's top band at **2,200 class hours**, and FSI marks it as usually harder than the other languages in that group. We add a penalty for that flag, which puts our estimate for an English speaker nearer **2,500 hours** to Speaking-3 / Reading-3.
+Japanese sits in the current NFATC Category IV at **2,200 class hours** to an integrated ILR 3 in speaking and listening, tied with the other four languages in that group. Model v2 adds no Japanese-only surcharge.
 
 The usual two warnings, which matter more here than anywhere:
 
-**Those are classroom hours, not app minutes.** FSI students study full-time in small groups with qualified instructors. Fifteen minutes of tapping is a different activity.
+**Those are classroom hours, not app minutes.** The current NFATC page describes an intensive schedule of 23 class hours and 17 self-study hours in a typical week. Fifteen minutes of tapping is a different activity.
 
-**2,200 is professional proficiency.** Discussing your field, reading a newspaper unaided. If you want to travel, watch things without subtitles, and hold a conversation, you are aiming at a fraction of it.
+**This is a high oral target, not conversational.** The official endpoint is an integrated ILR 3 in speaking and listening. Treating it as roughly C1 is our planning assumption, not an official CEFR crosswalk.
 
 ## The three writing systems
 
@@ -83,22 +83,27 @@ Beginners can safely ignore it. It becomes unavoidable around B1, and it is a la
 
 | Goal | Method | Estimate |
 |---|---|---|
-| A2 — simple everyday exchanges | App, 20 min/day | around 1,260 hours |
-| B1 — hold a conversation | Tutor, 1 hr/day, 5 days | around 1,330 hours, ~5 years |
-| B1 — hold a conversation | Self-study, 1 hr/day, 5 days | around 1,870 hours |
-| C1 — professional proficiency | Intensive class, FSI-style | around 2,530 hours, ~1.6 years full-time |
+| A2 — simple everyday exchanges | App, 20 min/day | around 1,099 hours, ~9.1 years |
+| B1 — hold a conversation | Tutor, 1 hr/day, 5 days | around 1,155 hours, ~4.4 years |
+| B1 — hold a conversation | Self-study, 1 hr/day, 5 days | around 1,623 hours, ~6.2 years |
+| C1 — advanced independent use | Intensive class, FSI-style | 2,200 hours, ~20 months full-time |
 
 <CalculatorCta />
 
 ## If you already speak Chinese
 
-This is a real shortcut and our estimate applies one. Kanji *are* Han characters, so a Chinese speaker has already paid a large share of the biggest cost in the language — and Chinese speakers can often read a Japanese sign approximately on day one.
+The shared characters create genuine orthographic overlap, and this model
+assigns an estimated discount for it. The current NFATC page does not publish a
+literacy sub-budget, so the model cannot claim what share of the 2,200-hour oral
+benchmark a Chinese reader has already completed.
 
 The limits are worth stating. Readings do not transfer at all: knowing how to say a character in Mandarin tells you nothing about its Japanese readings. Meanings have drifted in plenty of cases. And Japanese grammar shares nothing with Chinese grammar — Chinese is analytic and SVO, Japanese is agglutinative and SOV. You get the writing system at a discount and pay full price for everything else.
 
 ## If you already speak Korean
 
-The best transfer of any pair here, and it surprises people because the two languages are unrelated by descent and look nothing alike on the page.
+This model assigns its largest typological-transfer coefficient to this pair.
+The languages are unrelated by descent and look different on the page; the
+coefficient is an estimate rather than a measured hour saving.
 
 What transfers is the machinery: nearly identical sentence structure, particles doing the same jobs, agglutinative verb endings, topic marking, and parallel honorific systems. A Korean speaker learning Japanese is not rebuilding their sense of how a sentence works. Both languages also carry a large shared layer of Chinese-derived vocabulary, so a great many words are recognisable.
 

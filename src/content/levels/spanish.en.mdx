@@ -1,0 +1,86 @@
+export const meta = {
+  slug: 'spanish',
+  languageCode: 'es',
+  title: 'Spanish language levels: A1 to C2, and the hours behind each one',
+  description:
+    'What A1–C2 mean in Spanish, with planning hours worked from the current NFATC 30-week schedule × its typical 23 class hours per week.',
+  seo_title: 'Spanish Levels A1–C2: Meaning and Study Hours',
+  seo_description:
+    'See what Spanish A1–C2 mean and the modelled hours at each level, derived from the current NFATC schedule with every assumption labelled.',
+  shortAnswer:
+    'Spanish uses the six CEFR levels, A1 through C2. Working from the current NFATC schedule of 30 weeks for Spanish — 690 class hours when the page’s typical 23-hour class week is applied — A1 lands near 90 hours, B1 near 345, B2 near 504, and C2 near 1,014. Most people who say they want to "be fluent" mean B2 — the level where you can hold a real conversation without either side straining.',
+  updated_at: '2026-09-01',
+  ogImage: 'language-levels-spanish',
+  draft: true,
+  faqs: [
+    {
+      question: 'What level of Spanish is considered fluent?',
+      answer:
+        'There is no official level called fluent — CEFR does not use the word. B2 is the closest match to what most people mean by it: holding a spontaneous conversation with a native speaker without strain on either side. That is around 504 hours of instruction for Spanish on our model. C1 and C2 are about precision and nuance rather than about being able to communicate.',
+    },
+    {
+      question: 'How long does it take to reach B2 in Spanish?',
+      answer:
+        'Roughly 504 hours of instruction on our planning model. What that means in calendar time depends entirely on your pace and method: an hour a day five days a week is just under two years; a serious app-only routine may never arrive, because app-only study has a ceiling below B2 in our model.',
+    },
+    {
+      question: 'Are these hours official?',
+      answer:
+        'The inputs are official; the 690-hour result is a transparent derivation. The current NFATC page lists Spanish at 30 weeks and says a typical week contains 23 class hours, so 30 × 23 = 690. Its endpoint is an integrated ILR 3 in speaking and listening. The split across the six CEFR levels is our estimate — we take the shape of the curve from Cambridge English’s published guided-learning-hour bands and apply it to that baseline. CEFR itself publishes no hours at all, on purpose.',
+    },
+    {
+      question: 'Why do other sites give higher numbers for the same levels?',
+      answer:
+        'Because they are usually quoting Cambridge English’s guided-learning-hour bands directly. Those bands are published for learners of English, and they are being reused as absolute hours for Spanish without adjustment. Spanish is a much easier language for an English speaker than English is for the average learner, so hours borrowed from English exams run high.',
+    },
+    {
+      question: 'Is A2 enough to travel in Spain or Latin America?',
+      answer:
+        'For transactional travel, yes — A2 covers directions, ordering, shopping and short exchanges. It is not enough to follow a conversation between two native speakers, which is where most people notice the gap and start describing themselves as stuck.',
+    },
+  ],
+};
+
+The six levels are not a Spanish invention. They come from the Common European Framework of Reference, which describes what a learner can do at each of six levels — A1, A2, B1, B2, C1, C2 — and applies the same ladder to every language it covers.
+
+What is specific to Spanish is **how long each rung takes**, and that is where nearly every page on this subject goes wrong.
+
+## The levels, and the hours
+
+<LevelTable />
+
+## Where the competing numbers come from
+
+Search this question and you will find a table like the one above with noticeably higher figures — A1 at 100–150 hours, B1 at 400, B2 at 600, C2 at 1000 or more. Those numbers are not made up. They are **Cambridge English's published guided-learning-hour bands**, and Cambridge publishes them for people learning *English*.
+
+Reusing them for Spanish assumes the two languages cost an English speaker the same, which they plainly do not. FSI puts Spanish in its easiest band. English is not in FSI's tables at all, because FSI teaches English speakers.
+
+We use the same Cambridge table, and it is worth being exact about how. We take only the **shape** — the fact that levels get progressively more expensive, so that A1 is a small fraction of the journey and C2 costs more than C1 by a wide margin. The absolute baseline comes from the current NFATC schedule for Spanish: 30 weeks multiplied by the page&rsquo;s typical 23 class hours per week, or 690 class hours. The multiplication is transparent; applying that baseline to CEFR levels is still an estimate, and the table above says so.
+
+## B2 is the level people actually mean
+
+Ask someone what level they want and they will say fluent. CEFR has no such level, which is [a problem with the word rather than with the framework](/blog/fluent-has-no-definition).
+
+B2 is the closest thing. It is where you can talk to a native speaker at normal speed without either of you working hard at it. Below that, conversation is a series of repairs; above it, you are gaining precision rather than access.
+
+That matters for planning, because the gap between B1 and B2 — around 159 hours on this model — is where most self-teaching stalls. The reason is not motivation. It is that [the intermediate plateau is the shape of the curve itself](/blog/plateau-is-the-shape), and B1 is exactly where the cheap gains stop.
+
+## What the levels do not tell you
+
+A level is a description of ability, not a schedule. Two things it deliberately leaves out:
+
+**Method.** The same 504-hour level target buys very different results depending on how the study is structured. An app-only routine does not reach B2 at all in our model — it has a ceiling below it — while tutoring and immersion arrive at different speeds. The [full breakdown for Spanish is on the scenario page](/how-long-to-learn/spanish).
+
+**Which skills.** CEFR levels are composite. A learner can read at B2 while
+speaking at B1, and listening may lag reading when native-speed speech remains
+difficult. The model and the NFATC source publish no skill-by-skill hour split;
+[Latin shows why listening can dominate a particular goal](/blog/listening-is-the-time-sink)
+without pretending to quantify the share.
+
+## Working it out for your own pace
+
+The hours above are instruction hours, not calendar time. To turn them into a date you need your own minutes per day, days per week and method — which is what the [calculator](/calculator) does, and it will show you where the app-only ceiling falls for Spanish.
+
+If you want the provenance and reasoning behind every input — including which
+are official, transparently derived or our own estimates — it is all on [how we
+work these numbers out](/how-we-test).

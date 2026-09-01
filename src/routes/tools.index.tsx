@@ -39,9 +39,11 @@ function ToolsIndexPage() {
             Tools
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Each one answers a different question from the same model — FSI's
-            published class hours, adjusted for level, method, and what you
-            already speak. All of them will tell you when the answer is no.
+            Each one answers a different question from the same model — current
+            NFATC programme baselines, printed for Categories II–IV and derived
+            transparently from listed weeks for Category I, then adjusted for
+            level, method, and what you already speak. All of them will tell you
+            when the answer is no.
           </p>
 
           <div className="mt-10 space-y-8 border-t border-border pt-8">
@@ -113,7 +115,7 @@ export const Route = createFileRoute('/tools/')({
     const url = canonicalUrl('/tools', locale);
     const title = `Language learning calculators and tools | ${envConfigs.app_name}`;
     const description =
-      'Free calculators built on FSI class-hour data: how long a language takes, how much daily study a deadline needs, whether your window is realistic, and what a language you already speak is worth.';
+      'Free planning tools built on current NFATC programme baselines, transparent Category I derivations and disclosed assumptions for level, method and language transfer.';
     return {
       meta: [
         { title },

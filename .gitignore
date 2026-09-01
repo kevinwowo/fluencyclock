@@ -69,3 +69,10 @@ package-lock.json
 # link` appended that `.env*` line, which is how the earlier ordering broke.
 !.env.example
 !.env.*.example
+
+# Raw SEMrush exports. Derived conclusions live in docs/KEYWORDS.md and are
+# committed; the exports themselves are not. Two reasons: redistributing a
+# SEMrush export from a GitHub repo is a licence question nobody here has
+# answered, and a 50,000-row CSV does not belong in version control. Drop new
+# pulls in keywords/ and run `pnpm keywords:report` — see keywords/README.md.
+/keywords/*.csv

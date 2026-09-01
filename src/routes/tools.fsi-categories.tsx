@@ -12,7 +12,7 @@ import { Link } from '@/core/i18n/navigation';
 import { BASELINE_SOURCE_IDS } from '@/data/sources';
 import {
   DISPLAY_CATEGORY_LABELS,
-  TIER_HOURS,
+  FSI_MODEL,
   listLanguages,
 } from '@/lib/fsi';
 import type { FsiTier } from '@/lib/fsi';
@@ -24,13 +24,12 @@ import { getLocale } from '@/paraglide/runtime.js';
  *
  * A reference lookup rather than a calculation — nothing here is personalised.
  * It exists because two incompatible numbering schemes for the FSI categories
- * circulate, so "Category IV" is ambiguous by itself, and because the State
- * Department publishes its chart as an image, which is why per-language
- * assignments have to travel through third-party reproductions.
+ * circulate, so "Category IV" is ambiguous by itself. The current NFATC page
+ * and a legacy five-category form circulate together.
  *
- * Both schemes are shown for every band. Keying anything on a Roman numeral
- * would inherit somebody else's ambiguity permanently — see docs/MISTAKES.md
- * M-005, where treating I–V as official was the original error.
+ * Both labels are shown for reconciliation, but only the current NFATC values
+ * drive model v2. Keying on a legacy Roman numeral or hour constant would mix
+ * different source versions and different endpoints.
  */
 
 const PATH = '/tools/fsi-categories';
@@ -45,13 +44,13 @@ function FsiCategoriesPage() {
       url={url}
       slug="fsi-categories"
       schemaName="FSI language difficulty category lookup"
-      schemaDescription="Every language the Foreign Service Institute publishes an hour figure for, with both circulating category numbering schemes."
+      schemaDescription="Every language named on the current NFATC training-timeline page, with current class hours and the legacy category label."
       intro={
         <p>
-          Every language FSI publishes a figure for, its class hours, and{' '}
-          <strong>both</strong> category numbering schemes — because two
-          incompatible ones are in circulation and a Roman numeral on its own
-          does not tell you which.
+          Every language named on the current NFATC timeline, its class hours,
+          and the legacy category label readers may still encounter. Model v2
+          uses only the current values and its{' '}
+          <strong>{FSI_MODEL.target}</strong> endpoint.
         </p>
       }
     >
@@ -75,10 +74,10 @@ function FsiCategoriesPage() {
 
       {query && rows.length === 0 && (
         <p className="mt-8 text-sm text-muted-foreground">
-          Nothing matching “{query}”. FSI teaches what its diplomats need, so
-          plenty of genuinely difficult languages — Navajo, Basque, Icelandic —
-          have no published figure at all. A ranking that includes them has
-          switched sources without saying so.
+          Nothing matching “{query}”. The current NFATC page does not name
+          every language. Icelandic, for example, appears in legacy material
+          but not on the current page; Navajo and Basque are absent there too.
+          Model v2 returns nothing rather than mixing source versions.
         </p>
       )}
 
@@ -87,20 +86,26 @@ function FsiCategoriesPage() {
           const inTier = rows.filter((r) => r.tier === tier);
           if (!inTier.length) return null;
           const label = DISPLAY_CATEGORY_LABELS[tier];
+          const tierHours = inTier.map((row) => row.hours);
+          const minHours = Math.min(...tierHours);
+          const maxHours = Math.max(...tierHours);
           return (
             <section key={tier}>
               <h2 className="font-serif text-xl font-normal">
-                {TIER_HOURS[tier].toLocaleString()} class hours
+                {minHours === maxHours
+                  ? minHours.toLocaleString()
+                  : `${minHours.toLocaleString()}–${maxHours.toLocaleString()}`}{' '}
+                class hours
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 <span className="font-medium text-foreground">
                   {label.fourTier}
                 </span>{' '}
-                in the four-tier scheme ·{' '}
+                current ·{' '}
                 <span className="font-medium text-foreground">
                   {label.fiveTier}
                 </span>{' '}
-                in the five-tier scheme
+                legacy five-category label
               </p>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {inTier.map((r) => (
@@ -115,23 +120,18 @@ function FsiCategoriesPage() {
                     ) : (
                       r.name
                     )}
-                    {r.harderWithinTier && (
-                      <span
-                        className="text-muted-foreground"
-                        title="FSI marks this language as usually harder than others in its band"
-                      >
-                        {' '}
-                        ·{' '}
-                      </span>
-                    )}
+                    <span className="text-muted-foreground">
+                      {' '}
+                      — {r.hours.toLocaleString()} h / {r.weeks} weeks
+                      {r.baselineKind === 'derived-from-official' ? ' *' : ''}
+                    </span>
                   </li>
                 ))}
               </ul>
-              {inTier.some((r) => r.harderWithinTier) && (
+              {inTier.some((r) => r.baselineKind === 'derived-from-official') && (
                 <p className="mt-3 text-xs text-muted-foreground">
-                  A dot marks a language FSI flags as usually harder than others
-                  in the same band. No separate hour figure is published for
-                  those, so ours applies an estimated penalty.
+                  * Category I hours are transparent arithmetic: the page lists
+                  each language's weeks and a typical 23 class hours per week.
                 </p>
               )}
             </section>
@@ -141,20 +141,19 @@ function FsiCategoriesPage() {
 
       <section className="mt-14 border-t border-border pt-8 text-sm text-muted-foreground">
         <h2 className="font-medium text-foreground">
-          Why two numbering schemes exist
+          Why old tables do not match this one
         </h2>
         <p className="mt-3">
-          The hour bands are stable; the numbering is not. The four-tier scheme
-          places German at Category II. The five-tier scheme carves out a
-          separate Category II for a small group, pushing German to III and
-          everything below it down a number. So "Japanese is Category IV" and
-          "Japanese is Category V" are the same claim in two vocabularies.
+          The current page uses four categories and an integrated Speaking +
+          Listening score. A separate current Foreign Affairs Manual table and
+          many older five-category reproductions use S-3/R-3 and older
+          timelines. The labels overlap; the target and numbers do not always.
         </p>
         <p className="mt-3">
-          The practical rule: <strong>ask for the hours.</strong> A page quoting
-          a category with no hour figure cannot be reconciled with any other
-          page, and 600 / 900 / 1,100 / 2,200 are the quantities that actually
-          mean something.
+          The practical rule: <strong>ask for the source version, endpoint and
+          hours.</strong> Model v2 uses 552–690 / 828 / 1,012 / 2,200 class
+          hours. The old 600 / 900 / 1,100 sequence describes a different table,
+          not an alternate spelling of the current one.
         </p>
         <p className="mt-3">
           <Link
@@ -169,7 +168,7 @@ function FsiCategoriesPage() {
 
       <Sources
         ids={BASELINE_SOURCE_IDS}
-        intro="Where this table comes from. The State Department publishes its category chart as an image, so per-language assignment comes from independent reproductions that agree with each other and with the official hour bands."
+        intro="The current State Department page names the languages, weeks, class-hour bands and integrated Speaking + Listening endpoint used here."
       />
     </ToolLayout>
   );
@@ -198,7 +197,9 @@ export const Route = createFileRoute('/tools/fsi-categories')({
         code: l.code,
         name: l.name,
         tier: l.tier,
-        harderWithinTier: Boolean(l.harderWithinTier),
+        hours: l.baselineHours,
+        weeks: l.baselineWeeks,
+        baselineKind: l.baselineKind,
         slug:
           scenarios.find((s) => s.languageCode === l.code)?.slug ?? l.code,
       }));
@@ -218,7 +219,7 @@ export const Route = createFileRoute('/tools/fsi-categories')({
       locale: loaderData?.locale ?? 'en',
       title: 'FSI language categories and class hours',
       description:
-        'Look up any language FSI publishes a figure for: its class hours and both circulating category numbering schemes, because a Roman numeral alone is ambiguous.',
+        'Look up every language on the current NFATC timeline: current class hours, weeks, endpoint and the legacy category label readers may still see.',
     }),
   component: FsiCategoriesPage,
 });

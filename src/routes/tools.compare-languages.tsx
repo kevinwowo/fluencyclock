@@ -153,7 +153,7 @@ function ComparePage() {
             >
               the full ranking
             </Link>{' '}
-            if you want all thirty at once.
+            if you want all thirty-one at once.
           </p>
         </Answer>
       )}
@@ -184,7 +184,7 @@ export const Route = createFileRoute('/tools/compare-languages')({
 
     // Total parsing, same contract as the rest of the tools: unknown codes are
     // dropped rather than throwing, and the list is capped so a hand-edited
-    // URL cannot ask for thirty rows.
+    // URL cannot ask for thirty-one rows.
     const picked = params
       .getAll('pick')
       .filter((code) => getLanguage(code))

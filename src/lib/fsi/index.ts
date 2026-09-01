@@ -11,6 +11,7 @@ export type {
   Estimate,
   EstimateBreakdown,
   EstimateInput,
+  FsiBaselineKind,
   FsiTier,
   Language,
   Provenance,
@@ -20,8 +21,9 @@ export type {
 
 export {
   DISPLAY_CATEGORY_LABELS,
+  FSI_MODEL,
   LANGUAGES,
-  TIER_HOURS,
+  TIER_HOUR_RANGES,
   getLanguage,
   listLanguages,
 } from './languages';

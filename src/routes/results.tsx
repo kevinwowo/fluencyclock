@@ -11,6 +11,7 @@ import {
   buildEstimateParams,
   cefrToHsk,
   estimate,
+  FSI_MODEL,
   getMethodProfile,
   parseEstimateParams,
   recommend,
@@ -53,14 +54,14 @@ function ResultsPage() {
           {match.ceilingWarning && (
             <div className="mb-8 rounded-lg border border-foreground/20 bg-foreground/[0.03] p-5">
               <h2 className="font-serif text-lg">
-                {method.label} will not get you to {input.targetLevel}.
+                This model caps {method.label} below {input.targetLevel}.
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                This method tops out around {match.ceilingWarning.ceiling}. The
-                hours below are what it would take <em>if</em> it could, not a
-                prediction that it will. To actually reach{' '}
-                {input.targetLevel} you need feedback on what you produce —
-                which means a tutor or a class at some point.
+                Its assumed ceiling is {match.ceilingWarning.ceiling}. The hours
+                below are the arithmetic result before that ceiling, not a
+                prediction. Reaching {input.targetLevel} requires a plan with
+                sustained production and corrective feedback; that might include
+                a tutor, a class, or another method that genuinely supplies both.
               </p>
             </div>
           )}
@@ -161,7 +162,7 @@ function ResultsPage() {
             </ul>
             <p className="mt-4">
               <Link href="/how-we-test" className="underline underline-offset-4">
-                Every coefficient, and where it came from
+                Every input, its label, and its provenance
               </Link>
               {' · '}
               <Link
@@ -194,15 +195,11 @@ function Stat({ value, label }: { value: string; label: string }) {
 function Breakdown({ result }: { result: Estimate }) {
   const b = result.breakdown;
   const rows: [string, string][] = [
-    ['FSI baseline to professional proficiency', `${b.baselineHours} h`],
+    ['NFATC class-hour baseline', `${b.baselineHours} h`],
     [`Share of that needed for ${result.targetLevel}`, `× ${b.targetLevelFactor}`],
-    ['Languages you already speak', `× ${b.relatedLanguageFactor}`],
-    ['How you are studying', `× ${b.methodFactor}`],
+    ['Estimated related-language factor', `× ${b.relatedLanguageFactor}`],
+    ['Estimated study-method factor', `× ${b.methodFactor}`],
   ];
-  if (b.withinTierFactor !== 1) {
-    rows.push(['Harder than others in its group', `× ${b.withinTierFactor}`]);
-  }
-
   return (
     <details className="mt-6">
       <summary className="cursor-pointer text-sm font-medium">
@@ -246,6 +243,7 @@ export const Route = createFileRoute('/results')({
       absoluteUrl('/results', locale)
     }?${buildEstimateParams(input).toString()}`;
     const profile = buildProfileKey({
+      modelVersion: FSI_MODEL.version,
       language: input.languageCode,
       target: input.targetLevel,
       method: input.method,

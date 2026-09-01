@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
 import { publishedPosts } from '@/content/posts';
+import { publishedLevelPages } from '@/content/levels';
 import { publishedScenarios } from '@/content/scenarios';
 import { listComparisons } from '@/data/comparisons';
 import { listMerchants } from '@/data/merchants';
@@ -98,6 +99,15 @@ export function sitemapEntries(): Entry[] {
       lastModified: scenario.updated_at,
       changeFrequency: 'monthly',
       priority: 0.9,
+    });
+  }
+
+  for (const page of publishedLevelPages(baseLocale)) {
+    entries.push({
+      path: `/language-levels/${page.slug}`,
+      lastModified: page.updated_at,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     });
   }
 

@@ -21,7 +21,7 @@ import { cefrRank, estimate, getMethodProfile } from '@/lib/fsi';
  * sentence admitting judgement.
  */
 
-/** Spanish is the cheapest band; Japanese the most expensive. Both, for range. */
+/** Spanish is the most-searched Category I language; Japanese is Category IV. */
 const SAMPLE = [
   { code: 'es', name: 'Spanish' },
   { code: 'ja', name: 'Japanese' },

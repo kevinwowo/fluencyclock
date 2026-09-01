@@ -64,13 +64,14 @@ function verdict(r: ReachableLevelResult, months: number, hoped: string) {
   if (r.monthsNeeded === null) {
     return {
       tone: 'warning' as const,
-      headline: `Not this way — ${hoped} is above what this method reaches.`,
+      headline: `Not in this model — ${hoped} is above the method's assumed ceiling.`,
       body: (
         <>
           <p>
-            The deadline is not the problem. Studying like this tops out around{' '}
-            <strong>{r.methodCeiling}</strong>, so no number of months gets you
-            to {hoped}. That is a ceiling, not a slow climb.
+            The deadline is not the binding input. This planning model caps the
+            method around <strong>{r.methodCeiling}</strong>, so it will not
+            produce a {hoped} timeline. That cap is a disclosed judgement, not
+            a universal limit established by NFATC.
           </p>
           <p>
             In {months} months at this pace you would reach{' '}
@@ -129,7 +130,7 @@ function CanILearnInPage() {
       url={url}
       slug="can-i-learn-in"
       schemaName="Language deadline feasibility checker"
-      schemaDescription="Says what CEFR level a fixed study window and pace actually reaches, using FSI class-hour data."
+      schemaDescription="Estimates the CEFR level a fixed window and pace reaches from current NFATC programme baselines and disclosed model assumptions."
       intro={
         <p>
           A yes or a no, and then the level your window actually buys. Most
@@ -248,7 +249,7 @@ export const Route = createFileRoute('/tools/can-i-learn-in')({
       locale: loaderData?.locale ?? 'en',
       title: 'Can I learn a language in 3 months?',
       description:
-        'Set your window and pace and get the CEFR level it actually reaches, from FSI class-hour data. Answers the question rather than hedging it.',
+        'Set your window and pace and get a modelled CEFR outcome from current NFATC programme baselines, with the method assumptions shown.',
     }),
   component: CanILearnInPage,
 });

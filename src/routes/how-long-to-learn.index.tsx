@@ -14,9 +14,9 @@ import { getLocale } from '@/paraglide/runtime.js';
  * Index of scenario pages, ordered by how much work the language is.
  *
  * Doubles as the honest version of a "hardest languages" listicle: the same
- * comparison people search for, built from FSI's published figures rather
- * than someone's ranking, and each row leads to a page that says what the
- * hours are actually spent on.
+ * comparison people search for, built from current NFATC programme baselines
+ * rather than someone's invented ranking, and each row leads to a page that
+ * states the benchmark's conditions and the site's assumptions.
  */
 
 function ScenarioIndexPage() {
@@ -37,9 +37,11 @@ function ScenarioIndexPage() {
             How long each language takes
           </h1>
           <p className="mt-4 text-muted-foreground">
-            The Foreign Service Institute's published class-hour figures for
-            reaching professional working proficiency, and what those hours
-            actually go on. Ordered by difficulty, not by popularity.
+            Current NFATC programme baselines for reaching an integrated ILR 3
+            in speaking and listening, and what those hours actually go on.
+            Categories II–IV print hour totals; Category I values are this
+            site&rsquo;s transparent weeks×23 derivations. Ordered by hours, not
+            by popularity.
           </p>
 
           <div className="mt-10 overflow-x-auto">
@@ -47,7 +49,9 @@ function ScenarioIndexPage() {
               <thead>
                 <tr className="border-b border-border text-left">
                   <th className="py-2 pr-4 font-medium">Language</th>
-                  <th className="py-2 pr-4 font-medium">FSI hours</th>
+                  <th className="py-2 pr-4 font-medium">
+                    Model v2 baseline hours
+                  </th>
                   <th className="py-2 font-medium">Band</th>
                 </tr>
               </thead>
@@ -65,19 +69,22 @@ function ScenarioIndexPage() {
                         {r.name}
                       </Link>
                     </td>
-                    <td className="py-3 pr-4 tabular-nums">{r.hours}</td>
+                    <td className="py-3 pr-4 tabular-nums">
+                      {r.hours}
+                      {r.baselineKind === 'derived-from-official' ? ' *' : ''}
+                    </td>
                     <td className="py-3 capitalize text-muted-foreground">
                       {r.band}
-                      {r.harder && (
-                        <span className="ml-1 text-foreground">
-                          + flagged harder
-                        </span>
-                      )}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            <p className="mt-3 text-xs text-muted-foreground">
+              * Derived from the language&rsquo;s listed weeks and the page&rsquo;s
+              typical 23 class hours per week. Unmarked rows use an hour total
+              printed by the current source.
+            </p>
           </div>
 
           <ul className="mt-10 space-y-6">
@@ -114,18 +121,19 @@ function ScenarioIndexPage() {
             >
               the easiest
             </Link>
-            , across all thirty we model.
+            , across the 30 languages with scenario pages.
           </p>
 
           <p className="mt-12 border-t border-border pt-8 text-sm text-muted-foreground">
-            These are FSI's figures for full-time classroom study, which is
-            almost certainly not how you plan to learn.{' '}
+            These baselines come from a programme whose current page describes
+            a typical week as 23 class hours plus 17 hours of self-study, which
+            is almost certainly not how you plan to learn.{' '}
             <Link href="/calculator" className="underline underline-offset-4">
               The calculator adjusts them
             </Link>{' '}
             for your target level, the languages you already speak, and how you
-            actually study — and covers thirty languages, not just the six
-            written up here.
+            actually study. It covers all 31 modelled languages, including
+            Malay, which does not have a separate scenario page.
           </p>
         </div>
       </main>
@@ -148,8 +156,8 @@ export const Route = createFileRoute('/how-long-to-learn/')({
           name: language.name,
           hours: language.baselineHours,
           band: language.tier.replace('-', ' '),
-          harder: language.harderWithinTier,
           category: DISPLAY_CATEGORY_LABELS[language.tier].fourTier,
+          baselineKind: language.baselineKind,
         };
       })
       .filter((r): r is NonNullable<typeof r> => r !== null)
@@ -161,7 +169,7 @@ export const Route = createFileRoute('/how-long-to-learn/')({
     const url = loaderData?.url ?? `${envConfigs.app_url}/how-long-to-learn`;
     const title = `How long each language takes | ${envConfigs.app_name}`;
     const description =
-      "FSI's published class-hour figures for every language we have written up, and what those hours actually go on.";
+      'Current NFATC class-hour baselines — printed for Categories II–IV and transparently derived from listed weeks for Category I — for every language with a scenario page.';
     return {
       meta: [
         { title },

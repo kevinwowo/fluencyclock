@@ -17,6 +17,18 @@ import { baseLocale } from '@/paraglide/runtime.js';
  * compete with one.
  */
 export const BLOG_POST_SLUGS = [
+  'cantonese-six-or-nine-tones',
+  'ebbinghaus-measured-savings',
+  'supermemo-ninety-percent-is-a-setting',
+  'native-vocabulary-counting-methods',
+  'jlpt-nine-hundred-hours',
+  'hsk-levels-changed-underneath',
+  'bilingualism-and-dementia',
+  'critical-period-is-not-a-cliff',
+  'how-many-languages-there-are',
+  'spanish-speaker-counts',
+  'thousand-hour-fluency-claim',
+  'character-counts-two-official-lists',
   'ten-thousand-hours',
   'fifteen-minutes-a-day',
   'app-only-ceiling',
@@ -52,7 +64,13 @@ export const BLOG_POST_SLUGS = [
 export type BlogPostMeta = {
   title: string;
   description: string;
+  /** Search/social title can be shorter than the editorial H1. */
+  seo_title?: string;
+  /** Search/social description can be tighter than the visible standfirst. */
+  seo_description?: string;
   created_at: string;
+  /** Date of the latest substantive editorial revision, when applicable. */
+  updated_at?: string;
   author_name?: string;
   author_image?: string;
   image?: string;
@@ -82,9 +100,15 @@ export type BlogPost = {
   slug: string;
   title: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  /** Locale of the MDX actually resolved, which may differ after fallback. */
+  contentLocale: string;
   image?: string;
   /** ISO date string — serializable across loader/server-fn boundaries */
   createdAt: string;
+  /** ISO date string; falls back to createdAt when the post was never revised. */
+  updatedAt: string;
   authorName?: string;
   authorImage?: string;
   /**
@@ -104,28 +128,39 @@ const postModules = import.meta.glob<PostModule>('/src/content/posts/*.mdx', {
   eager: true,
 });
 
-export function loadLocalPost(
+export function resolveLocalPost(
   slug: string,
   locale: string
-): PostModule | null {
+): { mod: PostModule; locale: string } | null {
   if (!BLOG_POST_SLUGS.includes(slug as (typeof BLOG_POST_SLUGS)[number])) {
     return null;
   }
-  return (
-    postModules[`/src/content/posts/${slug}.${locale}.mdx`] ??
-    postModules[`/src/content/posts/${slug}.${baseLocale}.mdx`] ??
-    null
-  );
+  const exact = postModules[`/src/content/posts/${slug}.${locale}.mdx`];
+  if (exact) return { mod: exact, locale };
+  const fallback = postModules[`/src/content/posts/${slug}.${baseLocale}.mdx`];
+  return fallback ? { mod: fallback, locale: baseLocale } : null;
 }
 
-function localPostToItem(slug: string, meta: BlogPostMeta): BlogPost {
+export function loadLocalPost(slug: string, locale: string): PostModule | null {
+  return resolveLocalPost(slug, locale)?.mod ?? null;
+}
+
+function localPostToItem(
+  slug: string,
+  meta: BlogPostMeta,
+  contentLocale: string
+): BlogPost {
   return {
     slug,
     title: meta.title,
     description: meta.description,
+    seoTitle: meta.seo_title,
+    seoDescription: meta.seo_description,
+    contentLocale,
     image: meta.image,
     draft: meta.draft,
     createdAt: new Date(meta.created_at).toISOString(),
+    updatedAt: new Date(meta.updated_at ?? meta.created_at).toISOString(),
     authorName: meta.author_name,
     authorImage: meta.author_image,
     source: 'local',
@@ -141,10 +176,17 @@ export function publishedPosts(locale: string = baseLocale): BlogPost[] {
 export function getLocalPosts(locale: string): BlogPost[] {
   return BLOG_POST_SLUGS.map((slug) => ({
     slug: slug as string,
-    mod: loadLocalPost(slug, locale),
+    resolved: resolveLocalPost(slug, locale),
   }))
-    .filter((m): m is { slug: string; mod: PostModule } => m.mod !== null)
-    .map(({ slug, mod }) => localPostToItem(slug, mod.meta))
+    .filter(
+      (m): m is {
+        slug: string;
+        resolved: { mod: PostModule; locale: string };
+      } => m.resolved !== null
+    )
+    .map(({ slug, resolved }) =>
+      localPostToItem(slug, resolved.mod.meta, resolved.locale)
+    )
     .sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -156,5 +198,8 @@ export function formatPostDate(dateIso: string, locale: string): string {
     year: 'numeric',
     month: locale === 'zh' ? 'long' : 'short',
     day: 'numeric',
+    // Frontmatter dates are calendar dates, not moments in the reader's
+    // timezone. Without this, 2026-09-01 renders as Aug 31 in the Americas.
+    timeZone: 'UTC',
   }).format(new Date(dateIso));
 }

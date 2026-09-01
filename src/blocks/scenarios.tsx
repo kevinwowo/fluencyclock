@@ -42,8 +42,11 @@ export function Scenarios() {
                 <h3 className="font-medium">{s.title}</h3>
                 {language && (
                   <p className="text-sm text-muted-foreground">
-                    {language.baselineHours} FSI class hours to professional
-                    proficiency
+                    {language.baselineHours}{' '}
+                    {language.baselineKind === 'derived-from-official'
+                      ? 'class hours derived from the NFATC schedule'
+                      : 'NFATC class hours'}{' '}
+                    to integrated oral ILR 3
                   </p>
                 )}
                 <p className="text-sm leading-relaxed text-muted-foreground">

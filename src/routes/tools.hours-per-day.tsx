@@ -43,20 +43,20 @@ function describe(result: DailyMinutesResult, months: number, daysPerWeek: numbe
   if (verdict === 'unreachable') {
     return {
       tone: 'warning' as const,
-      headline: `No amount of daily study gets you to ${e.targetLevel} this way.`,
+      headline: `This model caps the method below ${e.targetLevel}.`,
       body: (
         <>
           <p>
-            The limit is the method, not the calendar. On its own, this way of
-            studying tops out around <strong>{e.ceiling}</strong>, and adding
-            hours does not move the ceiling — so there is no honest number to
-            put here.
+            The binding input is the modelled method ceiling, not the calendar.
+            This planning model caps the method around{' '}
+            <strong>{e.ceiling}</strong>, so it does not print the arithmetic as
+            a prediction. The ceiling is our judgement, not an NFATC result.
           </p>
           <p>
-            Two real options: aim at {e.ceiling} within the same deadline, or
-            change how you study. The gap above B1 is made of correction and
-            unpredictable questions, which is why the methods that clear it all
-            involve another person.
+            Two model-consistent options are to aim at {e.ceiling} within the
+            same deadline or select a method that supplies sustained production
+            and corrective feedback. A tutor or class can supply both, but they
+            are not the only conceivable routes.
           </p>
         </>
       ),
@@ -67,16 +67,16 @@ function describe(result: DailyMinutesResult, months: number, daysPerWeek: numbe
   if (verdict === 'punishing') {
     return {
       tone: 'warning' as const,
-      headline: `${daily} a day — this is a full-time job.`,
+      headline: `${daily} a day — this is full-time training intensity.`,
       body: (
         <>
           <p>
             Reaching {e.targetLevel} in {months} months would take{' '}
             <strong>{result.hoursPerWeek} hours a week</strong>, which across{' '}
-            {daysPerWeek} days is {daily} a day. FSI's own full-time programme
-            runs about {IMPLAUSIBLE_HOURS_PER_DAY} hours of class plus
-            homework, so past this the figure describes a career change rather
-            than a study plan.
+            {daysPerWeek} days is {daily} a day. The current NFATC page describes
+            a typical week of 23 class hours plus 17 hours of self-study. The
+            tool uses about {IMPLAUSIBLE_HOURS_PER_DAY} class hours a day plus
+            homework as a full-time-intensity warning, not a hard human limit.
           </p>
           <p>
             The deadline is the thing to change. The total —{' '}
@@ -119,11 +119,11 @@ function HoursPerDayPage() {
       url={url}
       slug="hours-per-day"
       schemaName="Daily study time calculator"
-      schemaDescription="Works out the daily study time a language deadline requires, from FSI class-hour data."
+      schemaDescription="Estimates the daily study time a language deadline requires from current NFATC programme baselines and disclosed model assumptions."
       intro={
         <p>
           You have a date in mind. This works out what it costs per day — and
-          says so when the method you picked cannot get there at any pace.
+          surfaces the model's method ceiling instead of hiding it in a number.
         </p>
       }
     >
@@ -245,7 +245,7 @@ export const Route = createFileRoute('/tools/hours-per-day')({
       locale: loaderData?.locale ?? 'en',
       title: 'How many hours a day to learn a language',
       description:
-        'Set a deadline and get the daily study time it needs, from FSI class-hour data — or a plain answer that the method you chose cannot get there at any pace.',
+        'Estimate daily study from current NFATC programme baselines and disclosed assumptions; targets above a modelled method ceiling are labelled, not hidden.',
     }),
   component: HoursPerDayPage,
 });

@@ -1,8 +1,9 @@
 export const meta = {
   title: 'Where this model is wrong',
   description:
-    'Four errors this calculator has actually shipped, what each one produced, and what changed. Published because a site that traces other people’s sourcing failures should be able to show its own.',
+    'Five errors this calculator has actually shipped, what each one produced, and what changed. Published because a site that traces other people’s sourcing failures should be able to show its own.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/where-this-model-is-wrong.jpg',
   draft: false,
@@ -10,7 +11,7 @@ export const meta = {
 
 Most of the posts here trace somebody else's number to a source it does not have. This one is about ours.
 
-Four errors this model has shipped, what each produced, and what changed. They are logged in the repository as they happen; this is the readable version.
+Five errors this model has shipped, what each produced, and what changed. They are logged in the repository as they happen; this is the readable version.
 
 ## 1,782 hours for A2 Chinese
 
@@ -36,22 +37,35 @@ That is the worst error on this list, because unlike a wrong estimate it could h
 
 The level factors — how much of the full figure each CEFR level costs — carried a source URL to Cambridge English. The URL was **fabricated and returned 404**.
 
-The factors themselves were fine; when the real page was found, all six landed inside Cambridge's published bands. But for some period this site displayed a citation to a page that had never existed, while criticising other sites for unsourced numbers.
+The real page supported using Cambridge's cumulative curve as an input, but it
+also showed why the factors must not be described as a level-by-level fit: 0.27
+times the 750-hour C1 midpoint gives 202.5 hours at A2, just above Cambridge's
+180–200 band. For some period this site displayed a citation to a page that had
+never existed while criticising other sites for unsourced numbers; the URL and
+the overstatement have both been corrected.
 
 **What changed.** Every URL in the citation registry must have been actually requested, with the date recorded. A 403 is marked as bot-blocked rather than deleted, because publishers and help centres refuse automated fetches and a 403 is not a dead link.
 
 ## An interpreting body cited on the Latin page
 
-Two pages here cover languages FSI does not measure — [American Sign Language](/how-long-to-learn/sign-language) and [Latin](/how-long-to-learn/latin) — and both cite substitute frameworks instead of an hour figure.
+Two pages here cover languages the current NFATC page does not name — [American Sign Language](/how-long-to-learn/sign-language) and [Latin](/how-long-to-learn/latin) — and both cite substitute frameworks instead of inventing a current baseline.
 
 Those substitutes were pooled into one shared list. So the Latin page cited the Registry of Interpreters for the Deaf.
 
-**What changed.** Substitute sources are per page, with a test forbidding two pages from sharing one. What stands in for FSI is specific to the language; there is no generic "no baseline" bibliography.
+**What changed.** Substitute sources are per page, with a test forbidding two pages from sharing one. Evidence for the absence of a current baseline is specific to the language; there is no generic "no baseline" bibliography.
+
+## A current endpoint described with legacy numbers
+
+The first model stored **600 / 900 / 1,100 / 2,200** as though they were the current State Department training table. Those familiar numbers still circulate widely, but the current NFATC page uses a different endpoint and different values: Category I spans 24–30 weeks, Category II is 828 class hours, Category III is 1,012, and Category IV is 2,200.
+
+The difference is not just an annual data refresh. The current page targets an integrated ILR 3 in speaking and listening. A separate current Foreign Affairs Manual table uses S-3/R-3 and gives Spanish 24 weeks rather than the NFATC page's 30. Combining an hour value from one with the endpoint label from the other created a dataset that no official page actually published.
+
+**What changed.** The model is now versioned as `nfatc-integrated-ilr3-v2`. Every estimate carries that version in its analytics profile, so results collected before and after the migration are not silently compared. Category I is stored per language — 552 or 690 hours, transparently derived from the published weeks and 23-hour class week — and the old five-category table remains only as labelled historical context. The current page publishes no numerical “usually harder” surcharge, so the old 15% within-band penalty was removed rather than smuggled into v2.
 
 ## What these have in common
 
-Three of the four passed a full green test suite. The pattern is not carelessness — it is that **the tests encoded what I had thought of**, and each error was a category I had not.
+Four of the five passed a full green test suite. The pattern is not carelessness — it is that **the tests encoded what I had thought of**, and each error was a category I had not.
 
 Which is the honest limit of any of this. The estimates here are better sourced than most in this field and they are still a model, built by one person, with coefficients that are marked as estimates because that is what they are. [The methodology page](/how-we-test) lists every factor, its source, and its confidence.
 
-If you find one that is wrong, it is worth telling me. Two of the four above were caught by looking at output and thinking "that cannot be right", which is a technique available to anybody.
+If you find one that is wrong, it is worth telling me. Two of the five above were caught by looking at output and thinking "that cannot be right", which is a technique available to anybody.

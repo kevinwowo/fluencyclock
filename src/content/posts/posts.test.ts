@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { SCENARIO_SLUGS } from '@/content/scenarios';
 import { postSourceIds } from '@/data/sources';
 
-import { BLOG_POST_SLUGS, getLocalPosts, publishedPosts } from './index';
+import {
+  BLOG_POST_SLUGS,
+  getLocalPosts,
+  formatPostDate,
+  publishedPosts,
+  resolveLocalPost,
+} from './index';
 import { relatedPosts, relatedSlugs } from './related';
 
 /**
@@ -24,6 +30,20 @@ const dir = join(process.cwd(), 'src/content/posts');
 const posts = getLocalPosts('en');
 const sourceOf = (slug: string) =>
   readFileSync(join(dir, `${slug}.en.mdx`), 'utf8');
+const RELEASE_2026_09_01_SLUGS = [
+  'bilingualism-and-dementia',
+  'cantonese-six-or-nine-tones',
+  'character-counts-two-official-lists',
+  'critical-period-is-not-a-cliff',
+  'ebbinghaus-measured-savings',
+  'how-many-languages-there-are',
+  'hsk-levels-changed-underneath',
+  'jlpt-nine-hundred-hours',
+  'native-vocabulary-counting-methods',
+  'spanish-speaker-counts',
+  'supermemo-ninety-percent-is-a-setting',
+  'thousand-hour-fluency-claim',
+] as const;
 
 describe('post registry integrity', () => {
   it('loads every registered slug', () => {
@@ -67,17 +87,75 @@ describe('post registry integrity', () => {
   it('dates and attributes every post', () => {
     for (const p of posts) {
       expect(p.createdAt, p.slug).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      expect(p.updatedAt, p.slug).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      expect(new Date(p.updatedAt).getTime(), p.slug).toBeGreaterThanOrEqual(
+        new Date(p.createdAt).getTime()
+      );
       expect(p.authorName, `${p.slug} has no byline`).toBeTruthy();
     }
+  });
+
+  it('keeps date-only frontmatter on the intended calendar day', () => {
+    expect(formatPostDate('2026-09-01T00:00:00.000Z', 'en')).toBe(
+      'Sep 1, 2026'
+    );
+  });
+
+  it('records substantive revisions separately from publication dates', () => {
+    const revised = posts.find((post) => post.slug === 'fsi-600-hours-misquoted');
+    const unchanged = posts.find((post) => post.slug === 'hsk-cefr-dispute');
+
+    expect(revised?.createdAt.startsWith('2026-08-08')).toBe(true);
+    expect(revised?.updatedAt.startsWith('2026-09-01')).toBe(true);
+    expect(unchanged?.updatedAt).toBe(unchanged?.createdAt);
   });
 
   it('writes a distinct title and description per post', () => {
     expect(new Set(posts.map((p) => p.title)).size).toBe(posts.length);
     expect(new Set(posts.map((p) => p.description)).size).toBe(posts.length);
   });
+
+  it('gives every draft a compact search title and description without shortening its H1', () => {
+    for (const p of posts.filter((post) => post.draft)) {
+      expect(p.seoTitle, `${p.slug} has no seo_title`).toBeTruthy();
+      expect(p.seoDescription, `${p.slug} has no seo_description`).toBeTruthy();
+      expect(
+        `${p.seoTitle} | FluencyClock`.length,
+        `${p.slug} search title is too long`
+      ).toBeLessThanOrEqual(70);
+      expect(
+        p.seoDescription!.length,
+        `${p.slug} search description is too long`
+      ).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('reports the locale of the MDX actually resolved after fallback', () => {
+    expect(resolveLocalPost('cantonese-six-or-nine-tones', 'zh')?.locale).toBe(
+      'en'
+    );
+    expect(resolveLocalPost('cantonese-six-or-nine-tones', 'en')?.locale).toBe(
+      'en'
+    );
+  });
 });
 
 describe('the review gate', () => {
+  it('publishes the user-approved 2026-09-01 release with compact search metadata', () => {
+    for (const slug of RELEASE_2026_09_01_SLUGS) {
+      const post = posts.find((candidate) => candidate.slug === slug);
+      expect(post, `${slug} is missing from the post registry`).toBeDefined();
+      expect(post!.draft, `${slug} is still a draft`).toBe(false);
+      expect(post!.createdAt.startsWith('2026-09-01'), slug).toBe(true);
+      expect(post!.seoTitle, `${slug} has no seo_title`).toBeTruthy();
+      expect(post!.seoDescription, `${slug} has no seo_description`).toBeTruthy();
+      expect(`${post!.seoTitle} | FluencyClock`.length, slug).toBeLessThanOrEqual(
+        70
+      );
+      expect(post!.seoDescription!.length, slug).toBeLessThanOrEqual(160);
+    }
+  });
+
   it('keeps drafts out of the published set', () => {
     const published = publishedPosts('en').map((p) => p.slug);
     for (const p of posts) {
@@ -93,6 +171,18 @@ describe('the review gate', () => {
       'utf8'
     );
     expect(route).toMatch(/post\.draft[\s\S]{0,200}noindex/);
+  });
+
+  it('uses the resolved content locale for canonical and Article language', () => {
+    const route = readFileSync(
+      join(process.cwd(), 'src/routes/blog/$slug.tsx'),
+      'utf8'
+    );
+    expect(route).toContain(
+      'canonicalUrl(`/blog/${post.slug}`, post.contentLocale)'
+    );
+    expect(route).toContain('inLanguage: post.contentLocale');
+    expect(route).toContain('dateModified: post.updatedAt');
   });
 });
 

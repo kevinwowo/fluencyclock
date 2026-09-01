@@ -95,7 +95,7 @@ function WhichLanguagePage() {
         <Answer
           headline={
             ceilingBound
-              ? `Nothing reaches ${hoped} this way — the method is the limit, not the time.`
+              ? `This model caps the method below ${hoped}, regardless of language.`
               : `No language reaches ${hoped} in ${months} months at this pace.`
           }
           tone="warning"
@@ -105,9 +105,10 @@ function WhichLanguagePage() {
               must not explain one as the other. */}
           {ceilingBound ? (
             <p>
-              Studying this way tops out below {hoped} for every language here,
-              so extending the window changes nothing. No number of months gets
-              you there — that is a ceiling, not a slow climb.
+              This planning model gives the selected method a ceiling below{' '}
+              {hoped} for every language here, so extending the window does not
+              change its result. The ceiling is a disclosed judgement, not a
+              universal limit proven by the source timeline.
             </p>
           ) : (
             <p>
@@ -171,8 +172,9 @@ function WhichLanguagePage() {
             Not in this window
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Shown rather than hidden. Knowing that Mandarin needs four times
-            what Spanish does is the most useful single fact in this dataset,
+            Shown rather than hidden. Knowing that the current baseline for
+            Mandarin is about 3.2 times the Spanish baseline is one of the
+            most useful facts in this dataset,
             and filtering it out would remove it.
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
@@ -199,8 +201,9 @@ function WhichLanguagePage() {
           >
             almost impossible to practise
           </Link>
-          ; Spanish beats Italian at identical hours because of what surrounds
-          it. Nothing published measures that, including this.
+          . Italian and Portuguese have the same 552-hour derived baseline,
+          yet access to people, media and a reason to use one can reverse the
+          practical choice. This tool does not measure those factors.
         </p>
       )}
     </ToolLayout>

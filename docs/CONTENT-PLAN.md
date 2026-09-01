@@ -1,4 +1,4 @@
-# 内容计划 — 30 篇博客 / 20 个工具
+# 内容计划 — 42 篇博客 / 20 个工具
 
 **这份文档的作用**：在写之前先证明每一页值得存在。写完之后它是清单，写之前它是筛子。
 
@@ -50,7 +50,7 @@
 
 ---
 
-## 二、30 篇清单
+## 二、最初 30 篇清单
 
 状态：`⬜ 待写` / `🔍 待核实来源` / `✅ 已发布` / `⛔ 阻塞`
 
@@ -60,9 +60,9 @@
 |---|---|---|---|
 | A1 | 「一万小时成为专家」 | Ericsson 1993 原文 vs Gladwell 的转述。原文讲的是刻意练习和小提琴手，没说一万 | 🔍 |
 | A2 | 「Duolingo 34 小时 = 一学期大学课程」 | Duolingo 自费研究，样本与利益冲突 | 🔍 |
-| A3 | 「JLPT N1 需要 900 小时」 | 日本语能力试验官方**不公布学时**。这个数从哪来 | ⛔ 需批次 4 |
-| A4 | 「HSK 4 需要 X 小时」 | HSK 3.0（2021）重构后新旧级别不可比 | ⛔ 需批次 4 |
-| A5 | 「FSI 说西语 600 小时」——**这个是真的**，但被误引 | 600 小时到的是 ILR 3 不是「流利」，且是全日制小班 | ⬜ |
+| A3 | 「JLPT N1 需要 900 小时」 | 日本语能力试验官方**不公布学时**。这个数从哪来 | ✅ 已发布 |
+| A4 | 「HSK 4 需要 X 小时」 | HSK 3.0（2021）重构后新旧级别不可比 | ✅ 已发布 |
+| A5 | 「FSI 说西语 600 小时」 | 600 是旧表常见值；现行 NFATC 为西语 30 周 × 每周 23 课时 = 690，且端点为口语+听力综合 ILR 3 | ✅ 已发布稿迁移到现行口径 |
 | A6 | 「成人学语言比小孩慢」 | 研究说成人在**初期更快**，差距在最终口音。反直觉且有据 | 🔍 |
 | A7 | 「每天 15 分钟就能学会一门语言」 | 用本站模型直接算：15 分钟到 B2 要多少年 | ⬜ |
 | A8 | 「沉浸式最快」——多快，以及为什么不总是 | 模型里 immersion 因子的依据 | ⬜ |
@@ -72,9 +72,9 @@
 | # | 那个数字 | 追什么 | 状态 |
 |---|---|---|---|
 | B1 | 「3,000 词就能流利」 | 语料库覆盖率研究 vs 「流利」的定义漂移 | 🔍 |
-| B2 | 「母语者掌握 20,000-35,000 词」 | 测量方法差异导致的三倍分歧 | 🔍 |
-| B3 | 「2,000 个汉字够读报纸」 | 常用字表 vs 实际覆盖率 | 🔍 |
-| B4 | Anki 的「间隔重复能记住 90%」 | SuperMemo 的原始算法主张与实测 | 🔍 |
+| B2 | 「母语者掌握 20,000-35,000 词」 | 测量方法差异导致的三倍分歧 | ✅ 已发布 |
+| B3 | 「2,000 个汉字够读报纸」 | 常用字表 vs 实际覆盖率 | ✅ 已发布 |
+| B4 | Anki 的「间隔重复能记住 90%」 | SuperMemo 的原始算法主张与实测 | ✅ 已发布 |
 
 ### C. 方法与产品类（6 篇，**这批离商家最近，披露要求最严**）
 
@@ -109,7 +109,8 @@
 | E6 | 听力是最大的时间黑洞 | 拉丁语页反证：去掉听力后结构完全不同 | ⬜ |
 | E7 | 停学之后忘得多快 | ⛔ 没有可引用的衰减数据 | ⛔ |
 
-**已写完 30 篇**（1 篇已发布 + 29 篇草稿待审，见 `docs/REVIEW-QUEUE.md`）。
+**已发布 42 篇**。2026-09-01 新增的 12 篇由用户明确选择同日发布；审核与残余风险记录
+见 `docs/REVIEW-QUEUE.md`。
 
 实际清单与上表有出入，因为写的过程中做了两处调整：
 
@@ -122,6 +123,48 @@
 
 ---
 
+## 二点五、选题池
+
+**由 `/blog-topics` 补货，人工挑。** 流程见 `docs/BLOG-WORKFLOW.md`。
+
+上面 30 篇的计划已全部写完，A3/A4/E7 三条阻塞。这一节是接下来写什么的唯一来源。
+
+每行必须填满。**填不出的格子写 `TODO(data)`，不许填一个看起来合理的数** ——
+数据诚信红线对这张表和对正文一视同仁。
+
+首批由 `/blog-topics` 于 2026-08-30 从 SERP 实际排名页挖出（竞对 Organic Positions
+还没拉，走的是「搜主战场词 → 抓前排页面」的兜底路径）。
+
+| 那个数字 | 谁在传（2026-08-30 读到） | 有无原始出处 | 最近关键词 | 本站已有来源？ | 状态 |
+|---|---|---|---|---|---|
+| 「2,000-3,000 字够基本识字」 | migaku.com 排行页原文；babbel 只说 "thousands" 且链到另一个博客 | **无**。但两份官方文件都在：日本 常用漢字表 2,136（表格自己第 1 页写着），中国 通用规范汉字表 一级 3,500（教育部页明写「义务教育阶段的识字标准」） | `how long does it take to learn kanji` 40/mo KD 8；字符簇合计约 140/mo | 已建 `joyoKanji` / `moeCharTable` / `tygfhzbNotice` | ✅ 已发布 `character-counts-two-official-lists` |
+| 「学西语要 1,000 小时才流利」 | Lingoda 明写 "Reaching Spanish fluency levels takes around 1000 hours"，不给出处；最终稿只用这一条可完整追溯的页面 | 同页把 1,000 当 C2，六级表高度贴近 Cambridge English guided hours；这是复用线索，不是已证明出处 | 西语簇 12,190/mo（主词 4,400 KD 18） | `lingodaSpanishHours` / `cambridgeHours` / `fsi` | ✅ 已发布 `thousand-hour-fluency-claim`：保留 Cambridge 关系为推断，并用现行 690 基线展示「相近数字不等于相同定义」 |
+| ✅ 已起草 `cantonese-six-or-nine-tones` ——「粤语有 6 到 9 个声调」 | migaku.com："Cantonese has six to nine tones" —— **无出处** | 待查。6 vs 9 的分歧本身是真的（入声算不算独立调） | TODO(data) 未查 | `cantonese-is-not-a-dialect` 已写，角度不同 | 🔍 待查 |
+| 「2,200 小时 = 88 周 × 每周 25 小时」 | migaku.com 把 FSI 学时换算成周数呈现 | FSI 本身就公布周数，**这条可能是有出处的** —— 若确实有，按判据直接毙掉 | 排行簇 223,310/mo | `fsi` / `fsiCategories` | 🔍 待查（很可能不成立） |
+| 「学语言能把痴呆推迟 4-5 年」 | 语言 app 营销常用；正文不把营销重复当证据 | 2020 Meta：AD 症状报告晚 4.7 年、诊断晚 3.3 年，但发病风险无显著降低；观察性且异质 | dementia 350/mo + alzheimer 130/mo，KD 极低 | `bilingualDementiaMeta2020` / `bilingualDementiaReview` / `bilingualAdvantageML` | ✅ 已发布 `bilingualism-and-dementia`，保留医疗边界与非医疗建议声明 |
+| 「西语 A1 100-150h / A2 200 / B1 400 / B2 600 / C1 800 / C2 1000+」 | lingoda.com 西语等级页整张表，**无出处** | 数值高度贴近 Cambridge English guided hours；只能写“可能复用/借用”，不能写成已证实来源 | 等级簇 35,350/mo（见 `docs/KEYWORDS.md`） | `lingodaSpanishHours` / `cambridgeHours` | ✅ 已并入 `thousand-hour-fluency-claim`，增量是对跨语言复用线索的审计，不发布精确替代值 |
+| ~~「CEFR 每级学时阶梯」~~ | fluentu.com 列了 70-80 / 80-100 / 150-180 / 240-260 / 200-240 / 180-240，全部无出处 | — | — | — | ⛔ **毙**：`cefr-levels-explained` 已经写了「那些学时来自一家考试机构、讲的是它自己的考试」 |
+
+**等级簇（35,350/mo）不在这张表里，因为它不是博客题。** 它是落地页机会
+（每语种一页，非每等级一页），属于 CLAUDE.md 「新建落地页先问」的范围，
+数据和论证在 `docs/KEYWORDS.md` 的「等级簇不是死的」一节。
+
+上面被划掉那行是刻意留着的 —— **记录被毙掉的候选和毙掉的理由**，比悄悄丢掉有用：
+下一个 session 不会再挖一遍同一个坑。
+
+状态：`⬜ 待写` / `🔍 待核实来源` / `✅ 已发布` / `⛔ 阻塞（写清缺什么）`
+
+### 挑之前先过两条测试的预判
+
+`posts.test.ts` 的 `does not restate a scenario page` 会挡掉两类标题：
+
+- 匹配 `/^how long (does it take )?to learn /` 的
+- 匹配 `/how long.*\b<任一 SCENARIO_SLUG>\b/` 的（33 个语种）
+
+标题和描述还必须与已发 42 篇互不相同。
+
+---
+
 ## 三、20 个工具
 
 工具注册表在 `src/data/tools.ts`，每个带 `distinctBecause` 字段——
@@ -129,9 +172,12 @@
 
 | 状态 | 数量 |
 |---|---|
-| ✅ 已上线 | 4（calculator / hours-per-day / can-i-learn-in / known-language-boost），反解层 `src/lib/fsi/solve.ts`，15 个测试全部 round-trip 回 `estimate()` |
-| ⬜ 已规划有把握 | 4（compare-languages / cost-to-learn / fsi-categories / which-language） |
+| ✅ 已上线 | **8**（calculator / hours-per-day / can-i-learn-in / known-language-boost / compare-languages / cost-to-learn / fsi-categories / which-language），反解层 `src/lib/fsi/solve.ts` |
 | ⛔ 缺数据阻塞 | 3（script-time / jlpt-hours / hsk-hours） |
+
+数字以 `src/data/tools.ts` 的 `status` 字段为准，2026-08-30 实测 8 live / 3 blocked。
+本表原先写「已上线 4」，是 4 个上线之后没回来改 —— `docs/BLOG-HANDOFF.md` 第八节
+点名过这处漂移。
 
 **诚实的话：到 20 个还差 9 个，而且我目前列不出 9 个能通过 `distinctBecause`
 检查的。** 剩下的候选大多是已有工具换个说法：

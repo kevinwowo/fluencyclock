@@ -5,13 +5,12 @@
  *              × targetLevelFactor    (which CEFR level you actually want)
  *              × relatedLanguageFactor (what you already speak)
  *              × methodFactor          (how you are studying)
- *              × withinTierFactor      (harder-than-peers languages)
  *
  * Every factor is defined and sourced in its own module. Nothing is inlined
  * here, so the model can be audited factor by factor.
  */
 
-import { getLanguage } from './languages';
+import { FSI_MODEL, getLanguage } from './languages';
 import { getMethodProfile, methodFactorFor } from './methods';
 import {
   FSI_BASELINE_CEFR,
@@ -23,14 +22,6 @@ import {
   relatedLanguageFactor,
 } from './related-languages';
 import type { Estimate, EstimateInput, Language } from './types';
-
-/**
- * Penalty for languages FSI marks as harder than others in their tier
- * (Japanese among the super-hard group, Finnish and Hungarian among the hard
- * group, and so on). ESTIMATE — FSI flags these languages but publishes no
- * separate hour figure for them.
- */
-const WITHIN_TIER_PENALTY = 1.15;
 
 const WEEKS_PER_MONTH = 52 / 12;
 
@@ -63,15 +54,13 @@ export function estimate(input: EstimateInput): Estimate {
 
   const targetLevelFactor = TARGET_LEVEL_FACTOR[input.targetLevel];
   const related = relatedLanguageFactor(known, language);
-  const withinTier = language.harderWithinTier ? WITHIN_TIER_PENALTY : 1;
   const methodFactor = methodFactorFor(method, input.targetLevel);
 
   const totalHours =
     language.baselineHours *
     targetLevelFactor *
     related *
-    methodFactor *
-    withinTier;
+    methodFactor;
 
   const hoursPerWeek = (input.minutesPerDay / 60) * input.daysPerWeek;
   const months = totalHours / hoursPerWeek / WEEKS_PER_MONTH;
@@ -79,6 +68,7 @@ export function estimate(input: EstimateInput): Estimate {
   const reachable = cefrRank(input.targetLevel) <= cefrRank(method.ceiling);
 
   return {
+    modelVersion: FSI_MODEL.version,
     language,
     targetLevel: input.targetLevel,
     totalHours: Math.round(totalHours),
@@ -89,7 +79,6 @@ export function estimate(input: EstimateInput): Estimate {
       targetLevelFactor,
       relatedLanguageFactor: Math.round(related * 100) / 100,
       methodFactor: Math.round(methodFactor * 100) / 100,
-      withinTierFactor: withinTier,
     },
     reachable,
     ceiling: method.ceiling,
@@ -114,29 +103,35 @@ function buildCaveats({
 
   if (!reachable) {
     caveats.push(
-      `${method.label} tops out around ${method.ceiling}. No amount of ` +
-        `additional time with this method alone reliably reaches ` +
-        `${input.targetLevel} — the figure shown is what the hours would be ` +
-        `if it could, not a prediction that it will.`
+      `This planning model caps ${method.label} around ${method.ceiling}. ` +
+        `That ceiling is our conservative judgement, not an NFATC finding. ` +
+        `The ${input.targetLevel} figure shown is the arithmetic before the ` +
+        `ceiling is applied, not a prediction.`
     );
   }
 
   caveats.push(
-    `The ${language.baselineHours}-hour baseline is FSI's figure for ` +
-      `reaching ILR S-3/R-3 (roughly ${FSI_BASELINE_CEFR}) under intensive ` +
-      `classroom instruction. It is not an app-hours figure.`
+    `The ${language.baselineHours}-class-hour baseline targets ${FSI_MODEL.target} ` +
+      `under intensive NFATC instruction. Treating that endpoint as roughly ` +
+      `${FSI_BASELINE_CEFR} is our estimate, not an official crosswalk.`
+  );
+
+  if (language.baselineKind === 'derived-from-official') {
+    caveats.push(
+      `${language.name}'s ${language.baselineHours} hours are derived from its ` +
+        `${language.baselineWeeks}-week listing × ${FSI_MODEL.weeklySchedule.classHours} ` +
+        `class hours per typical week; the page publishes the inputs and the ` +
+        `Category I range rather than that language-level product.`
+    );
+  }
+
+  caveats.push(
+    `NFATC also describes ${FSI_MODEL.weeklySchedule.selfStudyHours} hours of ` +
+      `self-study in a typical week. The baseline is class-contact time; this ` +
+      `model does not silently add that programme workload to every method.`
   );
 
   caveats.push(method.note);
-
-  if (language.harderWithinTier) {
-    caveats.push(
-      `FSI singles out ${language.name} as usually harder than other ` +
-        `languages in its group, so we add ${Math.round(
-          (WITHIN_TIER_PENALTY - 1) * 100
-        )}%.`
-    );
-  }
 
   caveats.push(...explainRelatedLanguages(known, language));
 

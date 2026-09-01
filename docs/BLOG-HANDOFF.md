@@ -5,6 +5,10 @@
 
 本文档所有数字都在 2026-08-30 从仓库实测得出，不是记忆。过期了就重新跑一遍命令核对。
 
+**流程入口在 `docs/BLOG-WORKFLOW.md`** —— 五个技能从选题串到发布。
+本文仍是**机械四步和测试规则的权威**，技能里的操作步骤引用的是这里。
+两者冲突时以本文为准。
+
 ---
 
 ## 一、当前状态快照
@@ -12,9 +16,9 @@
 | 项 | 值 | 怎么核实 |
 |---|---|---|
 | 站点 | https://fluencyclock.com **已上线** | `pnpm launch:smoke --base-url=https://fluencyclock.com` |
-| 总页数 | 103（sitemap 实测） | 同上 |
-| 博客 | **30 篇，草稿 0 篇**（全部已发布） | `ls src/content/posts/*.mdx \| wc -l` |
-| 测试 | 362 通过 / 26 文件 | `pnpm test` |
+| 总页数 | 115（本地 sitemap 构建值，需上线 smoke 复核） | `pnpm build` + 上线 smoke |
+| 博客 | **42 篇，草稿 0 篇**（全部已发布） | `ls src/content/posts/*.mdx \| wc -l` |
+| 测试 | 399 通过 / 28 文件 | `pnpm test` |
 | 变现 | AdSense 已上线（`ca-pub-7648360268202626`）+ Impact 联盟已验证 | 见生产页源码 |
 | 数据库 | Neon Postgres，`outbound_clicks` + `subscribers` | D-012 |
 
@@ -127,7 +131,7 @@ node scripts/build-og-images.mjs
   两页会互相蚕食，一起排差
 - **`makes no guarantee about anyone learning anything`** —— 不许出现保证性表述（FTC）
 
-已写的 30 篇，**别重复**：
+已发的 42 篇以 `BLOG_POST_SLUGS` 为准，**别重复**。最初 30 篇如下：
 
 ```
 adults-vs-children              app-only-ceiling            arabic-which-arabic
@@ -141,6 +145,17 @@ related-language-head-start     streaks-measure-the-wrong-thing
 ten-thousand-hours              the-free-route              two-languages-at-once
 what-a-tutor-actually-buys      what-unreachable-means      where-this-model-is-wrong
 why-self-study-stalls           writing-system-is-the-small-part
+```
+
+2026-09-01 新发 12 篇：
+
+```
+bilingualism-and-dementia       cantonese-six-or-nine-tones
+character-counts-two-official-lists critical-period-is-not-a-cliff
+ebbinghaus-measured-savings     how-many-languages-there-are
+hsk-levels-changed-underneath   jlpt-nine-hundred-hours
+native-vocabulary-counting-methods spanish-speaker-counts
+supermemo-ninety-percent-is-a-setting thousand-hour-fluency-claim
 ```
 
 候选清单在 `docs/CONTENT-PLAN.md`。
@@ -200,7 +215,7 @@ node scripts/build-og-images.mjs
 
 ## 八、已知文档漂移（别被误导）
 
-- `docs/CONTENT-PLAN.md` 说工具「已上线 4 个」—— **实际 8 个**，以 `src/data/tools.ts` 为准
+- ~~`docs/CONTENT-PLAN.md` 说工具「已上线 4 个」~~ **已修**（2026-08-30）。以 `src/data/tools.ts` 的 `status` 字段为准：8 live / 3 blocked
 - `docs/ARCHITECTURE.md` 有几处滞后于 D-012（Vercel + Neon），碰底座前先看 `docs/DECISIONS.md`
 
 发现新的漂移就直接改文档，不要绕过。

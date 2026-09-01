@@ -3,6 +3,7 @@ export const meta = {
   description:
     'CEFR describes what you can do at six levels and publishes no study hours, on purpose. The hour figures attached to it come from one exam board, about its own exams. Knowing which is which fixes most confusion in this field.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/cefr-levels-explained.jpg',
   draft: false,
@@ -22,14 +23,17 @@ The Council of Europe defines these through can-do statements. Compressed:
 | **A2** | Simple everyday exchanges. Shopping, directions, describing your background in short sentences. |
 | **B1** | Hold a conversation. Handle most travel situations, describe experiences, explain an opinion simply. |
 | **B2** | Work and study in the language. Follow a complex discussion, argue a position, interact with native speakers without strain on either side. |
-| **C1** | Professional working proficiency. Express yourself fluently and precisely, use the language flexibly for social, academic and professional purposes. |
+| **C1** | Advanced, flexible use. Express yourself fluently and precisely, and use the language effectively for social, academic and professional purposes. |
 | **C2** | Near-native command. Understand virtually everything, summarise from multiple sources, express fine shades of meaning. |
 
 Two of these matter more than the others.
 
 **B2 is what people mean by fluent.** Conversation without visible effort, work in the language, films without subtitles, occasional errors that do not matter. If your target is unstated, this is almost certainly it.
 
-**B1 is where self-study starts failing.** Below it you can memorise your way forward. Above it the task is producing novel sentences correctly, which is [why the method penalty grows](/blog/why-self-study-stalls) and why app-only study stops arriving.
+**B1 is where this planning model starts making method differences larger.**
+The rationale is that upper-level work includes more novel production and
+correction, while early work contains more bounded forms. The multipliers and
+app-only ceiling are model assumptions, not CEFR findings.
 
 ## What CEFR does not say
 
@@ -43,14 +47,25 @@ They are exam-preparation figures for English, published by a body with standing
 
 ## Two consequences worth carrying around
 
-**The levels are not evenly spaced.** Look at the Cambridge bands: A2 at ~190 hours, B1 at ~375, B2 at ~550, C1 at ~750. Each level costs roughly as much as everything before it. The pleasant early progress is not a preview.
+**Cumulative progress is not the same as equal visible gains.** In the Cambridge
+midpoints, the marginal guided-learning hours stay roughly flat through C1:
+about 190 to A2, then another 185 to B1, 175 to B2 and 200 to C1. Each similar
+block becomes a smaller share of the total journey; C2 then rises more sharply.
 
-Our model's own level factors have the same shape — A1 at 13% of the full figure, B1 at 50%, B2 at 73%, C1 at 100% — normalised against the C1 band and checked to land inside Cambridge's published ranges. That check caught a real error once: the source URL we cited for it turned out to be a fabricated link that 404'd. The factors were fine; the citation was not, and it took a manual check to notice.
+Our model borrows that cumulative shape — A1 at 13% of the full figure, B1 at
+50%, B2 at 73%, C1 at 100% — and normalises it against C1. It is a planning
+curve, not a level-by-level fit; 27% of the 750-hour C1 midpoint, for example,
+is 202.5 hours and sits just above Cambridge's 180–200 A2 band. Separately, the
+site treats NFATC's integrated ILR 3 Speaking-and-Listening benchmark as a C1
+planning anchor; no standards body publishes that crosswalk. A previous source
+check also found that the Cambridge URL cited here had been fabricated and
+returned 404. The real page was substituted and the non-exact fit is now stated
+instead of hidden.
 
 **An exam level is not a CEFR level.** Exams certify a syllabus. Where an exam board asserts its own CEFR alignment without an external study, that assertion is worth what it cost — [the HSK case](/blog/hsk-cefr-dispute) is the clearest example.
 
 ## Using this
 
-Pick a level before you pick anything else. It changes the size of the project by a factor of four between A2 and C1, and it is the input every honest estimate needs and most published ones quietly assume.
+Pick a level before you pick anything else. In our planning curve it changes the estimate by about 3.7× between A2 and C1, and it is the input every honest estimate needs and most published ones quietly assume.
 
 [The calculator](/calculator) asks for it directly, and [the methodology](/how-we-test) shows the factor applied at each level and where it came from.

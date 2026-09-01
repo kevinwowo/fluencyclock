@@ -47,11 +47,20 @@ export const SOURCES: Record<string, Source> = {
   fsi: {
     id: 'fsi',
     title: 'Foreign Language Training',
-    publisher: 'US Department of State, Foreign Service Institute',
-    url: 'https://www.state.gov/foreign-language-training/',
+    publisher: 'US Department of State, National Foreign Affairs Training Center',
+    url: 'https://www.state.gov/national-foreign-affairs-training-center/foreign-language-training/',
     supports:
-      'The class-hour bands every estimate on this site starts from, and the definition of the proficiency they lead to (ILR Speaking-3 / Reading-3).',
-    verifiedAt: '2026-08-08',
+      'The current NFATC training timelines: a typical week is 23 class hours plus 17 hours of self-study, aimed at an integrated ILR 3 in Speaking and Listening. Category I lists 24–30 weeks; using the page\'s typical class week, this site derives 552–690 class hours. Categories II–IV print 828, 1,012 and 2,200.',
+    verifiedAt: '2026-09-01',
+  },
+  stateFam3910: {
+    id: 'stateFam3910',
+    title: '3 FAM 3910 — Language Incentive Pay Program',
+    publisher: 'US Department of State, Foreign Affairs Manual',
+    url: 'https://fam.state.gov/fam/03fam/03fam3910.html',
+    supports:
+      'The separate current S-3/R-3 normal-course table: Spanish is 24 weeks, French 30, Category II 36, Category III 44 and Category IV 88. Its endpoint differs from the current NFATC integrated Speaking + Listening score, so the two tables must not be merged.',
+    verifiedAt: '2026-09-01',
   },
   fsiCategories: {
     id: 'fsiCategories',
@@ -59,8 +68,26 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'fsi-language-courses.org',
     url: 'https://www.fsi-language-courses.org/blog/fsi-language-difficulty/',
     supports:
-      'Which languages sit in which band. The State Department publishes the categories as an image, so per-language assignment comes from independent reproductions that agree with each other and with the official hour bands.',
+      'A legacy five-category reproduction and its older 600 / 900 / 1,100 / 2,200 values. It is cited only to explain why older category labels and numbers still circulate, not as the model v2 baseline.',
     verifiedAt: '2026-08-08',
+  },
+  migakuHardest: {
+    id: 'migakuHardest',
+    title: 'Hardest Languages to Learn',
+    publisher: 'Migaku',
+    url: 'https://migaku.com/blog/language-fun/hardest-languages-to-learn',
+    supports:
+      'The traced downstream claim: the page gives 2,000–3,000 characters for basic literacy and 4,000–5,000 for comfortable reading, separately says about 2,000 Japanese kanji for basic literacy, and uses a six-to-nine Cantonese-tone range without explaining the counting convention. Cited as an example of circulation, not as evidence that the figures are correct.',
+    verifiedAt: '2026-08-30',
+  },
+  babbelHardest: {
+    id: 'babbelHardest',
+    title: 'The 6 Hardest Languages for English Speakers to Learn',
+    publisher: 'Babbel Magazine',
+    url: 'https://www.babbel.com/en/magazine/6-hardest-languages-for-english-speakers-to-learn',
+    supports:
+      'A second downstream example saying Mandarin learners must memorise thousands of special characters, with its link leading to another language-learning blog rather than an official character standard. Cited only to establish how the unsourced claim circulates.',
+    verifiedAt: '2026-08-30',
   },
   cambridgeHours: {
     id: 'cambridgeHours',
@@ -68,7 +95,7 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'Cambridge English',
     url: 'https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours',
     supports:
-      'The shape of the curve between CEFR levels. Cambridge publishes cumulative hours per level (A2 180–200, B1 350–400, B2 500–600, C1 700–800, C2 1,000–1,200); our level factors are normalised against the C1 band and every one lands inside its published range.',
+      'The cumulative shape between CEFR levels. Cambridge publishes guided-learning-hour bands for its English qualifications (A2 180–200, B1 350–400, B2 500–600, C1 700–800, C2 1,000–1,200). Our factors are normalised against C1 rather than fitted to every band; for example, 0.27 × the 750-hour C1 midpoint is 202.5, just above the A2 band.',
     verifiedAt: '2026-08-08',
     botBlocked: true,
   },
@@ -96,8 +123,26 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'Japan Foundation / JEES',
     url: 'https://www.jlpt.jp/e/about/levelsummary.html',
     supports:
-      'What each JLPT level certifies. The exam body describes competence, not study hours — the widely circulated hour figures per level come from schools and blogs, not from JLPT itself.',
+      'The current official N1–N5 page defines each level through reading and listening competence and contains no study-hour estimate.',
     verifiedAt: '2026-08-08',
+  },
+  kguJapaneseLevel: {
+    id: 'kguJapaneseLevel',
+    title: 'Japanese Language Level Assessment Standards',
+    publisher: 'Kwansei Gakuin University, Center for International Education and Cooperation',
+    url: 'https://ciec.kwansei.ac.jp/upload/%E6%97%A5%E6%9C%AC%E8%AA%9E%E8%83%BD%E5%8A%9B%E8%A9%95%E4%BE%A1.pdf',
+    supports:
+      'The university placement guide associates approximately 900 hours of study with an attained N1 / B2–C1 level. This is an institution-specific placement estimate, not a JLPT requirement.',
+    verifiedAt: '2026-08-31',
+  },
+  cotoJlptHours: {
+    id: 'cotoJlptHours',
+    title: 'Study Hours Needed to Pass JLPT — Comparison by Level',
+    publisher: 'Coto Japanese Academy',
+    url: 'https://cotoacademy.com/study-hours-needed-pass-jlpt-comparison-levels/?noredirect=en-US',
+    supports:
+      'The school estimates N1 at about 2,150 hours for learners with kanji knowledge and 3,900–4,500 hours for learners without it, explicitly showing how learner background changes the estimate.',
+    verifiedAt: '2026-08-31',
   },
   aslAappl: {
     id: 'aslAappl',
@@ -198,6 +243,15 @@ export const SOURCES: Record<string, Source> = {
       'That the initial-rate advantage for older learners and the long-run advantage for younger ones are both reported across the literature, rather than being one study\'s result.',
     verifiedAt: '2026-08-08',
   },
+  l3Transfer2024: {
+    id: 'l3Transfer2024',
+    title: 'The effect of previously acquired languages on third language acquisition',
+    publisher: 'Heliyon 10(4), original research (2024)',
+    url: 'https://www.sciencedirect.com/science/article/pii/S2405844024022333',
+    supports:
+      'Empirical evidence that previously acquired languages can influence third-language processing, and that structural similarity mattered more than broad typological proximity in the tested tasks. It does not publish an hours-saved coefficient for any pair, so it supports the existence and complexity of transfer but not this site\'s 30% estimate.',
+    verifiedAt: '2026-09-01',
+  },
   hartshorne2018: {
     id: 'hartshorne2018',
     title:
@@ -205,9 +259,234 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'Hartshorne, Tenenbaum & Pinker, Cognition 177 (2018)',
     url: 'https://doi.org/10.1016/j.cognition.2018.04.007',
     supports:
-      'That the critical-period question is still actively studied at scale rather than settled. Cited here for its existence and size; we do not quote a threshold from it, because we could not retrieve the abstract to check one.',
+      'That the critical-period question is still actively studied at scale rather than settled. The DOI link still refuses an automated fetch, but the full text is open access via PubMed Central — see `hartshornePmc`, which is where the 17.4 threshold is actually read from.',
     verifiedAt: '2026-08-08',
     botBlocked: true,
+  },
+  eduhkCantoneseTones: {
+    id: 'eduhkCantoneseTones',
+    title: 'The Six Tones of Cantonese',
+    publisher: 'Education University of Hong Kong, Cantonese corpus',
+    url: 'https://corpus.eduhk.hk/cantonese/eng/chapter3/3-0.html',
+    supports:
+      'That the six/nine dispute is a counting convention, not a disagreement about the language: "There are six tones in Cantonese. Others list up to nine, even eleven" — the extra three derive from the Middle Chinese entering tone on /-p -t -k/ finals and are in complementary distribution with the six, "This is the reason Jyutping has six tones."',
+    verifiedAt: '2026-08-31',
+  },
+  lshkJyutping: {
+    id: 'lshkJyutping',
+    title: 'The Jyutping Scheme',
+    publisher: 'Linguistic Society of Hong Kong',
+    url: 'https://lshk.org/jyutping-scheme/',
+    supports:
+      'The Jyutping romanisation scheme uses tone numbers 1 through 6. This supports the article\'s practical description of the six-tone numbering convention.',
+    verifiedAt: '2026-08-31',
+  },
+  ebbinghaus1885: {
+    id: 'ebbinghaus1885',
+    title: 'Memory, Chapter III: The Method of Investigation',
+    publisher: 'Hermann Ebbinghaus, in Classics in the History of Psychology (C. D. Green, York University)',
+    url: 'https://psychclassics.yorku.ca/Ebbinghaus/memory3.htm',
+    supports:
+      'Ebbinghaus\'s method: nonsense syllables were chosen to reduce meaning and prior association, while he warned that the artificial material moved the experiment away from ordinary memory conditions.',
+    verifiedAt: '2026-08-31',
+  },
+  ebbinghausSavings: {
+    id: 'ebbinghausSavings',
+    title: 'Memory, Chapter VII: Retention as a Function of the Time',
+    publisher: 'Hermann Ebbinghaus, in Classics in the History of Psychology (C. D. Green, York University)',
+    url: 'https://psychclassics.yorku.ca/Ebbinghaus/memory7.htm',
+    supports:
+      'The load-bearing measurement behind the article: Ebbinghaus compared the time required to learn and relearn the same series, defined the difference as work saved, and reported 33.7% savings after one day. He also cautioned that the results came from one individual under special conditions.',
+    verifiedAt: '2026-08-31',
+  },
+  supermemoForgetting: {
+    id: 'supermemoForgetting',
+    title: 'Forgetting curve',
+    publisher: 'SuperMemo Guru (P. Woźniak)',
+    url: 'https://supermemo.guru/wiki/Forgetting_curve',
+    supports:
+      'How the forgetting curve is used inside a scheduling algorithm, by the person who built the best-known one — as a decay function fitted to repetition data, not as a fixed percentage that applies to any learner.',
+    verifiedAt: '2026-08-31',
+  },
+  supermemoSpacedRepetition: {
+    id: 'supermemoSpacedRepetition',
+    title: 'Spaced repetition',
+    publisher: 'SuperMemo Guru (P. Woźniak)',
+    url: 'https://supermemo.guru/wiki/Spaced_repetition',
+    supports:
+      'That the 90% figure attached to spaced repetition is a requested-retention setting the scheduler aims at when choosing the next interval, not a measured outcome of using the method.',
+    verifiedAt: '2026-08-31',
+  },
+  nationWaring1997: {
+    id: 'nationWaring1997',
+    title: 'Vocabulary size, text coverage and word lists',
+    publisher: 'Nation & Waring, in Vocabulary: Description, Acquisition and Pedagogy (CUP)',
+    url: 'https://www.lextutor.ca/research/nation_waring_97.html',
+    supports:
+      'A rough estimate of about 20,000 word families for a university graduate, the definition of a word family, and the authors\' warning that larger estimates often result from what is included and how a family is defined.',
+    verifiedAt: '2026-08-31',
+  },
+  brysbaert2016: {
+    id: 'brysbaert2016',
+    title:
+      'How Many Words Do We Know? Practical Estimates of Vocabulary Size Dependent on Word Definition, the Degree of Language Input and the Participant\'s Age',
+    publisher: 'Brysbaert et al., Frontiers in Psychology 7 (2016), via PubMed Central',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4965448/',
+    supports:
+      'A within-study comparison of counting units: the average 20-year-old native speaker of American English was estimated to know 42,000 lemmas and 4,200 non-transparent multiword expressions, derived from 11,100 word families. The paper also says knowledge could be as shallow as knowing that a word exists.',
+    verifiedAt: '2026-08-31',
+  },
+  bilingualDementiaReview: {
+    id: 'bilingualDementiaReview',
+    title:
+      'Bilingualism, Dementia, and the Neurological Mechanisms in Between: The Need for a More Critical Look Into Dementia Subtypes',
+    publisher: 'Yan-Yi Lee, Frontiers in Aging Neuroscience (Opinion, 2022)',
+    url: 'https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2022.872508/full',
+    supports:
+      'An opinion article summarising subtype results from two different clinic-record studies: Alladi 2013 reported group differences of 3.2 years for Alzheimer\'s, 6.0 for frontotemporal, 3.7 for vascular and a non-significant 2.3 for Lewy body dementia; Alladi 2017 separately reported 0.5 for semantic dementia. These are not one meta-analysis.',
+    verifiedAt: '2026-08-31',
+  },
+  bilingualDementiaMeta2020: {
+    id: 'bilingualDementiaMeta2020',
+    title:
+      'Bilingualism Is Associated with a Delayed Onset of Dementia but Not with a Lower Risk of Developing it: a Systematic Review with Meta-Analyses',
+    publisher: 'Brini et al., Neuropsychology Review 30 (2020), via PubMed Central',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7089902/',
+    supports:
+      'The pooled observational results: Alzheimer\'s symptoms were reported 4.7 years later and dementia was diagnosed 3.3 years later among bilingual groups, while dementia risk was not significantly lower (OR 0.89, 95% CI 0.68–1.16). The diagnosis prediction interval was -1.9 to 8.5 years, showing substantial variation across settings.',
+    verifiedAt: '2026-08-31',
+  },
+  bilingualAdvantageML: {
+    id: 'bilingualAdvantageML',
+    title:
+      'Can Machines Find the Bilingual Advantage? Machine Learning Algorithms Find No Evidence to Differentiate Between Lifelong Bilingual and Monolingual Cognitive Profiles',
+    publisher: 'Frontiers in Human Neuroscience, via PubMed Central',
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8019743/',
+    supports:
+      'A separate result on general cognitive profiles: classifiers could not distinguish 215 non-clinical lifelong bilingual and monolingual participants above chance. It did not measure dementia incidence or age at diagnosis.',
+    verifiedAt: '2026-08-31',
+  },
+  hartshornePmc: {
+    id: 'hartshornePmc',
+    title:
+      'A critical period for second language acquisition: Evidence from 2/3 million English speakers (open access)',
+    publisher: 'Hartshorne, Tenenbaum & Pinker, Cognition 177 (2018), via PubMed Central',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6559801/',
+    supports:
+      'The 2018 paper\'s model-based estimate from 669,498 participants: grammar-learning ability remained high until about 17.4 before declining, native-speaker test performance approached its asymptote around 30, and its ultimate-attainment analyses estimated that native-level performance required starting by roughly age 10–12. Subsequent analyses disagree about whether there is one breakpoint.',
+    verifiedAt: '2026-08-31',
+  },
+  criticalPeriodReplication2021: {
+    id: 'criticalPeriodReplication2021',
+    title:
+      'More evidence from over 1.1 million subjects that the critical period for syntax closes in late adolescence',
+    publisher: 'Chen & Hartshorne, Cognition 214 (2021)',
+    url: 'https://www.sciencedirect.com/science/article/pii/S0010027721001256',
+    supports:
+      'An expanded analysis of more than 1.1 million participants using improved psychometric measurement and alternative models that supported a sharp decline in syntax-learning ability near the end of adolescence.',
+    verifiedAt: '2026-08-31',
+    botBlocked: true,
+  },
+  criticalPeriodReanalysis2022: {
+    id: 'criticalPeriodReanalysis2022',
+    title:
+      'Critical Period Claim Revisited: Reanalysis of Hartshorne, Tenenbaum, and Pinker (2018) Suggests Steady Decline and Learner-Type Differences',
+    publisher: 'van der Slik, Schepens, Bongaerts & van Hout, Language Learning 72 (2022)',
+    url: 'https://onlinelibrary.wiley.com/doi/full/10.1111/lang.12470',
+    supports:
+      'The counter-analysis to a universal 17.4 breakpoint: continuous models fit monolinguals, bilinguals and early-immersion learners better; discontinuities appeared only for non-immersion and later-immersion learners at 18.6 and 19.0, which the authors interpreted as possible schooling effects.',
+    verifiedAt: '2026-08-31',
+    botBlocked: true,
+  },
+  chineseStandard2021: {
+    id: 'chineseStandard2021',
+    title: '教育部中外语言交流合作中心负责人就《国际中文教育中文水平等级标准》答记者问',
+    publisher: "Ministry of Education, People's Republic of China",
+    url: 'https://www.moe.gov.cn/jyb_xwfb/s271/202104/t20210402_524194.html',
+    supports:
+      'The 2021 standard introduced three bands and nine levels and took effect on 1 July 2021. The Ministry said HSK would be upgraded against it while preserving the stability of the existing six levels.',
+    verifiedAt: '2026-08-31',
+  },
+  hsk2026Calendar: {
+    id: 'hsk2026Calendar',
+    title: '2026 Test Calendar',
+    publisher: 'Chinese Testing International',
+    url: 'https://admin.chinesetest.cn/gonewcontent.do?id=50278989',
+    supports:
+      'The official 2026 calendar lists HSK Levels 1–6 and HSK Levels 7–9 as separate test offerings, showing that the exam transition did not happen as a single replacement in 2021.',
+    verifiedAt: '2026-08-31',
+  },
+  hsk30Pilot2026: {
+    id: 'hsk30Pilot2026',
+    title: 'HSK 3.0 Second Global Pilot Examination Notice',
+    publisher: 'Chinese Testing International',
+    url: 'https://www.chinesetest.cn/notice',
+    supports:
+      'The official notice calls the HSK 3.0 examination scheduled for 20 September 2026 the second global pilot and lists the pilot\'s Level 1–6 structure.',
+    verifiedAt: '2026-08-31',
+  },
+  hskLevel4Official: {
+    id: 'hskLevel4Official',
+    title: 'HSK Level IV',
+    publisher: 'Chinese Testing International',
+    url: 'https://admin.chinesetest.cn/gosign.do?id=2&lid=828636',
+    supports:
+      'The official Level IV description specifies four semesters, two to four class hours per week and 1,200 commonly used words. It does not state a cumulative 300-hour total.',
+    verifiedAt: '2026-08-31',
+  },
+  glottolog: {
+    id: 'glottolog',
+    title: 'Glottolog 5.3 — About Languoids',
+    publisher: 'Max Planck Institute for Evolutionary Anthropology',
+    url: 'https://glottolog.org/glottolog/glottologinformation',
+    supports:
+      'Glottolog 5.3 states: "Currently 2026-03-02 there are 7674 spoken L1 languages", classified into 246 families and 183 isolates. It defines the scope, publishes a language-identification decision procedure, calls the classification the editors\' best estimate, and warns that it changes as research improves.',
+    verifiedAt: '2026-08-31',
+  },
+  cervantesAnuario: {
+    id: 'cervantesAnuario',
+    title: 'El español en el mundo. Anuario del Instituto Cervantes',
+    publisher: 'Instituto Cervantes',
+    url: 'https://cvc.cervantes.es/lengua/anuario/anuario_23/informes_ic/p01.htm',
+    supports:
+      'The 2023 report distinguishes nearly 500 million native speakers from 599,405,122 potential users. The larger total combines native speakers, limited-competence speakers and 23,035,198 learners; it is the near-600-million figure, not the 500-million figure, that is a sum of the three categories.',
+    verifiedAt: '2026-08-31',
+  },
+  lingodaSpanishHours: {
+    id: 'lingodaSpanishHours',
+    title: 'Spanish language levels: A guide to the CEFR levels',
+    publisher: 'Lingoda',
+    url: 'https://www.lingoda.com/blog/en/spanish-language-levels/',
+    supports:
+      'The claim this post traces: "Reaching Spanish fluency levels takes around 1000 hours" appears without a source, beside a smaller estimate attributed to FSI. The same page carries a six-level table whose values closely track Cambridge English\'s published bands; the article labels that relationship as an inference, not proven provenance.',
+    verifiedAt: '2026-08-30',
+  },
+  joyoKanji: {
+    id: 'joyoKanji',
+    title: '常用漢字表 (Table of characters for regular use)',
+    publisher: 'Agency for Cultural Affairs, Japan — cabinet notice, 30 Nov 2010',
+    url: 'https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf',
+    supports:
+      'The count 2,136, stated on page 1 of the table itself, and what the table is for: a 目安 (guide) for character use in laws, official documents, newspapers, magazines and broadcasting. Its own preface says it does not extend to specialist fields and is not a reading threshold.',
+    verifiedAt: '2026-08-30',
+  },
+  tygfhzbNotice: {
+    id: 'tygfhzbNotice',
+    title: '国务院关于公布《通用规范汉字表》的通知 (State Council notice 国发〔2013〕23号)',
+    publisher: "State Council of the People's Republic of China",
+    url: 'https://www.gov.cn/zwgk/2013-08/19/content_2469793.htm',
+    supports:
+      'That the Table of General Standard Chinese Characters was issued 5 June 2013 and is structured in three tiers. The notice carries the structure and the date; the tier counts are on the Ministry of Education announcement cited alongside it.',
+    verifiedAt: '2026-08-30',
+  },
+  moeCharTable: {
+    id: 'moeCharTable',
+    title: '国务院公布《通用规范汉字表》 共收录8105个汉字',
+    publisher: "Ministry of Education, People's Republic of China",
+    url: 'https://www.moe.gov.cn/jyb_xwfb/s5147/201308/t20130828_156388.html',
+    supports:
+      'The tier counts — 8,105 total, Tier 1 3,500, Tier 2 3,000, Tier 3 1,605 — and the fact that Tier 1 is named as the literacy standard for compulsory education (义务教育阶段的识字标准). This is the figure the repeated "2,000 characters for basic literacy" claim is measured against.',
+    verifiedAt: '2026-08-30',
   },
   nation2006: {
     id: 'nation2006',
@@ -258,7 +537,14 @@ export function listSources(ids: string[]): Source[] {
 }
 
 /** Sources every page that quotes an hour figure rests on. */
-export const BASELINE_SOURCE_IDS = ['fsi', 'fsiCategories'];
+export const BASELINE_SOURCE_IDS = ['fsi'];
+
+/**
+ * Level pages. FSI supplies the absolute hours; Cambridge supplies only the
+ * shape of the curve between levels, and the page says so. `fsiCategories` is
+ * deliberately absent — the difficulty band is not what these pages argue.
+ */
+export const LEVEL_SOURCE_IDS = ['fsi', 'cambridgeHours'];
 
 /**
  * For languages FSI does not cover, keyed by scenario slug.
@@ -274,6 +560,7 @@ export const BASELINE_SOURCE_IDS = ['fsi', 'fsiCategories'];
 export const NO_BASELINE_SOURCE_IDS: Record<string, string[]> = {
   'sign-language': ['aslAappl', 'actflGuidelines', 'handspeakLevels', 'rid'],
   latin: ['nle', 'aclStandards'],
+  tagalog: ['fsi'],
 };
 
 /** Sources for an unmodelled scenario, or none if the slug is unregistered. */
@@ -296,8 +583,64 @@ export const POST_SOURCE_IDS: Record<string, string[]> = {
   ],
   'fifteen-minutes-a-day': ['fsi', 'cambridgeHours', 'ericsson1993'],
   'app-only-ceiling': ['fsi', 'cambridgeHours'],
-  'fsi-category-confusion': ['fsi', 'fsiCategories'],
+  'fsi-category-confusion': ['fsi', 'stateFam3910', 'fsiCategories'],
   'japanese-vs-chinese-difficulty': ['fsi', 'fsiCategories'],
+  'cantonese-six-or-nine-tones': [
+    'migakuHardest',
+    'eduhkCantoneseTones',
+    'lshkJyutping',
+    'fsi',
+    'fsiCategories',
+  ],
+  'ebbinghaus-measured-savings': ['ebbinghaus1885', 'ebbinghausSavings', 'supermemoForgetting'],
+  'supermemo-ninety-percent-is-a-setting': [
+    'supermemoSpacedRepetition',
+    'supermemoForgetting',
+    'ebbinghausSavings',
+  ],
+  'native-vocabulary-counting-methods': [
+    'brysbaert2016',
+    'nationWaring1997',
+    'nation2006',
+  ],
+  'jlpt-nine-hundred-hours': [
+    'jlpt',
+    'kguJapaneseLevel',
+    'cotoJlptHours',
+  ],
+  'hsk-levels-changed-underneath': [
+    'chineseStandard2021',
+    'hsk2026Calendar',
+    'hsk30Pilot2026',
+    'hskLevel4Official',
+  ],
+  'bilingualism-and-dementia': [
+    'bilingualDementiaMeta2020',
+    'bilingualDementiaReview',
+    'bilingualAdvantageML',
+  ],
+  'critical-period-is-not-a-cliff': [
+    'hartshornePmc',
+    'criticalPeriodReplication2021',
+    'criticalPeriodReanalysis2022',
+    'snow1978',
+  ],
+  'how-many-languages-there-are': ['glottolog', 'fsi', 'fsiCategories'],
+  'spanish-speaker-counts': ['cervantesAnuario', 'glottolog'],
+  'thousand-hour-fluency-claim': [
+    'lingodaSpanishHours',
+    'cambridgeHours',
+    'fsi',
+  ],
+  'character-counts-two-official-lists': [
+    'migakuHardest',
+    'babbelHardest',
+    'joyoKanji',
+    'moeCharTable',
+    'tygfhzbNotice',
+    'nation2006',
+    'fsi',
+  ],
   'no-ilr-cefr-crosswalk': ['fsi', 'ilr', 'cambridgeHours'],
   'writing-system-is-the-small-part': ['fsi', 'fsiCategories'],
   'why-self-study-stalls': ['fsi', 'cambridgeHours'],
@@ -308,8 +651,14 @@ export const POST_SOURCE_IDS: Record<string, string[]> = {
   'buy-once-or-subscribe': ['fsi', 'cambridgeHours'],
   'fsi-600-hours-misquoted': ['fsi', 'fsiCategories', 'ilr'],
   'listening-is-the-time-sink': ['fsi', 'nle', 'aclStandards'],
-  'related-language-head-start': ['fsi', 'fsiCategories'],
-  'where-this-model-is-wrong': ['fsi', 'cambridgeHours', 'ilr'],
+  'related-language-head-start': ['fsi', 'l3Transfer2024'],
+  'where-this-model-is-wrong': [
+    'fsi',
+    'stateFam3910',
+    'fsiCategories',
+    'cambridgeHours',
+    'ilr',
+  ],
   'immersion-how-much-faster': ['fsi', 'cambridgeHours'],
   'arabic-which-arabic': ['fsi', 'fsiCategories'],
   'streaks-measure-the-wrong-thing': ['fsi', 'cambridgeHours', 'ericsson1993'],
@@ -317,7 +666,7 @@ export const POST_SOURCE_IDS: Record<string, string[]> = {
   'what-a-tutor-actually-buys': ['fsi', 'cambridgeHours'],
   'hardest-language-lists-disagree': ['fsi', 'fsiCategories'],
   'what-unreachable-means': ['fsi', 'cambridgeHours'],
-  'two-languages-at-once': ['fsi', 'fsiCategories'],
+  'two-languages-at-once': ['fsi', 'l3Transfer2024'],
   'cantonese-is-not-a-dialect': ['fsi', 'fsiCategories'],
   'duolingo-34-hours': ['duolingoStudy', 'krashenDuolingo', 'cambridgeHours', 'fsi'],
   'adults-vs-children': ['snow1978', 'ageEffectsReview', 'hartshorne2018', 'fsi'],
@@ -339,8 +688,9 @@ export function postSourceIds(slug: string): string[] {
 /** Everything the estimate model rests on, for /how-we-test. */
 export const MODEL_SOURCE_IDS = [
   'fsi',
-  'fsiCategories',
+  'stateFam3910',
   'cambridgeHours',
   'ilr',
   'hsk',
+  'l3Transfer2024',
 ];

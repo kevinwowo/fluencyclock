@@ -1,8 +1,8 @@
 /**
  * Study-method efficiency, and the level each method can actually reach.
  *
- * FSI hours assume FSI conditions: small-group intensive instruction from
- * qualified native instructors, with homework, five days a week. Almost
+ * NFATC class hours assume intensive instruction and a typical week that also
+ * includes 17 hours of self-study. Almost
  * nobody reading this site studies that way, so quoting raw FSI hours at an
  * app user is the single most common error in this category of content.
  *
@@ -59,8 +59,8 @@ export const METHOD_PROFILES: Record<StudyMethod, MethodProfile> = {
     factorHigh: 1.0,
     ceiling: 'C2',
     note:
-      'This is the baseline FSI measures: small-group intensive instruction ' +
-      'with qualified instructors, plus homework.',
+      'This is the programme baseline described by the current NFATC page: ' +
+      'a typical week of 23 class hours plus 17 hours of self-study.',
   },
   tutor: {
     method: 'tutor',
@@ -69,8 +69,9 @@ export const METHOD_PROFILES: Record<StudyMethod, MethodProfile> = {
     factorHigh: 1.05,
     ceiling: 'C2',
     note:
-      'Per hour, 1-on-1 is close to intensive class — more speaking time, ' +
-      'less peer input. Assumes regular lessons plus homework between them.',
+      'Model assumption: per hour, 1-on-1 is close to intensive class — more ' +
+      'speaking time, less peer input. Assumes regular lessons plus homework ' +
+      'between them; the 1.05× coefficient is not an NFATC finding.',
   },
   'structured-self-study': {
     method: 'structured-self-study',
@@ -79,9 +80,9 @@ export const METHOD_PROFILES: Record<StudyMethod, MethodProfile> = {
     factorHigh: 1.7,
     ceiling: 'C1',
     note:
-      'A serious textbook or audio programme worked through properly. Fine ' +
-      'early on; the gap widens higher up, because nobody corrects your ' +
-      'errors as they form.',
+      'Model assumption: a serious textbook or audio programme worked through ' +
+      'properly. We make the estimated gap widen at higher levels because ' +
+      'nobody corrects errors as they form; NFATC does not publish this comparison.',
   },
   'app-only': {
     method: 'app-only',
@@ -90,10 +91,10 @@ export const METHOD_PROFILES: Record<StudyMethod, MethodProfile> = {
     factorHigh: 3.5,
     ceiling: 'B1',
     note:
-      'Apps are efficient for early vocabulary and basic patterns, and get ' +
-      'steadily worse from there: they are recognition-heavy, so you pick ' +
-      'the right answer far more often than you produce language under ' +
-      'pressure. Genuinely hard to push past B1 with alone.',
+      'Model assumption: apps are efficient for early vocabulary and basic ' +
+      'patterns, then become less efficient because they are recognition-heavy. ' +
+      'The 1.3×–3.5× curve and B1 ceiling are conservative planning ' +
+      'judgements, not limits established by NFATC.',
   },
   immersion: {
     method: 'immersion',
@@ -102,10 +103,10 @@ export const METHOD_PROFILES: Record<StudyMethod, MethodProfile> = {
     factorHigh: 0.75,
     ceiling: 'C2',
     note:
-      'Assumes daily unavoidable use of the language, not merely being ' +
-      'physically present. Slightly awkward at the very beginning, then the ' +
-      'fastest route there is. Living abroad inside an English-speaking ' +
-      'bubble behaves like app-only, not like this.',
+      'Model assumption: daily unavoidable use of the language, not merely ' +
+      'physical presence, becomes more efficient as proficiency rises. The ' +
+      '0.9×–0.75× curve is our estimate. Living abroad inside an ' +
+      'English-speaking bubble does not match this input.',
   },
 };
 
@@ -128,13 +129,14 @@ export function methodFactorFor(
 
 export const METHOD_PROVENANCE: Provenance = {
   confidence: 'estimate',
-  sourceUrl: 'https://www.state.gov/foreign-language-training/',
-  fetchedAt: '2026-08-07',
+  sourceUrl:
+    'https://www.state.gov/national-foreign-affairs-training-center/foreign-language-training/',
+  fetchedAt: '2026-09-01',
   basis:
     'Reasoned from what each method provides — corrective feedback, forced ' +
-    'output, unpredictable input — relative to the FSI classroom the hour ' +
-    'baselines were measured in. No published research assigns coefficients ' +
-    'to these categories.',
+    'output, unpredictable input — relative to the intensive programme ' +
+    'context the NFATC timelines describe. No published research assigns ' +
+    'coefficients to these categories.',
 };
 
 export function getMethodProfile(method: StudyMethod): MethodProfile {

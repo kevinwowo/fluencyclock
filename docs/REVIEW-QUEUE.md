@@ -1,4 +1,4 @@
-# 审核队列 — 30 篇博客
+# 审核队列 — 42 篇博客
 
 **为什么要有这一步。** 这批文章的题材全是「追别人没来源的数字」。这正是自己出错
 最难堪的体裁 —— 所以没有一篇自动发布。
@@ -7,7 +7,7 @@
 
 - 可以按 URL 直接打开审
 - **不进** 博客索引、不进 sitemap、带 `noindex, nofollow`、页面顶部有草稿横幅
-- 审过之后，把该文件 meta 里的 `draft: true` 删掉即可发布，索引和 sitemap 自动收录
+- 审过之后，把该文件 meta 明确改为 `draft: false` 即可发布，索引和 sitemap 自动收录
 
 机器已经查过的（`posts.test.ts` + 路由矩阵）：每篇 ≥2 个来源、≥2 条站内链接、
 标题不与场景页抢词、有独立社交卡、无「保证」措辞、零 affiliate 链接、
@@ -42,3 +42,139 @@ JSON-LD 齐全、草稿全部 noindex。
 3. `fifteen-minutes-a-day`
 4. `where-this-model-is-wrong`
 5. `how-many-words-fluent`
+
+---
+
+## 已发布：`character-counts-two-official-lists`（2026-09-01）
+
+第一篇走完 `docs/BLOG-WORKFLOW.md` 五步流水线的文章。用户于 2026-09-01
+明确同意与本批其余文章一起发布，当前为 `draft: false`。
+
+机器已查过：370 测试通过、typecheck clean、三个新来源 URL 全部 200、
+博客页 `/go/` 数为 0、5 条站内链接、社交卡已生成、线上 sitemap 仍是 30 篇
+（草稿没进索引）。
+
+**需要你看的（机器查不了）：**
+
+1. **日文那段的转述准不准。** 我从常用漢字表 PDF 第 1 页读到「本表」には，字種
+   2136 字を掲げ，以及前書き把它定位成 目安（法令・公用文書・新聞・雑誌・放送）。
+   正文据此说它「不是阅读门槛」—— 这是我的解读，你比我更该判断这句话稳不稳。
+2. **中文那段的一个已知弱点。** 8,105 / 3,500 / 3,000 / 1,605 和「义务教育阶段的
+   识字标准」这句，是从**教育部的发布消息页**核实的，不是从 96MB 的表格 PDF 本身
+   （本机没有 PDF 取文字工具，`qlmanage` 只出第 1 页，说明在第 7 页）。
+   国务院通知页确认了日期和三级结构，但没印数字。**这是一处「一手 vs 准一手」的
+   降级**，已写进 `docs/research/character-counts-two-official-lists.md` 的 Uncertain。
+3. **有没有为反驳而反驳。** 文章的落点是「用官方文件的数字，别用博客的」，
+   不是「migaku 错了」。读着像不像后者。
+4. **量很小。** 字符簇合计约 140/mo。这篇是可信度内容不是流量内容，
+   如果你认为不值得占一个发布位，现在说比发了再撤好。
+
+---
+
+## 待审：`/language-levels/spanish`（2026-08-30 起草）
+
+**第一个等级页，也是第一个由竞对关键词数据驱动建的落地页。** `draft: true`，
+`pnpm dev` 后 `/language-levels/spanish` 可预览（页顶有草稿横幅）。
+
+为什么建它：`docs/KEYWORDS.md` 原先记「CEFR 簇 10-20/月，死的」，实测 **35,350/月**，
+西语一支 10,160/月 KD 中位 15。旧数据看不见它是因为种子词是 `language` 和 `cefr`，
+而 `spanish proficiency levels` 两个词都不含。
+
+机器已查：384 测试通过（新增 14 条等级页测试）、typecheck clean、build clean、
+零 `/go/` 链接、表内六个数与模型实算一致、FAQ schema 与 canonical 就位。
+
+**需要你看的：**
+
+1. **它和 `/how-long-to-learn/spanish` 会不会互相蚕食。** 我的判断是不会 ——
+   这页答「六个等级各是什么、各要多少小时」，场景页答「总共多久、按方法差多少」。
+   但两页都谈小时数，**这是本站自己的 80% 判据要你亲自过一遍的地方**。
+   测试只能锁「标题不是 how long 句式」和「必须链回场景页」，判断不了重合度。
+2. **A1-C2 的 can-do 描述是我写的转述，不是官方原文。** 欧委会自己的 global scale
+   页面挂在 Cloudflare 人机验证后面（2026-08-30 实测），我没有绕过，所以没有一手核实
+   过它的措辞，也就没有引用它。转述准不准要你判断。
+3. **「B2 才是大多数人说的 fluent」这句是立场不是事实。** 我认为它对，但它是推论。
+4. **要不要现在就补德语和法语**（各约 4,500/月 KD 23）。我只做了西语，按你说的先验证。
+
+---
+
+## 已发布：`thousand-hour-fluency-claim`（2026-09-01）
+
+`draft: false`。追 Lingoda 的「学西语要 1,000 小时才流利」—— 这部分不给出处，
+而同一段里的较小数字却标了 FSI。最终正文只使用 Lingoda，不再把另一家未注册来源
+拼进证据链。
+
+结论：那 1,000 同时是 Lingoda 自己分级表的 C2 行，整张表又高度贴近 Cambridge
+English 公布的英语考试 guided learning hours（C2 段 1,000-1,200）。这是很强的
+复用线索，**不是已证实的来源关系**。
+
+机器已重查：384 测试通过、typecheck clean、新增可直取来源 URL 200、零 `/go/`、
+3 条正文站内链接、79 张社交卡齐。来源图当前给它的草稿邻居是
+`app-only-ceiling` / `bilingualism-and-dementia`；后者是连通图的弱桥，不是主题推荐。
+
+**需要你看的：**
+
+1. **最该盯的一句：Cambridge 那层是推断，不是任何一方承认过的。** 正文已明确写成
+   “strong evidence of borrowing or reuse, but not proof of provenance”。请判断是否仍过强。
+2. **本站模型用的是同一张表。** 正文有一整节承认这件事（我们只取曲线形状、
+   绝对值取自 FSI）。如果这节不够坦白，这篇就变成双标，是 `where-this-model-is-wrong`
+   存在的理由所在。
+3. **FSI 西语绝对基线复核已在 2026-09-01 解决。** 现行 NFATC 页列西语 30 周，
+   典型周为 23 课堂小时 + 17 自习小时；模型以 30 × 23 透明推导 690，并把现行
+   口语+听力综合 ILR 3 → C1 明确标成本站估算。正文现用这条口径，不再待决。
+4. `blog.thelinguist.com` 同一批 SERP 里的另一家，403 拒绝抓取，**没查**。
+
+---
+
+## 已发布：2026-08-31 起草批次，10 篇（2026-09-01 发布）
+
+全部已由用户明确授权改为 `draft: false`。追溯记录在
+`docs/research/2026-08-31-batch.md`（**十篇合并成一份**，
+不是十份 —— 该保留的东西都在：每个 URL、请求日期、支撑哪句话）。
+
+| slug | 那个数字 | 追到哪 |
+|---|---|---|
+| `cantonese-six-or-nine-tones` | 粤语 6 还是 9 个声调 | 不是分歧，是数法。入声三个是同调型的促声，与六调互补分布 |
+| `ebbinghaus-measured-savings` | 「24 小时忘掉 80%」 | 1885 年一个人、无意义音节，而且量的是**重学省下的时间**不是回忆比例 |
+| `supermemo-ninety-percent-is-a-setting` | 间隔重复「90% 留存」 | 90% 是排程器的**目标参数**，不是结果 |
+| `native-vocabulary-counting-methods` | 母语者到底知道多少词 | 同一研究：**42,000 lemmas / 11,100 word families**，单位造成 3.8 倍差 |
+| `jlpt-nine-hundred-hours` | N1 需要 900 小时 | JLPT 定义能力但不发学时；大学约 900，学校按汉字基础给 2,150 或 3,900–4,500，不能用统一课外倍数解释 |
+| `hsk-levels-changed-underneath` | 「HSK 4 需要 300 小时」 | 官方只给四学期、每周 2–4 课时；2021 九级标准和考试迁移不是同一天完成 |
+| `bilingualism-and-dementia` | 双语推迟痴呆 4-5 年 | Meta：症状报告晚 4.7 年、诊断晚 3.3 年，但发病风险**未显著降低**；观察性证据 |
+| `critical-period-is-not-a-cliff` | 「过了青春期就晚了」 | **17.4 是模型估计**；2021 支持、2022 分组重分析反对统一拐点 |
+| `how-many-languages-there-are` | 「世界有 7,000 种语言」 | Glottolog 5.3 按明确范围和日期给 **7,674**；不再引用打不开的 Ethnologue 精确数 |
+| `spanish-speaker-counts` | 「西语 5 亿 / 6 亿人」 | 近 5 亿是母语者；**599,405,122** 才是母语 + 有限能力 + 在学的 potential users |
+
+机器已重查：384 测试通过、typecheck clean、每篇 ≥2 来源、≥2 站内链接、零 `/go/`、
+社交卡 79 张齐。主要邻居仍合理（ebbinghaus ↔ supermemo、native-vocabulary ↔
+how-many-words-fluent、critical-period ↔ adults-vs-children）；来源图为保证全图连通还会
+生成少数弱桥，例如 bilingualism ↔ thousand-hour，发布前不要把这种边当编辑推荐。
+
+**发布时明确接受的残余风险，按重要性：**
+
+1. **十二篇同日发布。** 原建议是分批等待 GSC 信号；用户明确选择同日发布，理由是
+   不希望新站内容增长过慢。这个决定只适用于本批，不废除以后新稿默认走人工审核门。
+2. **`bilingualism-and-dementia` 沾健康话题。** 它不作健康主张，明确写明不是医疗建议、
+   不把学语言推荐为预防或治疗；仍应单独观察搜索摘要和读者反馈。
+3. **`critical-period-is-not-a-cliff` 的 17.4 不能当定论。** 正文现在并列 2018、
+   2021 与 2022 三组结果，发布前请确认争议表达是否平衡。
+4. **`critical-period-is-not-a-cliff` 引的 17.4 是今天才取到的。** 原来
+   `hartshorne2018` 的 `supports` 明写「取不到摘要所以不引阈值」；DOI 仍然 403，
+   但 PMC 有开放全文。我据此新建了 `hartshornePmc` 并**改了旧条目的说明**。
+5. **毙掉了一个候选：「21 天养成习惯」。** 结论是真的（Lally 2010 中位 66 天，
+   21 天源自 1960 年 Maltz 讲整形病人），但 Wiley、APA、UCL 三处全部 403，
+   **打不开的东西不引**。所以是 10 篇不是 11 篇。
+
+---
+
+## 2026-09-01 发布决定（12 篇同日发布）
+
+用户明确选择将 12 篇全部发布，以加快新站获得可观察搜索数据的速度。所有文章的
+`created_at` 统一为真实发布日期 `2026-09-01`，并改为 `draft: false`。发布后仍按同一
+标准观察 GSC：发现、抓取、索引、重复 canonical、展现与点击。如果出现集中性的
+「已发现—尚未索引」或内容质量问题，先修已发页面，不用继续扩量来掩盖信号。
+
+最终发布闸门：399 个测试、typecheck、production build 与 staged 安全扫描全部通过；
+本地产物实测 sitemap 为 115 个 URL，其中 42 篇博客，12 篇本批文章均返回 200、可索引、
+有英文 canonical 与 `Article.inLanguage = en`。
+
+`/language-levels/spanish` 不在这 12 篇内，仍保持独立草稿和 `noindex`。

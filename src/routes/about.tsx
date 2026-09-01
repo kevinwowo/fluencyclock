@@ -10,7 +10,7 @@ import { AUTHOR, PUBLISHER } from '@/data/author';
 import { freeMerchants, listMerchants } from '@/data/merchants';
 import { SOURCES } from '@/data/sources';
 import { liveTools } from '@/data/tools';
-import { TIER_HOURS, listLanguages } from '@/lib/fsi';
+import { listLanguages } from '@/lib/fsi';
 import { absoluteUrl, ogImageUrl, canonicalUrl } from '@/lib/urls';
 import { getLocale } from '@/paraglide/runtime.js';
 
@@ -23,13 +23,6 @@ import { getLocale } from '@/paraglide/runtime.js';
  * The named author must remain a real, reachable person. Do not add credentials
  * or expertise that cannot be verified.
  */
-
-/**
- * The hours the model gives for the hardest band, used in the author note.
- * Computed rather than typed so the page cannot quote a figure the model has
- * stopped producing.
- */
-const HARDEST_HOURS = TIER_HOURS['super-hard'];
 
 function AboutPage() {
   const {
@@ -56,7 +49,7 @@ function AboutPage() {
               logo: `${envConfigs.app_url}${PUBLISHER.logo}`,
               founder: { '@id': `${envConfigs.app_url}${AUTHOR.id}` },
               description:
-                'A free calculator estimating how long a language takes, built on published FSI class-hour data.',
+                'A free calculator estimating how long a language takes, built on current State Department training timelines.',
             },
             {
               '@type': 'Person',
@@ -83,16 +76,18 @@ function AboutPage() {
 
           <Section title="What this is">
             <p>
-              A free calculator built on the US Foreign Service Institute's
-              published class-hour figures, adjusted for the level you actually
-              want, the languages you already speak, and how you really plan to
-              study. It has no account, no paywall, and no upsell.
+              A free calculator built on the current NFATC programme timelines.
+              Category I hours are derived transparently from its listed weeks
+              and typical 23-hour class week; the other current baselines are
+              printed by the source. We then adjust for the level you actually
+              want, the languages you already speak, and how you plan to study.
+              It has no account, no paywall, and no upsell.
             </p>
             <p>
-              It will sometimes tell you your plan cannot reach your target at
-              all. That is the most useful thing it does, and it is why the
-              model has a ceiling per study method rather than only a
-              multiplier.
+              It will sometimes tell you that your plan crosses this model's
+              assumed ceiling for a study method. That is useful because it
+              exposes the judgement instead of hiding it in a large number;
+              the ceiling is an estimate, not an NFATC finding.
             </p>
           </Section>
 
@@ -133,9 +128,10 @@ function AboutPage() {
               argue against.
             </p>
             <p>
-              We do not present estimates as research. One number here is
-              published by the State Department; the four coefficients applied
-              on top of it are our own judgement, and{' '}
+              We do not present estimates as research. The programme baseline
+              is either printed by the State Department or transparently
+              derived from weeks and its typical class week; the four
+              coefficients applied on top are our own judgement, and{' '}
               <Link href="/how-we-test" className="underline underline-offset-4">
                 each one is written up with its reasoning
               </Link>
@@ -161,20 +157,18 @@ function AboutPage() {
                 I have studied one language seriously: English.
               </strong>{' '}
               Not a list, and I am not going to pad one. What that is worth
-              here is specific: Mandarin and English sit in each other's most
-              expensive band, sharing no vocabulary, no script and no grammar
-              to lean on. It is the same shape of project this calculator
-              prices at {HARDEST_HOURS.toLocaleString()} hours, and I did it
-              from the far side.
+              here is specific: the current NFATC page places Mandarin in its
+              highest band for English-speaking students. I learned in the
+              reverse direction, which cannot validate that baseline, but it
+              does give me lived perspective on the asymmetry between reading,
+              listening and speaking across this language pair.
             </p>
             <p>
-              So I have not sampled thirty languages, and I have spent the kind
-              of hours the model estimates — which is a different and, for this
-              purpose, more useful thing. I know which parts of an estimate
-              feel wrong from the inside: that the writing system is the small
-              part, that the plateau arrives on schedule, that the gap between
-              reading comfortably and following two people talking is much
-              wider than an hour figure suggests.
+              So I have not sampled thirty languages, and my experience is not
+              a measurement of this model. It does help me notice where a
+              single hour figure hides important differences: the time spent
+              on a writing system, the intermediate plateau, and the gap
+              between reading comfortably and following two people talking.
             </p>
             <p>
               You can judge the result without taking my word for it. You are
@@ -212,7 +206,7 @@ function AboutPage() {
                 </strong>{' '}
                 Commission-blindness, the free-option guarantee, the absence of
                 affiliate links on the calculator, and the requirement that
-                every published hour figure matches the model — all of them
+                every source-backed baseline matches the model — all of them
                 fail the build when broken.
               </li>
               <li>
@@ -253,7 +247,7 @@ function AboutPage() {
               This is a one-person project and that has limits worth stating
               plainly. Nobody here has taught these languages professionally.
               No course has been run side by side against another for a month.
-              The coefficients on top of the FSI baseline are considered
+              The coefficients on top of the NFATC baseline are considered
               judgements, not measurements, and a specialist would improve
               several of them.
             </p>

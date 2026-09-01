@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { estimate, UnknownLanguageError } from './estimate';
-import { LANGUAGES, getLanguage } from './languages';
+import { FSI_MODEL, LANGUAGES, getLanguage } from './languages';
 import { METHOD_PROFILES } from './methods';
 import { CEFR_LEVELS, TARGET_LEVEL_FACTOR, cefrToHsk } from './proficiency';
 import { relatedLanguageFactor } from './related-languages';
@@ -32,6 +32,26 @@ describe('data integrity', () => {
     expect(new Set(codes).size).toBe(codes.length);
   });
 
+  it('pins model v2 to the current NFATC schedule and endpoint', () => {
+    expect(FSI_MODEL.version).toBe('nfatc-integrated-ilr3-v2');
+    expect(FSI_MODEL.target).toMatch(/Speaking \+ Listening/);
+    expect(FSI_MODEL.weeklySchedule).toEqual({
+      classHours: 23,
+      selfStudyHours: 17,
+    });
+  });
+
+  it('keeps Category I language-specific and current', () => {
+    expect(getLanguage('es')?.baselineHours).toBe(690);
+    expect(getLanguage('fr')?.baselineHours).toBe(690);
+    expect(getLanguage('it')?.baselineHours).toBe(552);
+    expect(getLanguage('es')?.baselineKind).toBe('derived-from-official');
+  });
+
+  it('does not invent a current official baseline for an unlisted language', () => {
+    expect(getLanguage('tl')).toBeUndefined();
+  });
+
   it('documents the basis of every estimated method coefficient', () => {
     for (const profile of Object.values(METHOD_PROFILES)) {
       expect(profile.note.length, profile.method).toBeGreaterThan(20);
@@ -49,6 +69,10 @@ describe('data integrity', () => {
 });
 
 describe('estimate', () => {
+  it('carries the model version into every estimate result', () => {
+    expect(estimate(base).modelVersion).toBe(FSI_MODEL.version);
+  });
+
   it('rejects unknown languages instead of guessing', () => {
     expect(() => estimate({ ...base, languageCode: 'xx' })).toThrow(
       UnknownLanguageError
@@ -79,12 +103,10 @@ describe('estimate', () => {
     expect(heavy.totalHours).toBe(light.totalHours);
   });
 
-  it('penalises languages FSI marks as harder within their tier', () => {
+  it('does not add an unsupported current-NFATC penalty to Japanese', () => {
     const japanese = estimate({ ...base, languageCode: 'ja' });
     const korean = estimate({ ...base, languageCode: 'ko' });
-    expect(japanese.breakdown.withinTierFactor).toBeGreaterThan(1);
-    expect(korean.breakdown.withinTierFactor).toBe(1);
-    expect(japanese.totalHours).toBeGreaterThan(korean.totalHours);
+    expect(japanese.totalHours).toBe(korean.totalHours);
   });
 
   it('always returns caveats', () => {
@@ -103,7 +125,9 @@ describe('method ceilings', () => {
 
   it('says so in the caveats when the target is out of reach', () => {
     const app = estimate({ ...base, targetLevel: 'C1', method: 'app-only' });
-    expect(app.caveats.join(' ')).toMatch(/tops out/i);
+    expect(app.caveats.join(' ')).toMatch(
+      /planning model caps.+B1.+judgement, not an NFATC finding/i
+    );
   });
 
   it('needs more hours by app than by tutor for the same target', () => {
@@ -153,7 +177,7 @@ describe('level-scaled method penalty', () => {
       method: 'intensive-class',
     });
     expect(chinese.totalHours).toBe(2200);
-    expect(spanish.totalHours).toBe(600);
+    expect(spanish.totalHours).toBe(690);
   });
 });
 

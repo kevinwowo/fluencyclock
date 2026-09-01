@@ -29,8 +29,8 @@ export const Route = createFileRoute('/blog/$slug')({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const { locale, post } = loaderData;
-    const canonical = canonicalUrl(`/blog/${post.slug}`, locale);
+    const { post } = loaderData;
+    const canonical = canonicalUrl(`/blog/${post.slug}`, post.contentLocale);
     // Posts shipped with title and description only — no OG tags, so every
     // share fell back to whatever the platform scraped, and no Article
     // schema, so the byline was invisible to search. Scenario pages have had
@@ -38,7 +38,8 @@ export const Route = createFileRoute('/blog/$slug')({
     const image = post.image
       ? `${envConfigs.app_url}${post.image}`
       : ogImageUrl();
-    const title = `${post.title} | ${envConfigs.app_name}`;
+    const title = `${post.seoTitle ?? post.title} | ${envConfigs.app_name}`;
+    const description = post.seoDescription ?? post.description;
     return {
       meta: [
         { title },
@@ -48,9 +49,9 @@ export const Route = createFileRoute('/blog/$slug')({
         ...(post.draft
           ? [{ name: 'robots', content: 'noindex, nofollow' }]
           : []),
-        { name: 'description', content: post.description },
+        { name: 'description', content: description },
         { property: 'og:title', content: title },
-        { property: 'og:description', content: post.description },
+        { property: 'og:description', content: description },
         { property: 'og:type', content: 'article' },
         { property: 'og:url', content: canonical },
         { property: 'og:image', content: image },
@@ -64,13 +65,13 @@ export const Route = createFileRoute('/blog/$slug')({
 
 function BlogPostPage() {
   const { locale, post } = Route.useLoaderData();
-  const canonical = canonicalUrl(`/blog/${post.slug}`, locale);
+  const canonical = canonicalUrl(`/blog/${post.slug}`, post.contentLocale);
   const sourceIds = postSourceIds(post.slug);
   const related = relatedPosts(post.slug, { includeDrafts: post.draft });
 
   // Posts are MDX modules resolved from the bundled glob map — components
   // can't serialize through the loader, so the route re-resolves them here.
-  const Content = loadLocalPost(post.slug, locale)?.default ?? null;
+  const Content = loadLocalPost(post.slug, post.contentLocale)?.default ?? null;
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -80,7 +81,7 @@ function BlogPostPage() {
           description: post.description,
           url: canonical,
           datePublished: post.createdAt,
-          dateModified: post.createdAt,
+          dateModified: post.updatedAt,
           authorName: post.authorName ?? AUTHOR.name,
           authorUrl: `${envConfigs.app_url}${AUTHOR.url}`,
           authorId: `${envConfigs.app_url}${AUTHOR.id}`,
@@ -89,14 +90,14 @@ function BlogPostPage() {
           publisherUrl: envConfigs.app_url,
           publisherId: `${envConfigs.app_url}${PUBLISHER.id}`,
           publisherLogo: `${envConfigs.app_url}${PUBLISHER.logo}`,
-          inLanguage: locale,
+          inLanguage: post.contentLocale,
           citations: listSources(sourceIds).map((source) => source.url),
         })}
       />
       <JsonLd
         data={breadcrumbSchema([
           { name: 'Home', url: envConfigs.app_url },
-          { name: 'Blog', url: canonicalUrl('/blog', locale) },
+          { name: 'Blog', url: canonicalUrl('/blog', post.contentLocale) },
           { name: post.title, url: canonical },
         ])}
       />
@@ -121,7 +122,9 @@ function BlogPostPage() {
             <div className="mt-4 flex items-center gap-4 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="size-4" />
-                {formatPostDate(post.createdAt, locale)}
+                {post.updatedAt !== post.createdAt
+                  ? `${locale === 'zh' ? '更新于' : 'Updated'} ${formatPostDate(post.updatedAt, locale)}`
+                  : formatPostDate(post.createdAt, locale)}
               </span>
               {(post.authorName || post.authorImage) && (
                 <span className="inline-flex items-center gap-2">
@@ -176,7 +179,7 @@ function BlogPostPage() {
               <p className="mt-1 text-xs text-muted-foreground">
                 {post.draft
                   ? 'Drafts included, because this page is one — the published version links only to reviewed posts.'
-                  : 'Posts resting on the same evidence, picked by shared citations rather than by hand.'}
+                  : 'Selected from the source graph, with fallback links that keep every article connected.'}
               </p>
               <ul className="mt-5 space-y-4">
                 {related.map((r) => (

@@ -16,6 +16,8 @@
 export type Confidence =
   /** Published by the owning body (US State Dept, Council of Europe, …). */
   | 'official'
+  /** Exact arithmetic from values published together by the owning body. */
+  | 'derived-from-official'
   /** Not official, but reproduced consistently across independent sources. */
   | 'widely-reproduced'
   /** Our own coefficient. No published research backs it. */
@@ -38,24 +40,25 @@ export type Provenance = {
 /**
  * FSI difficulty tier, named semantically rather than by Roman numeral.
  *
- * Two numbering schemes circulate for the same underlying data: the State
- * Department currently publishes four categories (I–IV, IV = super-hard),
- * while a five-category scheme (I–V, V = super-hard) is widespread in
- * community sources and older material. The class-hour values are identical
- * across both — only the labels move. Keying on hours instead of numerals
- * sidesteps the ambiguity entirely.
+ * Distinct source versions circulate together: the current State Department
+ * page uses four categories and current timelines, while a five-category form
+ * usually carries legacy hour values. The legacy labels are rendered only for
+ * reconciliation; model v2 keys calculations to the current source-backed
+ * baselines rather than treating the versions as interchangeable.
  *
  * @see displayCategoryLabels in ./languages for rendering both schemes.
  */
 export type FsiTier =
-  /** ~600–750 hours. Languages closely related to English. */
+  /** 552–690 class hours. Languages close to English. */
   | 'similar'
-  /** ~900 hours. */
+  /** 828 class hours. */
   | 'moderate'
-  /** ~1100 hours. "Hard languages" — significant linguistic/cultural distance. */
+  /** 1,012 class hours. "Hard languages" — significant linguistic/cultural distance. */
   | 'hard'
-  /** ~2200 hours. "Super-hard languages". */
+  /** 2,200 class hours. "Super-hard languages". */
   | 'super-hard';
+
+export type FsiBaselineKind = 'official-explicit' | 'derived-from-official';
 
 /** A writing system, which drives a large share of the difficulty for readers. */
 export type Script =
@@ -77,16 +80,15 @@ export type Language = {
   /** English display name. */
   name: string;
   /**
-   * FSI class hours to ILR Speaking-3 / Reading-3 ("General Professional
-   * Proficiency"). This is the baseline everything else scales from.
+   * NFATC class hours to an integrated ILR 3 in Speaking + Listening. This is
+   * the baseline everything else scales from.
    */
   baselineHours: number;
+  /** Weeks attached to this language or category on the current NFATC page. */
+  baselineWeeks: number;
+  /** Whether the language-level hour value is printed or transparently derived. */
+  baselineKind: FsiBaselineKind;
   tier: FsiTier;
-  /**
-   * True when FSI marks the language as usually harder than others sharing
-   * its tier. Adds a modest penalty; see ./estimate.
-   */
-  harderWithinTier: boolean;
   script: Script;
   /**
    * Language family / branch, used by the related-language reduction.
@@ -139,11 +141,11 @@ export type EstimateBreakdown = {
   relatedLanguageFactor: number;
   /** Multiplier from the study method. 1.0 is FSI-equivalent instruction. */
   methodFactor: number;
-  /** Multiplier from being marked harder within its tier. */
-  withinTierFactor: number;
 };
 
 export type Estimate = {
+  /** Pins an output to the model that produced it for analytics comparability. */
+  modelVersion: string;
   language: Language;
   targetLevel: CefrLevel;
   /** Total study hours after all adjustments. */

@@ -9,7 +9,7 @@ import { listScenarios } from '@/content/scenarios';
 import { Link } from '@/core/i18n/navigation';
 import {
   DISPLAY_CATEGORY_LABELS,
-  TIER_HOURS,
+  TIER_HOUR_RANGES,
   listLanguages,
   type FsiTier,
 } from '@/lib/fsi';
@@ -58,44 +58,43 @@ export type RankingRow = {
   band: string;
   /** Machine-readable band, for grouping in the chart. */
   tier: FsiTier;
-  harder: boolean;
   scenario: string | null;
 };
 
 export const RANKINGS: Record<Ranking, RankingConfig> = {
   hardest: {
     slug: 'hardest-languages-to-learn',
-    title: 'The hardest languages to learn, by published class hours',
+    title: 'The hardest languages to learn, by current NFATC baselines',
     h1: 'The hardest languages to learn',
     description:
-      "Ranked by the US Foreign Service Institute's published class hours rather than opinion — and what those hours actually go on in each language.",
-    lede: "Every ranking of this kind is somebody's opinion dressed as a fact. This one is a table of the US Foreign Service Institute's published class-hour figures, which is the closest thing to an objective answer that exists — and it still needs the caveats below to be useful.",
+      'Ranked by current NFATC programme baselines rather than opinion — including Category I values derived transparently from its weekly schedule.',
+    lede: 'Every ranking of this kind is somebody\'s opinion dressed as a fact. This one uses the current NFATC programme baselines: direct hour totals where the source prints them and transparent weeks×23 derivations for Category I. That is a defensible comparison for its stated learners and endpoint, not a universal difficulty scale.',
     singularQuestion: {
       question: 'So what is the hardest language to learn?',
       answer:
-        'The published data refuses to pick one, and that is the honest answer. Arabic, Cantonese, Japanese, Korean and Mandarin all sit at 2,200 class hours — FSI does not separate them. The one distinction the data does support is that Japanese is additionally flagged as usually harder than the rest of that group, mostly because its writing system asks for three scripts at once and most of its characters carry several readings. Anyone naming a single winner is adding an opinion to the data.',
+        'The current published data refuses to pick one, and that is the honest answer. Arabic, Cantonese, Japanese, Korean and Mandarin all sit at 2,200 class hours — NFATC does not separate them. Older charts sometimes add a Japanese asterisk, but the current page does not, so model v2 assigns no numerical penalty. Anyone naming a single winner is adding an opinion to the data.',
     },
     order: 'desc',
     caveats: [
       {
         question: 'Hardest for whom?',
         answer:
-          'For English speakers. FSI measures how long its own students — native English speakers, studying full time — need to reach professional working proficiency. The ranking would look completely different for a Japanese speaker, for whom Korean is far easier than Spanish. Difficulty is a relationship between two languages, not a property of one.',
+          'For English-speaking NFATC students studying full time. The current endpoint is an integrated ILR 3 in speaking and listening, not a universal definition of fluency. The ranking would look completely different for a Japanese speaker, for whom Korean is far easier than Spanish. Difficulty is a relationship between two languages, not a property of one.',
       },
       {
         question: 'Does hardest mean impossible?',
         answer:
-          'No, and the framing does more harm than the hours do. Mandarin at 2,200 hours is about four times Spanish, not out of reach — that is roughly three years at two hours a day. The number that should change your plans is not the total but the ceiling on your study method: no amount of app time reaches C1 in any of these languages.',
+          'No, and the framing does more harm than the hours do. Mandarin at an explicit 2,200 class hours is about 3.2 times Spanish’s derived 690, not out of reach. This model also applies a conservative app-only ceiling at B1; that ceiling is a disclosed planning judgement, not an NFATC finding.',
       },
       {
         question: 'Why do some lists say five categories and others say four?',
         answer:
-          'Both numbering schemes circulate for the same underlying data. The State Department currently publishes four categories, with Category IV as the super-hard group; older and community sources commonly use five, with Category V as super-hard. The class-hour figures are identical either way, which is why this site keys on hours and shows both labels.',
+          'The State Department currently publishes four categories, with Category IV as the super-hard group. Older and community tables commonly use five and often carry the older 600 / 900 / 1,100 hour values. Those are not interchangeable with the current NFATC target and timelines, so this site labels the five-category form as legacy instead of pretending only the Roman numeral changed.',
       },
       {
         question: 'Is Arabic or Mandarin the hardest?',
         answer:
-          'FSI gives them the same figure — 2,200 hours — so the published data does not separate them. Japanese is the only language in that group FSI additionally flags as usually harder than the rest, which is the one distinction the data actually supports.',
+          'NFATC gives them the same figure — 2,200 class hours — so the current published data does not separate them. Model v2 keeps that tie and adds no hidden ordering.',
       },
     ],
   },
@@ -108,29 +107,29 @@ export const RANKINGS: Record<Ranking, RankingConfig> = {
     // the plural because it is already the canonical.
     h1: 'What is the easiest language to learn?',
     description:
-      "Ranked by the US Foreign Service Institute's published class hours — and why the gap between the easiest and the merely easy is smaller than the lists suggest.",
-    lede: "The easiest languages for an English speaker are the ones closest to English, and the published figures put a tight cluster of them at the top. The interesting question is not which is easiest — they are within a hundred hours of each other — but what actually separates them.",
+      'Ranked by current NFATC programme baselines — and why the gap between the easiest and the merely easy is smaller than the lists suggest.',
+    lede: "The easiest languages for an English speaker are the ones closest to English, and the current source-backed baselines put them in a tight 552–690 class-hour group. The page ties seven languages at 24 weeks, which this site converts using its typical 23-hour class week, so an honest table cannot manufacture a single winner.",
     singularQuestion: {
       question: 'The short answer',
       answer:
-        'Spanish, by a nose, and mostly for a reason that has nothing to do with the language. FSI puts Spanish and Italian together at 600 class hours, with Portuguese, Romanian, Dutch, Danish, Norwegian and Swedish in the same band up to 750 — a spread of weeks, not years. What separates Spanish is everything around it: half a billion speakers, more courses, more tutors, more television, more chance of meeting someone to practise with. The easiest language to learn is the one you can most easily accumulate hours in.',
+        'The current NFATC page ties Danish, Dutch, Italian, Norwegian, Portuguese, Romanian and Swedish at 24 weeks, which derives to 552 class hours at its typical 23-hour class week. Spanish and French are listed at 30 weeks, deriving to 690. That does not make one of the seven universally easiest: access to teachers, media and people you will actually speak with can matter more than a six-week difference.',
     },
     order: 'asc',
     caveats: [
       {
         question: 'How much easier is the easiest than the second easiest?',
         answer:
-          'Barely at all. FSI groups Spanish, Italian, Portuguese, Romanian, Dutch, Danish, Norwegian and Swedish in one band spanning roughly 600 to 750 class hours. Choosing between them on difficulty is optimising a difference of weeks; choose on whether you will actually use it, which decides whether you finish.',
+          'The current table does not rank the seven 24-week languages against one another at all. Category I spans 552–690 class hours, a six-week difference between its two schedules. Choose among the tied languages on whether you will actually use one; the source does not support a finer order.',
       },
       {
-        question: 'Why is French listed higher than Spanish?',
+        question: 'Why are French and Spanish both listed at 30 weeks?',
         answer:
-          'Both are in the easiest band, but French sits at the top of it at 750 hours while Spanish sits at the 600 floor. The gap is mostly sound: French spelling and speech have drifted much further apart, so listening lags reading for a long time. Spanish spelling is close to phonetic, and that is worth about 150 class hours.',
+          'The current NFATC page lists both at 30 weeks while the other seven Category I languages are listed at 24. It does not publish a causal explanation, so attributing the six weeks to spelling, pronunciation or any single language feature would go beyond the source.',
       },
       {
         question: 'Does easy mean quick?',
         answer:
-          'Six hundred hours is still six hundred hours. At thirty minutes a day it is over five years. The easiest language on this list is easy relative to Mandarin, not easy in absolute terms, and underestimating that is the most common reason people quit at the intermediate plateau.',
+          'Five hundred fifty-two class hours is still a large project, and NFATC also describes 17 hours of self-study in a typical week. The easiest category is easy relative to Mandarin, not easy in absolute terms. This calculator treats the class-hour figure as a benchmark, not a promise about your total workload.',
       },
       {
         question: 'Is any language easy enough to learn from an app alone?',
@@ -158,7 +157,6 @@ export function buildRankingRows(
       hours: l.baselineHours,
       band: l.tier.replace('-', ' '),
       tier: l.tier,
-      harder: l.harderWithinTier,
       scenario: scenarios.get(l.code) ?? null,
     }))
     .sort((a, b) =>
@@ -247,11 +245,6 @@ export function DifficultyRanking({
                     <td className="py-2.5 pr-4 tabular-nums">{r.hours}</td>
                     <td className="py-2.5 capitalize text-muted-foreground">
                       {r.band}
-                      {r.harder && (
-                        <span className="ml-1 text-foreground">
-                          + flagged harder
-                        </span>
-                      )}
                     </td>
                   </tr>
                 ))}
@@ -271,8 +264,8 @@ export function DifficultyRanking({
                 <thead>
                   <tr className="border-b border-border text-left">
                     <th className="py-2 pr-4 font-medium">Band</th>
-                    <th className="py-2 pr-4 font-medium">Four-category</th>
-                    <th className="py-2 pr-4 font-medium">Five-category</th>
+                    <th className="py-2 pr-4 font-medium">Current</th>
+                    <th className="py-2 pr-4 font-medium">Legacy label</th>
                     <th className="py-2 text-right font-medium">Hours</th>
                   </tr>
                 </thead>
@@ -292,7 +285,12 @@ export function DifficultyRanking({
                         {DISPLAY_CATEGORY_LABELS[tier].fiveTier}
                       </td>
                       <td className="py-2 text-right tabular-nums">
-                        {TIER_HOURS[tier]}
+                        {TIER_HOUR_RANGES[tier].min ===
+                        TIER_HOUR_RANGES[tier].max
+                          ? TIER_HOUR_RANGES[tier].min.toLocaleString()
+                          : `${TIER_HOUR_RANGES[tier].min.toLocaleString()}–${TIER_HOUR_RANGES[
+                              tier
+                            ].max.toLocaleString()}`}
                       </td>
                     </tr>
                   ))}
@@ -305,12 +303,11 @@ export function DifficultyRanking({
             <h2 className="font-serif text-xl">This ranking is not yours</h2>
             <div className="mt-3 space-y-3 text-muted-foreground">
               <p>
-                FSI measured English speakers starting from nothing. If you
-                already speak a second language, the order changes — sometimes
-                drastically. A Portuguese speaker learning Spanish is doing a
-                fraction of the work this table implies. A Japanese speaker
-                learning Korean is doing about three quarters of it, despite
-                Korean sitting in the hardest band.
+                The current NFATC categories are programme benchmarks for
+                English-speaking students. If you already speak a second
+                language, our model changes the estimate — sometimes
+                substantially. Those discounts are our explicit estimates,
+                not measurements contained in the NFATC table.
               </p>
               <p>
                 The study method matters more than the ranking does. Thirty
@@ -403,7 +400,8 @@ export function DifficultyRanking({
           />
 
           <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground">
-            Hours are FSI's published figures for full-time classroom study.{' '}
+            Hours are current NFATC programme baselines: explicit for Categories
+            II–IV and transparently derived from the published Category I weeks.{' '}
             <Link href="/how-we-test" className="underline underline-offset-4">
               How we adjust them
             </Link>{' '}

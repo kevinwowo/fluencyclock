@@ -1,53 +1,56 @@
 /**
- * FSI class-hour baselines by language.
+ * NFATC class-hour baselines by language.
  *
- * All hour figures target ILR Speaking-3 / Reading-3 ("General Professional
- * Proficiency") under FSI conditions: small-group intensive instruction with
- * qualified native instructors, plus homework. They are NOT app-hours — see
- * ./methods for the conversion.
+ * Model v2 follows the current National Foreign Affairs Training Center page.
+ * Its endpoint is an integrated ILR 3 in Speaking + Listening. The published
+ * values are class hours under intensive instruction, not total programme
+ * workload and not app hours — see ./methods for the estimated conversions.
  *
- * Scope note: this file ships only languages whose tier is consistently
- * reported across independent reproductions of the State Department chart.
- * The long tail is deliberately absent rather than guessed; adding a language
- * requires a source, not a plausible neighbour. See docs/CLAUDE.md → data
- * integrity.
+ * The source says its Category III list is not exhaustive. This file is more
+ * conservative: a language ships only when the current page names it. An old
+ * reproduction is not enough to present a current official baseline.
  */
 
-import type { FsiTier, Language, Provenance } from './types';
+import type {
+  FsiBaselineKind,
+  FsiTier,
+  Language,
+  Provenance,
+} from './types';
 
-const FSI_SOURCE = 'https://www.state.gov/foreign-language-training/';
-const FETCHED_AT = '2026-08-07';
+const FSI_SOURCE =
+  'https://www.state.gov/national-foreign-affairs-training-center/foreign-language-training/';
+const FETCHED_AT = '2026-09-01';
 
-/**
- * The State Department publishes the categories as an image chart, so the
- * per-language assignments below come from independent reproductions that
- * agree with each other and with the official hour bands. Hour bands
- * themselves are official.
- */
-const REPRODUCED: Provenance = {
-  confidence: 'widely-reproduced',
+/** The source contract for every v2 estimate. Do not change without a migration. */
+export const FSI_MODEL = {
+  version: 'nfatc-integrated-ilr3-v2',
   sourceUrl: FSI_SOURCE,
+  sourceModifiedAt: '2026-01-21T16:08:34Z',
   fetchedAt: FETCHED_AT,
-  basis:
-    'Hour bands are official (State Dept). Per-language tier assignment is ' +
-    'taken from independent reproductions of the FSI chart that agree with ' +
-    'one another.',
-};
+  target: 'integrated ILR 3 (Speaking + Listening)',
+  weeklySchedule: { classHours: 23, selfStudyHours: 17 },
+  note:
+    'Category IV explicitly says 2,200 class hours for 88 weeks even though ' +
+    'the page also describes a typical week as 23 class hours. The model ' +
+    'preserves the explicit 2,200 rather than recomputing it.',
+} as const;
 
-/** Official hour bands per tier. These are the numbers State publishes. */
-export const TIER_HOURS: Record<FsiTier, number> = {
-  similar: 600,
-  moderate: 900,
-  hard: 1100,
-  'super-hard': 2200,
+/** Current official class-hour ranges. Category I is genuinely a range. */
+export const TIER_HOUR_RANGES: Record<
+  FsiTier,
+  { min: number; max: number }
+> = {
+  similar: { min: 552, max: 690 },
+  moderate: { min: 828, max: 828 },
+  hard: { min: 1012, max: 1012 },
+  'super-hard': { min: 2200, max: 2200 },
 };
 
 /**
- * Both numbering schemes in circulation, for display only. Never branch on
- * these — branch on `tier` or on hours.
- *
- * The four-category scheme is what state.gov currently shows; the
- * five-category scheme is what most community sources and older material use.
+ * Current NFATC labels and the legacy five-category labels still seen online.
+ * The legacy labels are for reconciliation only; model v2 never branches on
+ * them and never substitutes the older 600/900/1,100 hour values.
  */
 export const DISPLAY_CATEGORY_LABELS: Record<
   FsiTier,
@@ -66,11 +69,28 @@ function lang(
   script: Language['script'],
   family: string,
   opts: {
+    hours: number;
+    weeks: number;
+    baselineKind?: FsiBaselineKind;
     branch?: string;
-    hours?: number;
-    harderWithinTier?: boolean;
-  } = {}
+  }
 ): Language {
+  const baselineKind = opts.baselineKind ?? 'official-explicit';
+  const provenance: Provenance = {
+    confidence:
+      baselineKind === 'derived-from-official'
+        ? 'derived-from-official'
+        : 'official',
+    sourceUrl: FSI_SOURCE,
+    fetchedAt: FETCHED_AT,
+    basis:
+      baselineKind === 'derived-from-official'
+        ? `${name} is listed at ${opts.weeks} weeks; the same page states a ` +
+          `typical week has 23 class hours, so ${opts.weeks} × 23 = ${opts.hours}.`
+        : `${name} is listed in a category for which the current NFATC page ` +
+          `publishes ${opts.weeks} weeks and ${opts.hours} class hours.`,
+  };
+
   return {
     code,
     name,
@@ -78,100 +98,119 @@ function lang(
     script,
     family,
     branch: opts.branch,
-    baselineHours: opts.hours ?? TIER_HOURS[tier],
-    harderWithinTier: opts.harderWithinTier ?? false,
-    provenance: REPRODUCED,
+    baselineHours: opts.hours,
+    baselineWeeks: opts.weeks,
+    baselineKind,
+    provenance,
   };
 }
 
+const DERIVED = 'derived-from-official' as const;
+
 export const LANGUAGES: Language[] = [
-  // ---- similar (600–750 h) ----
+  // Category I: 24–30 weeks / 552–690 class hours.
   lang('es', 'Spanish', 'similar', 'latin', 'indo-european', {
-    branch: 'romance',
+    branch: 'romance', hours: 690, weeks: 30, baselineKind: DERIVED,
   }),
   lang('it', 'Italian', 'similar', 'latin', 'indo-european', {
-    branch: 'romance',
+    branch: 'romance', hours: 552, weeks: 24, baselineKind: DERIVED,
   }),
   lang('pt', 'Portuguese', 'similar', 'latin', 'indo-european', {
-    branch: 'romance',
+    branch: 'romance', hours: 552, weeks: 24, baselineKind: DERIVED,
   }),
   lang('ro', 'Romanian', 'similar', 'latin', 'indo-european', {
-    branch: 'romance',
+    branch: 'romance', hours: 552, weeks: 24, baselineKind: DERIVED,
   }),
-  // French is consistently reported at the top of the band (30 weeks / 750 h)
-  // rather than the 24-week floor the other Category I languages sit at.
   lang('fr', 'French', 'similar', 'latin', 'indo-european', {
-    branch: 'romance',
-    hours: 750,
+    branch: 'romance', hours: 690, weeks: 30, baselineKind: DERIVED,
   }),
   lang('nl', 'Dutch', 'similar', 'latin', 'indo-european', {
-    branch: 'germanic',
+    branch: 'germanic', hours: 552, weeks: 24, baselineKind: DERIVED,
   }),
   lang('da', 'Danish', 'similar', 'latin', 'indo-european', {
-    branch: 'germanic',
+    branch: 'germanic', hours: 552, weeks: 24, baselineKind: DERIVED,
   }),
   lang('no', 'Norwegian', 'similar', 'latin', 'indo-european', {
-    branch: 'germanic',
+    branch: 'germanic', hours: 552, weeks: 24, baselineKind: DERIVED,
   }),
   lang('sv', 'Swedish', 'similar', 'latin', 'indo-european', {
-    branch: 'germanic',
+    branch: 'germanic', hours: 552, weeks: 24, baselineKind: DERIVED,
   }),
 
-  // ---- moderate (900 h) ----
+  // Category II: approximately 36 weeks / 828 class hours.
   lang('de', 'German', 'moderate', 'latin', 'indo-european', {
-    branch: 'germanic',
+    branch: 'germanic', hours: 828, weeks: 36,
   }),
-  lang('id', 'Indonesian', 'moderate', 'latin', 'austronesian'),
-  lang('ms', 'Malay', 'moderate', 'latin', 'austronesian'),
-  lang('sw', 'Swahili', 'moderate', 'latin', 'niger-congo'),
+  lang('id', 'Indonesian', 'moderate', 'latin', 'austronesian', {
+    hours: 828, weeks: 36,
+  }),
+  lang('ms', 'Malay', 'moderate', 'latin', 'austronesian', {
+    hours: 828, weeks: 36,
+  }),
+  lang('sw', 'Swahili', 'moderate', 'latin', 'niger-congo', {
+    hours: 828, weeks: 36,
+  }),
 
-  // ---- hard (1100 h) ----
+  // Category III: approximately 44 weeks / 1,012 class hours.
   lang('ru', 'Russian', 'hard', 'cyrillic', 'indo-european', {
-    branch: 'slavic',
+    branch: 'slavic', hours: 1012, weeks: 44,
   }),
-  lang('pl', 'Polish', 'hard', 'latin', 'indo-european', { branch: 'slavic' }),
-  lang('cs', 'Czech', 'hard', 'latin', 'indo-european', { branch: 'slavic' }),
+  lang('pl', 'Polish', 'hard', 'latin', 'indo-european', {
+    branch: 'slavic', hours: 1012, weeks: 44,
+  }),
+  lang('cs', 'Czech', 'hard', 'latin', 'indo-european', {
+    branch: 'slavic', hours: 1012, weeks: 44,
+  }),
   lang('uk', 'Ukrainian', 'hard', 'cyrillic', 'indo-european', {
-    branch: 'slavic',
+    branch: 'slavic', hours: 1012, weeks: 44,
   }),
-  lang('el', 'Greek', 'hard', 'greek', 'indo-european', { branch: 'hellenic' }),
-  lang('he', 'Hebrew', 'hard', 'hebrew', 'afro-asiatic', { branch: 'semitic' }),
+  lang('el', 'Greek', 'hard', 'greek', 'indo-european', {
+    branch: 'hellenic', hours: 1012, weeks: 44,
+  }),
+  lang('he', 'Hebrew', 'hard', 'hebrew', 'afro-asiatic', {
+    branch: 'semitic', hours: 1012, weeks: 44,
+  }),
   lang('hi', 'Hindi', 'hard', 'devanagari', 'indo-european', {
-    branch: 'indo-aryan',
+    branch: 'indo-aryan', hours: 1012, weeks: 44,
   }),
   lang('fa', 'Persian', 'hard', 'arabic', 'indo-european', {
-    branch: 'iranian',
+    branch: 'iranian', hours: 1012, weeks: 44,
   }),
-  lang('tr', 'Turkish', 'hard', 'latin', 'turkic'),
+  lang('tr', 'Turkish', 'hard', 'latin', 'turkic', {
+    hours: 1012, weeks: 44,
+  }),
   lang('vi', 'Vietnamese', 'hard', 'latin', 'austroasiatic', {
-    harderWithinTier: true,
+    hours: 1012, weeks: 44,
   }),
-  lang('th', 'Thai', 'hard', 'thai', 'kra-dai', { harderWithinTier: true }),
-  lang('fi', 'Finnish', 'hard', 'latin', 'uralic', { harderWithinTier: true }),
+  lang('th', 'Thai', 'hard', 'thai', 'kra-dai', {
+    hours: 1012, weeks: 44,
+  }),
+  lang('fi', 'Finnish', 'hard', 'latin', 'uralic', {
+    hours: 1012, weeks: 44,
+  }),
   lang('hu', 'Hungarian', 'hard', 'latin', 'uralic', {
-    harderWithinTier: true,
+    hours: 1012, weeks: 44,
   }),
-  lang('tl', 'Tagalog', 'hard', 'latin', 'austronesian'),
 
-  // ---- super-hard (2200 h) ----
+  // Category IV: 88 weeks / 2,200 class hours.
   lang('zh', 'Mandarin Chinese', 'super-hard', 'han', 'sino-tibetan', {
-    branch: 'sinitic',
+    branch: 'sinitic', hours: 2200, weeks: 88,
   }),
   lang('yue', 'Cantonese', 'super-hard', 'han', 'sino-tibetan', {
-    branch: 'sinitic',
+    branch: 'sinitic', hours: 2200, weeks: 88,
   }),
-  // Japanese is the one language FSI singles out as harder than the rest of
-  // the super-hard group.
   lang('ja', 'Japanese', 'super-hard', 'kana-kanji', 'japonic', {
-    harderWithinTier: true,
+    hours: 2200, weeks: 88,
   }),
-  lang('ko', 'Korean', 'super-hard', 'hangul', 'koreanic'),
+  lang('ko', 'Korean', 'super-hard', 'hangul', 'koreanic', {
+    hours: 2200, weeks: 88,
+  }),
   lang('ar', 'Arabic', 'super-hard', 'arabic', 'afro-asiatic', {
-    branch: 'semitic',
+    branch: 'semitic', hours: 2200, weeks: 88,
   }),
 ];
 
-const BY_CODE = new Map(LANGUAGES.map((l) => [l.code, l]));
+const BY_CODE = new Map(LANGUAGES.map((language) => [language.code, language]));
 
 export function getLanguage(code: string): Language | undefined {
   return BY_CODE.get(code);

@@ -1,12 +1,15 @@
-import { DISPLAY_CATEGORY_LABELS, TIER_HOURS, type FsiTier } from '@/lib/fsi';
+import {
+  DISPLAY_CATEGORY_LABELS,
+  TIER_HOUR_RANGES,
+  type FsiTier,
+} from '@/lib/fsi';
 
 /**
- * FSI class hours, every modelled language, as horizontal bars.
+ * Current model-v2 programme baselines, every modelled language, as bars.
  *
- * The story this exists to tell: difficulty is not a gradient. It is four
- * plateaus, and the top one is double the one below it. A table states that;
- * a chart makes it impossible to miss, because every bar inside a band is
- * exactly the same length and the jump to super-hard is twice everything.
+ * The story this exists to tell: difficulty is not a smooth gradient. The
+ * current data forms four groups, with a real 552–690 spread inside Category
+ * I and a large jump from Category III to IV.
  *
  * Design decisions, in the order they were made:
  *
@@ -34,7 +37,6 @@ export type HoursChartRow = {
   name: string;
   hours: number;
   tier: FsiTier;
-  harder: boolean;
   scenario: string | null;
 };
 
@@ -62,7 +64,7 @@ const TIER_LABEL: Record<FsiTier, string> = {
 
 export function HoursChart({
   rows,
-  max = TIER_HOURS['super-hard'],
+  max = TIER_HOUR_RANGES['super-hard'].max,
 }: {
   rows: HoursChartRow[];
   max?: number;
@@ -99,18 +101,20 @@ export function HoursChart({
           className="h-auto w-full max-w-full text-foreground"
         >
           <title id="hours-chart-title">
-            FSI class hours to professional proficiency, by language
+            Model v2 class-hour baselines to integrated ILR 3 in speaking and
+            listening, by language
           </title>
           <desc id="hours-chart-desc">
             Horizontal bar chart of every language we model, grouped into the
-            four FSI difficulty bands. Hours are identical within a band, so
-            the chart shows four plateaus at 600 to 750, 900, 1,100 and 2,200
-            hours. The same figures appear in the table below.
+            four current NFATC difficulty categories. Category I's 552 and 690
+            values are derived from listed weeks and the typical 23-hour class
+            week; Categories II to IV print 828, 1,012 and 2,200. The same
+            figures appear in the table below.
           </desc>
 
-          {/* Reference lines at each band's hour value — hairline, recessive,
-              and the only gridlines the chart needs. */}
-          {[...new Set(TIER_ORDER.map((t) => TIER_HOURS[t]))].map((h) => (
+          {/* Reference lines at each distinct baseline value — hairline,
+              recessive, and the only gridlines the chart needs. */}
+          {[...new Set(rows.map((row) => row.hours))].sort((a, b) => a - b).map((h) => (
             <g key={h}>
               <line
                 x1={LABEL_W + x(h)}
@@ -144,8 +148,7 @@ export function HoursChart({
               return (
                 <g key={r.code}>
                   <title>
-                    {r.name}: {r.hours.toLocaleString()} FSI class hours
-                    {r.harder ? ' (flagged harder than others in its band)' : ''}
+                    {r.name}: {r.hours.toLocaleString()} model v2 baseline hours
                   </title>
                   <text
                     x={LABEL_W - 10}
@@ -194,9 +197,9 @@ export function HoursChart({
                   fill="currentColor"
                   opacity={0.4}
                 >
-                  {labels.fourTier}
+                  {labels.fourTier} current
                   {labels.fourTier !== labels.fiveTier
-                    ? ` / ${labels.fiveTier}`
+                    ? ` · ${labels.fiveTier} legacy`
                     : ''}
                 </text>
                 {bars}
@@ -206,10 +209,10 @@ export function HoursChart({
         </svg>
       </div>
       <figcaption className="mt-3 text-sm text-muted-foreground">
-        Class hours to reach ILR Speaking-3 / Reading-3, as published by the
-        Foreign Service Institute. Darker bars have a full write-up; the rest
-        are in the calculator. Note the shape: difficulty is not a gradient but
-        four plateaus, and the top one is double the one below it.
+        Class hours to reach an integrated ILR 3 in speaking and listening, as
+        published or transparently derived from the current NFATC page. Darker
+        bars have a full write-up; the rest are in the calculator. Category I
+        is a range, not a single plateau.
       </figcaption>
     </figure>
   );

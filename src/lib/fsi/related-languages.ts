@@ -6,25 +6,26 @@
  * monolingual English speaker learning Portuguese, and no tool we surveyed
  * accounts for it.
  *
- * ESTIMATE throughout. Transfer effects in third-language acquisition are
- * well attested in the literature; the *size* of the effect is not published
- * as a coefficient anyone could cite. Values below are deliberately modest —
- * overstating transfer would flatter the user and make the estimate wrong in
- * the direction that costs them time.
+ * ESTIMATE throughout. Empirical third-language research documents
+ * cross-linguistic influence, including effects of structural similarity, but
+ * it does not publish transferable hours-saved coefficients for these pairs.
+ * Values below are model assumptions, not measurements.
  */
 
 import type { Language, Provenance, Script } from './types';
 
 export const RELATED_LANGUAGE_PROVENANCE: Provenance = {
   confidence: 'estimate',
-  sourceUrl: '',
-  fetchedAt: '2026-08-07',
+  sourceUrl:
+    'https://www.sciencedirect.com/science/article/pii/S2405844024022333',
+  fetchedAt: '2026-09-01',
   basis:
-    'Transfer effects in third-language acquisition are well attested; no ' +
-    'published coefficient exists. Values are set conservatively — shared ' +
-    'branch gives the largest reduction, shared script a smaller one, and ' +
-    'the total is capped so stacking several known languages cannot produce ' +
-    'an implausible result.',
+    'An empirical third-language study found cross-linguistic influence and ' +
+    'reported structural similarity as more predictive than broad typological ' +
+    'proximity in its tasks. It supplies no hours-saved coefficient for our ' +
+    'pairs. The discounts here are explicit model assumptions: shared branch ' +
+    'gets the largest reduction, shared script a smaller one, and the total ' +
+    'is capped.',
 };
 
 /** Same family AND same branch — Spanish → Portuguese, Russian → Polish. */
@@ -172,14 +173,14 @@ export function explainRelatedLanguages(
       const pct = Math.round((1 - factor) * 100);
       const typological = typologicalPair(k.code, target.code);
       if (typological) {
-        return `${k.name} and ${target.name} are unrelated languages, but they share ${typological.why} — roughly ${pct}%.`;
+        return `This model assigns an estimated ${pct}% reduction because ${k.name} and ${target.name}, though unrelated by descent, share ${typological.why}.`;
       }
       if (factor === SAME_BRANCH_FACTOR) {
-        return `${k.name} and ${target.name} are both ${k.branch} languages — shared vocabulary and grammar cut roughly ${pct}%.`;
+        return `This model assigns an estimated ${pct}% reduction because ${k.name} and ${target.name} are both ${k.branch} languages and share vocabulary and grammar.`;
       }
       if (factor === SAME_FAMILY_FACTOR) {
-        return `${k.name} and ${target.name} are both ${k.family} languages — a modest ${pct}% head start.`;
+        return `This model assigns an estimated ${pct}% reduction because ${k.name} and ${target.name} are both ${k.family} languages.`;
       }
-      return `${k.name} uses the same writing system as ${target.name}, which is a large share of the work — roughly ${pct}%.`;
+      return `This model assigns an estimated ${pct}% reduction because ${k.name} and ${target.name} use the same writing system.`;
     });
 }

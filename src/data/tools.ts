@@ -9,7 +9,7 @@
  * Concretely, these all fail the bar and are deliberately absent:
  *
  *   - one calculator per language ("Spanish calculator", "Japanese
- *     calculator") — same computation, thirty URLs, the exact bulk-template
+ *     calculator") — same computation, thirty-one URLs, the exact bulk-template
  *     pattern CLAUDE.md forbids
  *   - one page per CEFR level — search data puts that cluster at 10-20/mo
  *     (docs/KEYWORDS.md), so 36 pages would chase nothing
@@ -85,37 +85,37 @@ export const TOOLS: Tool[] = [
     name: 'Time calculator',
     question: 'How long will this language take me?',
     summary:
-      'FSI class hours, adjusted for your target level, study method, and the languages you already speak.',
+      'Current NFATC training hours, adjusted for your target level, study method, and the languages you already speak.',
     distinctBecause:
       'The base case every other tool is a variation on: hours in, time out.',
     intent:
       'Entry is from content pages, not from search — "how long to learn a language calculator" is 20/mo (SEMrush, US, 2026-08-08). This is the conversion step, not the acquisition step.',
     status: 'live',
     howItWorks: [
-      'Every estimate is one multiplication. The FSI baseline for your language — 600 hours for Spanish, 2,200 for Mandarin — is multiplied by the share of it your target level needs, by a discount for languages you already speak, by a multiplier for how you study, and by a penalty for the handful of languages FSI marks as harder than their band.',
-      'Only the first number in that chain is published. FSI states the baseline; everything applied on top is ours. The level factors are normalised against Cambridge\u2019s published guided-learning bands and every one lands inside its range. The method multipliers, the related-language discounts and the within-band penalty are estimates, marked as such in the code and in the caveats under every result.',
+      'Every estimate is one multiplication. The current NFATC baseline for your language — 690 class hours for Spanish when its 30-week schedule is multiplied by the page\'s typical 23-hour class week, and an explicit 2,200 for Mandarin — is multiplied by the share your target level needs, a discount for languages you already speak, and a multiplier for how you study.',
+      'The training schedule and class-hour inputs come from NFATC; everything applied on top is ours. The CEFR level factors are normalised from the shape of Cambridge\u2019s published guided-learning bands rather than fitted to every band. The method multipliers and related-language discounts are estimates, marked as such in the code and in the caveats under every result.',
       'The calendar figure is then just division: total hours over the hours a week your pace supplies. That part is arithmetic and carries no assumptions beyond the ones already made — which is why the hour count, not the finish date, is the number worth arguing about.',
     ],
     refusal: {
       headline: 'It will tell you your plan does not work',
-      body: 'Ask for C1 by app and it does not return a large number — it says the method tops out around B1 and stops. A long project and an impossible one look identical when both are printed as hours, and they call for opposite responses: one needs patience, the other needs a different method. Most calculators in this category always return a figure, which is why they are useless at exactly the moment you most need an answer.',
+      body: 'Ask for C1 by app and this planning model does not return a large number — it applies its disclosed B1 app-only ceiling. A long project and a modelled ceiling look identical when both are printed only as hours, so the tool surfaces the assumption and invites you to change the method or challenge the model.',
     },
     faqs: [
       {
         question: 'Why does this give a bigger number than other calculators?',
-        answer: 'Two reasons, both deliberate. We treat FSI\u2019s 600 hours as reaching C1 rather than something lower, which is the conservative reading of a conversion no standards body has ever published — and it makes our figures larger. And we apply a method multiplier that most calculators skip entirely, which is the single biggest factor after the language. An overestimate fails safely; someone who budgets too little abandons the language and concludes they are bad at languages.',
+        answer: 'Two reasons, both deliberate. We map NFATC\u2019s integrated ILR 3 speaking-and-listening endpoint to a C1 planning target, while stating that no standards body publishes that crosswalk. We also apply a method multiplier that most calculators skip, which is the largest factor after the language. These are planning figures with a wide spread, not promises.',
       },
       {
         question: 'Are the FSI hours real, or an internet myth?',
-        answer: 'Real, published, and routinely misquoted. The US State Department runs a language school for its diplomats and publishes how many class hours its own students need per language. What gets lost in quotation is that those are class hours rather than total study time, in full-time small-group instruction, reaching professional working proficiency rather than conversational ability. All three of those assumptions inflate the figure relative to how it is usually used.',
+        answer: 'The source inputs are real and routinely misquoted. The current State Department page prints hour totals for Categories II–IV; for Category I it lists 24–30 weeks, which this site converts transparently using the same page’s typical 23 class hours per week. Its endpoint is an integrated ILR 3 in speaking and listening, and a typical week also includes 17 hours of self-study. These baselines are not total study time, casual app time, or an official CEFR equivalence.',
       },
       {
         question: 'Why does it ask what languages I already speak?',
-        answer: 'Because the effect is large enough to change decisions and is almost never modelled. Spanish takes roughly 30% off Portuguese; it takes nothing at all off Japanese. Leaving the field blank gives you the figure for someone starting from English alone, which is the right default and is wrong for a lot of people. The discount is capped so listing five Romance languages cannot make Italian look nearly free.',
+        answer: 'Because language transfer can matter and is almost never modelled. This model assigns Spanish→Portuguese roughly 30% and Spanish→Japanese zero; those pair-specific coefficients are disclosed estimates, not findings from the cited research. Leaving the field blank gives you the figure for someone starting from English alone. The discount is capped so listing five Romance languages cannot make Italian look nearly free.',
       },
       {
         question: 'How accurate is this?',
-        answer: 'It is a model, built by one person, whose baseline is published and whose other factors are estimates. The most defensible thing in it is not any absolute number but the ratios: Mandarin costs roughly 3.7 times Spanish, and that relation survives every assumption you might disagree with, because the same assumptions apply to both. Treat the absolutes as planning figures with a wide spread and the ratios as solid.',
+        answer: 'It is a planning model built from a current official training timeline plus disclosed estimates. On the raw baselines, Mandarin is about 3.2 times Spanish; that comparison is more stable than a finish date because both rows use the same level and method assumptions. It is still not a promise for an individual learner, and Category I itself varies by language.',
       },
       {
         question: 'Why are there no course links on this page?',
@@ -136,17 +136,17 @@ export const TOOLS: Tool[] = [
     status: 'live',
     howItWorks: [
       'Total study hours do not depend on how fast you go — a language costs what it costs. So this is a division: the hours your target needs, spread across the months you have and the days a week you will actually sit down.',
-      'The hours themselves come from the FSI baseline for your language, multiplied by how much of it your target level needs, by what you already speak, and by the method you picked. The method multiplier is the one that moves the answer most, and it grows with the level — self-study is 25% overhead at A1 and 70% at C1.',
+      'The hours themselves start from the current NFATC training baseline for your language, then multiply it by how much of the baseline your target level needs, what you already speak, and the method you picked. In this model, the estimated self-study overhead grows from 25% at A1 to 70% at C1; those factors are disclosed planning assumptions, not measured NFATC results.',
       'The result rounds up to the next five minutes, always up. Rounding down would hand you a figure that misses the deadline.',
     ],
     refusal: {
       headline: 'It returns no number when the method cannot get there',
-      body: 'Ask for C1 by app and there is no daily figure, because no quantity of app-only study reliably reaches C1. Dividing an impossible total by a number of days produces a possible-looking answer to an impossible question, which is worse than saying so. The tool names the ceiling instead.',
+      body: 'Ask for C1 by app and this model returns no daily figure because it conservatively caps app-only study at B1. That ceiling is our planning judgement, not a universal limit proven by NFATC. Printing a number would hide the assumption, so the tool names it instead.',
     },
     faqs: [
       {
         question: 'Why does it say five hours a day is a full-time job?',
-        answer: 'Because FSI\u2019s own intensive programme runs about five hours of class a day plus homework, and that is a full-time occupation for a paid diplomatic student. Past that threshold the arithmetic still works and stops describing anything a person fits around a life, so the tool flags it rather than printing the number as though it were an ordinary plan.',
+        answer: 'Because the current NFATC page describes a typical week of 23 class hours plus 17 hours of self-study — about 40 training hours in total. The tool therefore treats five class hours a day plus homework as full-time intensity. Past that threshold the arithmetic still works but stops describing an ordinary plan fitted around work or school, so the tool flags it.',
       },
       {
         question: 'Does studying fewer days a week just mean longer sessions?',
@@ -185,11 +185,11 @@ export const TOOLS: Tool[] = [
       },
       {
         question: 'What is the difference between running out of time and hitting a ceiling?',
-        answer: 'Running out of time means a number of months exists and yours is smaller — extending the window fixes it. Hitting a ceiling means no number of months exists, because the method tops out below your target. The first calls for patience and the second calls for a different method, so the tool distinguishes them explicitly rather than reporting both as "not yet".',
+        answer: 'Running out of time means the model has a numeric timeline and yours is shorter. Hitting a ceiling means the selected target crosses this model’s disclosed method cap, so it does not return a timeline. The first suggests changing pace or window; the second asks you to change the method or challenge the ceiling assumption.',
       },
       {
         question: 'Does it account for me being unusually motivated?',
-        answer: 'No, and nothing published would let it. The FSI figures are averages over screened, paid, full-time adult students, which is already a motivated population — so the baseline is not a lazy person\u2019s number that determination beats. Individual variation around these averages is real and large, and no source we could cite quantifies it.',
+        answer: 'No, and nothing published would let it. The NFATC timelines describe an intensive programme for English-speaking State Department students; they do not publish a motivation coefficient that can be subtracted from the baseline. Individual variation is real and large, but no source we could cite turns determination into a defensible percentage discount.',
       },
     ],
   },
@@ -198,7 +198,7 @@ export const TOOLS: Tool[] = [
     name: 'Head start from what you speak',
     question: 'I speak Spanish. How much faster is Portuguese?',
     summary:
-      'The measurable head start one language gives another, shown as hours saved rather than a vague "it helps".',
+      'The head start this model assigns one language from another, shown as estimated hours saved rather than a vague "it helps".',
     distinctBecause:
       'The only tool whose subject is the relationship between two languages rather than one language on its own.',
     intent:
@@ -210,7 +210,7 @@ export const TOOLS: Tool[] = [
     ],
     refusal: {
       headline: 'It reports zero, and zero is the point',
-      body: 'Ask what Spanish does for Japanese and the answer is nothing. A tool that always finds an encouraging number is not measuring anything, and the 30% for Spanish to Portuguese only means something because Spanish to Japanese comes back empty.',
+      body: 'Ask what Spanish does for Japanese and this model returns zero. A tool that always finds an encouraging number is not modelling a bounded relationship, and the estimated 30% for Spanish to Portuguese only has meaning because Spanish to Japanese comes back empty.',
     },
     faqs: [
       {
@@ -219,7 +219,7 @@ export const TOOLS: Tool[] = [
       },
       {
         question: 'Why do Japanese and Korean get a discount when they are unrelated?',
-        answer: 'Because relatedness by descent is not the only thing that transfers. Japanese and Korean share a great deal of structure — verb-final order, particles marking grammatical role, elaborate honorific systems — and a learner of one meets familiar machinery in the other. The model calls this a typological pairing and treats it as a real head start, which it is, with a coefficient that is ours rather than published.',
+        answer: 'Because relatedness by descent is not the only plausible source of transfer. Japanese and Korean share structural features — verb-final order, particles marking grammatical role, elaborate honorific systems — and a learner of one meets familiar machinery in the other. Research supports structural similarity as a factor in cross-linguistic influence; this model’s hour discount for the pair is our estimate, not a published coefficient.',
       },
       {
         question: 'Can I enter a language I only half-speak?',
@@ -241,24 +241,24 @@ export const TOOLS: Tool[] = [
     howItWorks: [
       'Each language you pick is run through the same estimate at the same target level, method and background, so the only thing varying between rows is the language itself. Then they are sorted by hours and shown as a multiple of the cheapest.',
       'The multiples are the robust part. Whatever you make of the absolute figures — and they rest on assumptions about class hours, endpoints and method coefficients that are all arguable — those assumptions apply identically to every row. So the ratio between two languages survives disagreements the individual numbers do not.',
-      'What you already speak is applied per row, which is where the order can change: a Spanish speaker faces a cheaper Portuguese than the published figure, and the table reorders accordingly.',
+      'What you already speak is applied per row, which is where the order can change: a Spanish speaker receives a lower modelled Portuguese estimate than the source-backed baseline, and the table reorders accordingly.',
     ],
     refusal: {
       headline: 'It will not rank inside an FSI band',
-      body: 'Mandarin, Cantonese, Korean and Arabic share one figure because FSI publishes one figure for them. Where two languages tie, they tie — inventing an order would mean adding a personal judgement to public data and presenting the result as the data.',
+      body: 'Mandarin, Cantonese, Japanese, Korean and Arabic share one figure because the current NFATC page publishes one figure for them. Where two languages tie, they tie — inventing an order would mean adding a personal judgement to public data and presenting the result as the data.',
     },
     faqs: [
       {
         question: 'Why do several languages show identical hours?',
-        answer: 'Because FSI publishes four hour bands rather than a ranked list, and everything inside a band carries the same figure. Russian and Greek are both 1,100 hours; that is not the tool rounding, it is what the source says. Any page that ranks them against each other has added an ordering the data does not contain.',
+        answer: 'Because the current NFATC timeline often assigns the same schedule to many languages rather than ranking them. Russian and Greek are both 1,012 class hours; that is not the tool rounding, it is what the source says. Category I is the exception: its named languages have 24- or 30-week schedules, so one category does not always mean one figure.',
       },
       {
         question: 'Why does Portuguese sometimes beat Spanish?',
-        answer: 'If you told it you speak Spanish. The two share an FSI band at 600 hours, and the related-language discount applies to Portuguese and not to the language you already have — so Portuguese comes out cheaper for you specifically. This is the case the static ranking pages cannot show, and the reason this tool exists alongside them.',
+        answer: 'Portuguese already has a lower current baseline than Spanish: 552 class hours versus 690. If you also speak Spanish, the model applies a related-language discount to Portuguese, so the gap grows for you specifically. This is the case a static ranking cannot show, and the reason this tool exists alongside it.',
       },
       {
         question: 'Can I compare more than five?',
-        answer: 'No, and the cap is deliberate rather than technical. Past about five rows the table stops being a comparison and becomes a ranking, which is what the difficulty pages already do for all thirty at once. If you are choosing between eight languages you are not comparing, you are browsing.',
+        answer: 'No, and the cap is deliberate rather than technical. Past about five rows the table stops being a comparison and becomes a ranking, which is what the difficulty pages already do for all thirty-one at once. If you are choosing between eight languages you are not comparing, you are browsing.',
       },
     ],
   },
@@ -279,7 +279,7 @@ export const TOOLS: Tool[] = [
     ],
     refusal: {
       headline: 'It gives no total when the method cannot reach the level',
-      body: 'Money does not move a ceiling. Ask what it costs to reach C1 by app and the honest answer is that the budget question is the wrong one — no amount buys that level by that method, and a number here would imply otherwise.',
+      body: 'Money does not move a ceiling inside this model. Ask what it costs to reach C1 by app and the tool applies its disclosed B1 app-only cap, so it returns the model assumption instead of presenting the pre-ceiling arithmetic as a prediction.',
     },
     faqs: [
       {
@@ -301,32 +301,32 @@ export const TOOLS: Tool[] = [
     name: 'FSI category lookup',
     question: 'What FSI category is Vietnamese?',
     summary:
-      'Every language FSI publishes a figure for, its hours, and both numbering schemes — because two incompatible ones circulate.',
+      'Every language named on the current NFATC page, its hours, and the legacy numbering scheme readers still encounter.',
     distinctBecause:
       'A reference lookup, not a calculation. Nothing is personalised; it is the underlying table, searchable.',
     intent:
       '"fsi language categories", "fsi category 4 languages". Also the page that resolves the I-IV versus I-V confusion recorded in docs/MISTAKES.md M-005.',
     status: 'live',
     howItWorks: [
-      'This is a lookup rather than a calculation — nothing is personalised. It shows every language the Foreign Service Institute publishes a figure for, its class hours, and both category numbering schemes that circulate for those hours.',
-      'Both schemes appear because both are in use and neither is wrong. The four-tier version puts German at Category II; the five-tier version carves out a separate Category II and pushes German to III, moving everything below it down a number. A page quoting a Roman numeral with no hour figure cannot be reconciled with any other page.',
+      'This is a lookup rather than a calculation — nothing is personalised. It shows every language named on the current NFATC training-timeline page, its current class hours, and the legacy category label readers may still encounter.',
+      'The current four-category scheme and the widely reproduced five-category legacy scheme are shown together for reconciliation, not treated as interchangeable datasets. A page quoting a Roman numeral with no source version, endpoint or hour figure cannot safely drive an estimate.',
     ],
     refusal: {
-      headline: 'It has no entry for languages FSI never taught',
-      body: 'Navajo, Basque, Icelandic and many others have no published figure, because FSI teaches what its diplomats need. A list that includes them has switched sources without saying so, and this one returns nothing rather than filling the gap with somebody else\u2019s estimate.',
+      headline: 'It has no entry when the current page has none',
+      body: 'The current NFATC page does not name Navajo, Basque or Icelandic, although Icelandic appears in legacy material. That makes Icelandic legacy-only, not evidence that it was never measured. Model v2 returns nothing rather than mixing versions or filling a gap with somebody else\u2019s estimate.',
     },
     faqs: [
       {
         question: 'Which numbering scheme is the official one?',
-        answer: 'The State Department\u2019s own materials use four groupings. The five-tier version is a widely reproduced variant, not an error — it separates a small group into its own category. Neither is authoritative enough to make the other wrong, which is exactly why a category number alone is unusable and why everything on this site is keyed on hours instead.',
+        answer: 'The current NFATC training-timeline page uses four categories. A five-category form is widely reproduced in older and community material, but it is not the source for model v2. That is why a Roman numeral alone is unusable: the source version, endpoint and hour figure have to travel with it.',
       },
       {
-        question: 'What does the dot next to some languages mean?',
-        answer: 'FSI marks a handful of languages as usually harder than others in their band — Japanese, Finnish, Hungarian, Thai and Vietnamese among them — without publishing a separate hour figure for them. Our model applies an estimated 15% penalty to those, which is our coefficient and not a published one, and it is labelled as an estimate wherever it appears.',
+        question: 'Why is there no “usually harder” dot in this table?',
+        answer: 'The current NFATC training-timeline page does not publish a within-category dot or a separate numeric penalty. Older tables and transcriptions sometimes do. Model v2 follows the current page, so Japanese shares the explicit 2,200-hour baseline with the other Category IV languages and no language receives an invented within-category surcharge.',
       },
       {
-        question: 'Why does the State Department publish this as an image?',
-        answer: 'We do not know, and it matters more than it sounds. Because the official chart is an image rather than structured data, every per-language assignment in circulation travels through third-party transcriptions, and errors propagate. Our table is reconciled against reproductions that agree with each other and with the official hour bands, which is the best available and is not the same as the primary source.',
+        question: 'How are the current hour values sourced?',
+        answer: 'Directly from the current NFATC training-timeline page. It prints 828, 1,012 and 2,200 class hours for Categories II–IV; for Category I it prints 24- and 30-week schedules, which this site multiplies by the same page\u2019s typical 23 class hours per week to derive 552 and 690. Legacy category labels are shown only for reconciliation and never drive model v2.',
       },
     ],
   },
@@ -342,7 +342,7 @@ export const TOOLS: Tool[] = [
       '"how long to learn hiragana", "how long to learn 2000 kanji", "how long to learn the arabic alphabet". Genuinely separate searches from the language itself.',
     status: 'blocked',
     blockedOn:
-      'No sourced hour figures for scripts in isolation. FSI publishes whole-language hours only. Needs a citable source per script before any number is shown — see the data-integrity rules in CLAUDE.md.',
+      'No sourced hour figures for scripts in isolation. The NFATC source publishes whole-language training timelines only. This needs a citable source per script before any number is shown — see the data-integrity rules in CLAUDE.md.',
   },
   {
     slug: 'which-language',
@@ -357,7 +357,7 @@ export const TOOLS: Tool[] = [
     status: 'live',
     howItWorks: [
       'This runs the model backwards across every language at once. Your window and pace fix a budget of hours; each of the thirty-odd languages is then tested against your target level, with your background applied, and sorted into those that fit and those that do not.',
-      'Both lists are shown. The languages that do not fit are the more useful half — knowing that Mandarin costs roughly four times Spanish is the single most valuable fact in this dataset, and filtering it out to keep the answer positive would remove it.',
+      'Both lists are shown. The languages that do not fit are the more useful half — knowing that the current Mandarin baseline is about 3.2 times the Spanish baseline is one of the most valuable facts in this dataset, and filtering it out to keep the answer positive would remove it.',
     ],
     refusal: {
       headline: 'It will return an empty list',
@@ -370,7 +370,7 @@ export const TOOLS: Tool[] = [
       },
       {
         question: 'Why is the cheapest language not always the right choice?',
-        answer: 'Because hours are the largest input to this decision and not the only one. Dutch sits in the cheapest band and is among the hardest languages here to actually practise, since almost everyone you would practise with speaks better English than your Dutch. Spanish beats Italian at identical hours because of what surrounds it. Nothing published measures that, including this tool.',
+        answer: 'Because hours are the largest input to this decision and not the only one. Dutch sits in the cheapest band and can be difficult to practise because many potential partners speak strong English. Italian and Portuguese have the same 552-hour derived baseline, yet access to people, media and a reason to use one can reverse the practical choice. This tool does not measure those factors.',
       },
       {
         question: 'Does it consider what I want to use the language for?',

@@ -40,7 +40,7 @@ const LEVEL_BLURBS: Record<string, string> = {
   A2: 'A2 — simple everyday exchanges',
   B1: 'B1 — hold a conversation, handle travel',
   B2: 'B2 — work, study, argue a point',
-  C1: 'C1 — professional working proficiency',
+  C1: 'C1 — precise, flexible use in demanding contexts',
   C2: 'C2 — near-native command',
 };
 
@@ -62,7 +62,7 @@ function CalculatorPage() {
         data={softwareApplicationSchema({
           name: `${envConfigs.app_name} language learning time calculator`,
           description:
-            'Estimates study hours and calendar time to a CEFR level from FSI class-hour data.',
+            'Estimates study hours and calendar time to a CEFR level from current NFATC programme baselines and disclosed planning assumptions.',
           url,
         })}
       />
@@ -73,10 +73,11 @@ function CalculatorPage() {
             How long will it actually take?
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Built on the US Foreign Service Institute's published class-hour
-            data, then adjusted for the level you actually want, the languages
-            you already speak, and how you plan to study. It will sometimes
-            tell you your plan cannot get you there. That is the useful part.
+            Built on current NFATC programme timelines — including Category I
+            hours derived transparently from its weeks and typical class week —
+            then adjusted for the level you want, the languages you already
+            speak, and how you plan to study. It will sometimes tell you your
+            plan cannot get you there. That is the useful part.
           </p>
 
           <form
@@ -204,7 +205,7 @@ function CalculatorPage() {
 
           {/* The short "where the numbers come from" block that used to sit
               here said the same two things ToolExplainer now says at length —
-              the same 600/2,200 figures and the same "everything on top is our
+              the same baseline figures and the same "everything on top is our
               estimate". Two versions of one paragraph on one page is worse
               than either alone. */}
           <ToolExplainer

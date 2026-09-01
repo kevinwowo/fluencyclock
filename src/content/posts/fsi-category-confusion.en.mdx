@@ -1,56 +1,69 @@
 export const meta = {
-  title: 'Is Japanese FSI Category IV or Category V? Both, and that is the problem',
+  title: 'FSI Category IV versus V is not just a numbering problem',
   description:
-    'Two incompatible numbering schemes for the FSI difficulty categories are in circulation, and neither is wrong. Which one a page uses tells you whether it copied its data or checked it.',
+    'The current State Department table has four categories and a different endpoint from the legacy five-tier 600/900/1,100/2,200 table. Treating them as identical bands with shifted labels mixes source versions and datasets.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/fsi-category-confusion.jpg',
   draft: false,
 };
 
-Look up the FSI language difficulty categories and you will find Japanese described as Category IV on some pages and Category V on others. Chinese likewise. German is Category II in some tables and Category III in others.
+Search for FSI language categories and Japanese will appear as Category IV on some pages and Category V on others. German may appear as Category II or III. The usual explanation is that the same hour bands were merely renumbered.
 
-None of these pages is lying. **Two numbering schemes are in circulation**, and most pages using either have no idea the other exists.
+That explanation is too neat. The State Department's current National Foreign Affairs Training Center page and the legacy five-tier table differ in **hours, grouping and stated endpoint**. They should not be merged as though only the Roman numerals changed.
 
-## The two schemes
+## What the current official page says
 
-The State Department groups languages by how many class hours its own students need. The hour bands are stable and uncontroversial. The *numbering* of those bands is not:
+The current page sets one target: an **integrated ILR score of 3 in Speaking and Listening**. It describes a typical week as 23 class hours plus 17 hours of self-study and publishes four categories:
 
-| Class hours | Four-tier scheme | Five-tier scheme |
-|---|---|---|
-| 600 | Category I | Category I |
-| 900 | Category II | Category III |
-| 1,100 | Category III | Category IV |
-| 2,200 | Category IV | Category V |
+| Current category | Current schedule | Current class hours |
+|---|---:|---:|
+| Category I | 24–30 weeks | 552–690 |
+| Category II | 36 weeks | 828 |
+| Category III | 44 weeks | 1,012 |
+| Category IV | 88 weeks | 2,200 |
 
-The difference is whether German gets a category of its own. In the four-tier version German sits at Category II, one band up from Spanish. In the five-tier version, a Category II is carved out for a small group and German lands at III, pushing everything below it down a number.
+The Category I range matters. Italian, Portuguese, Romanian, Dutch, Danish, Norwegian and Swedish are listed at 24 weeks, which derives to 552 class hours. French and Spanish are listed at 30 weeks, which derives to 690. “Category I” no longer means one interchangeable 600-hour value.
 
-So "Japanese is Category V" and "Japanese is Category IV" are the same claim about the same language in the same band, said in two vocabularies.
+The final row also shows why this site stores the published class-hour figure rather than recomputing everything from weeks: 88 × 23 is 2,024, while the current page explicitly prints **2,200 class hours**. Where the source supplies an hour count, the model preserves it.
 
-## Why this matters more than it looks
+## Where the familiar five-tier table fits
 
-**Because the number is what gets copied, and the hours are what mean something.**
+The widely copied legacy table uses **600 / 900 / 1,100 / 2,200** and often labels the hardest group Category V. It is also commonly presented with a Speaking-3/Reading-3 endpoint.
 
-A page that says "Category IV" without an hour figure is unusable: you cannot tell which scheme it is on, so you cannot tell whether it means 1,100 hours or 2,200. That is a factor of two, and it is the difference between eighteen months and three years.
+That is not the same dataset as the current four-category table:
 
-This is also a decent test of whether a page checked its sources. The State Department publishes its category chart as an image, so per-language assignments circulate through third-party reproductions. A page that reproduces one numbering scheme without knowing there is another has copied rather than checked.
+| Legacy circulated value | Current official value |
+|---:|---:|
+| 600 | 552–690, depending on the named Category I language |
+| 900 | 828 |
+| 1,100 | 1,012 |
+| 2,200 | 2,200 |
 
-I got this wrong myself, early: an internal document here described "FSI Category I–V" as the official scheme. It is not — the State Department's own materials use four groupings. The fix was structural rather than editorial.
+Only the last number is unchanged. The endpoint description also changed. A legacy Category V and a current Category IV may both contain Japanese at 2,200, but that one overlap does not make the two tables interchangeable.
 
-## What this site does instead
+## Why this matters
 
-**Everything here is keyed on hours, not on a category numeral.** The model in `src/lib/fsi/languages.ts` stores 600, 900, 1,100 or 2,200; no code path anywhere depends on a Roman numeral.
+**A category number is not enough.** “Category IV” can point to a current 2,200-hour group or a legacy table in which the same numeral meant something else.
 
-Where a category label is displayed, both schemes are shown, because a reader arriving from a page using the other one needs to be able to reconcile them.
+**An hour number is not enough either.** A bare 600 may be a legacy baseline; it is not the current Spanish value, and it does not identify the target proficiency or whether self-study was counted.
 
-That is not fastidiousness. A numbering scheme is an identifier for a band, and the band is the fact. Keying on the identifier means inheriting somebody else's ambiguity forever.
+**The source version and endpoint are part of the number.** Dropping them turns a reproducible schedule into folklore.
 
-## The practical version
+Earlier versions of this site made exactly that mistake: they treated the legacy five-tier scheme as the current four-tier scheme with shifted labels. The correction is not cosmetic. It changes three of the four baselines and removes the assumption that every language in Category I has the same hours.
 
-When you meet an FSI category number anywhere:
+## What this site does now
 
-- **Ask for the hours.** If the page does not give them, it cannot be reconciled with any other page, and you should distrust it on principle.
-- **600 / 900 / 1,100 / 2,200 are the real quantities.** They are what FSI publishes and what everything else is derived from.
-- **A page quoting a category with no hours has not checked its source.** Sometimes it is fine anyway. It is still worth knowing.
+The current model is keyed to the official page's named languages and current values:
 
-[The full table for thirty languages](/how-long-to-learn), with hours and both numbering schemes, and [where the figures come from](/how-we-test).
+- 552 or 690 within Category I, according to the language's listed weeks;
+- 828 for Category II;
+- 1,012 for Category III;
+- 2,200 for Category IV.
+
+It also records the model version, retrieval date, weekly workload and integrated Speaking-and-Listening endpoint. Legacy category labels remain useful for understanding older articles, but they are historical context, not alternate names for the current data.
+
+When you meet an FSI category elsewhere, ask four questions: **which source version, which named language, which hours, and which endpoint?** If those are missing, the category cannot safely drive a learning-time estimate.
+
+[The current language table](/how-long-to-learn) shows the per-language values, and [the methodology](/how-we-test) separates official inputs from model choices.

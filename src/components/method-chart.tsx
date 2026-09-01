@@ -84,10 +84,10 @@ export function MethodChart({
             Hours to {target} in {languageName}, by study method
           </title>
           <desc id="method-chart-desc">
-            Horizontal bar chart comparing study methods for the same language
-            and the same target level. Methods that cannot reach the target at
-            any hour count are hatched and labelled. The figures also appear in
-            the table on this page.
+            Horizontal bar chart comparing this model's estimates for study
+            methods at the same language and target. Methods above their
+            assumed model ceiling are hatched and labelled. The figures also
+            appear in the table on this page.
           </desc>
 
           <defs>
@@ -122,7 +122,7 @@ export function MethodChart({
                   {r.label}: {r.hours.toLocaleString()} hours
                   {r.reachable
                     ? ''
-                    : ` — cannot reach ${target}, tops out around ${r.ceiling}`}
+                    : ` — model caps this method around ${r.ceiling}`}
                 </title>
                 <text
                   x={LABEL_W - 10}
@@ -149,7 +149,7 @@ export function MethodChart({
                 >
                   {r.reachable
                     ? `${r.hours.toLocaleString()} h`
-                    : `never reaches ${target}`}
+                    : `model caps below ${target}`}
                 </text>
               </g>
             );
@@ -157,11 +157,12 @@ export function MethodChart({
         </svg>
       </div>
       <figcaption className="mt-3 text-sm text-muted-foreground">
-        Hours to {target} in {languageName}, holding everything else equal.
+        Modelled hours to {target} in {languageName}, holding everything else equal.
         {ratio && ratio > 1
           ? ` The slowest method that gets there takes ${ratio}× the fastest — a wider gap than the one between neighbouring FSI difficulty bands.`
           : ''}{' '}
-        The hatched bar never arrives at all, however many hours go into it.
+        A hatched bar crosses this planning model&rsquo;s assumed method ceiling;
+        it is not proof of a universal limit.
       </figcaption>
     </figure>
   );

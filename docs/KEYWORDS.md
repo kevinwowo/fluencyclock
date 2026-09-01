@@ -23,6 +23,11 @@
 无法验证中间没有缓存或改写。当作一位数精度用，别当精确值。
 
 原始 CSV：`how-long-to-learn` / `language` / `rocket-languages` 三份广泛匹配导出。
+前两份现在放在 `keywords/`（**不进 git**，见 `keywords/README.md`），可以用
+`pnpm keywords:report` 重新算一遍本文的结论。实测复现过：西语簇 12,190、
+`hardest languages to learn` 18,100 KD 34、`how long to learn a language calculator` 20。
+
+`rocket-languages` 那份没留，下面的商业词结论就是它的全部产出。
 
 ---
 
@@ -56,10 +61,10 @@ URL 保持不变（已是 canonical）。
 
 18,100 和 12,100 的量级，两页都只是隐含回答。现在各加了一段直接作答：
 
-- hardest：**公开数据拒绝选出一个** —— 阿/粤/日/韩/中五种并列 2,200 小时，
-  FSI 只额外标注日语更难。任何点名单一冠军的都是在数据上加了主观判断
-- easiest：**西班牙语，但赢的理由和语言本身无关** —— 和意语并列 600 小时，
-  真正的差距是周边生态（5 亿母语者、更多课程/家教/影视）
+- hardest：**公开数据拒绝选出一个** —— 阿/粤/日/韩/中五种并列 2,200 小时；
+  现行 NFATC 页没有日语额外数值惩罚，点名单一冠军就是加主观判断
+- easiest：**公开数据同样拒绝选出一个** —— 丹/荷/意/挪/葡/罗/瑞七种并列
+  24 周（552 课时）；西语和法语为 30 周（690）。最终选择仍要看使用生态
 
 ---
 
@@ -74,7 +79,9 @@ URL 保持不变（已是 canonical）。
 
 **入口 100% 靠内容页，计算器是转化器不是获客器。** 现有架构正确，不要改。
 
-CEFR 簇也是死的（10-20/月），庆幸没建那 180 个页面。
+~~CEFR 簇也是死的（10-20/月），庆幸没建那 180 个页面。~~
+**这句错了，2026-08-30 更正 —— 见下面「等级簇不是死的」一节。**
+「不建 180 个页面」的结论仍然成立，但理由不是没量。
 
 ---
 
@@ -197,9 +204,9 @@ CEFR 簇也是死的（10-20/月），庆幸没建那 180 个页面。
 
 ## 仍然不建
 
-- 每个 CEFR 等级 × 每个语种一页 —— **数据确认该簇 10-20/月，死的**
+- 每个 CEFR 等级 × 每个语种一页 —— 仍然不建，但**理由是意图重合不是没量**（该簇实为 35,350/月，见「等级簇不是死的」）
 - `how many hours` / `until fluent` 同义变体独立页
-- 拆 `is X hard to learn` —— **数据确认量更小且 KD 更高**
+- 拆 `is X hard to learn` —— 仍然不拆，但**当初的量/KD 论据站不住**，见「`is X hard` 的 KD 论据取错了样本」
 
 ---
 
@@ -207,3 +214,112 @@ CEFR 簇也是死的（10-20/月），庆幸没建那 180 个页面。
 
 - **批次 4（考试学时 HSK/JLPT/TOPIK）** —— 见 `docs/KEYWORD-PULL.md`。
   这批的量差可能十倍，仍无从判断
+
+---
+
+# 竞对导出改了两个结论（2026-08-30，lingoda.com）
+
+第一份真竞对 Organic Positions：`lingoda.com`，2026-08-29 导出，50,000 行，
+非品牌 49,450 个词。**它推翻了本文两处结论，而且两处都是同一个原因。**
+
+## 先说 lingoda 的大头不是我们的
+
+按内容类型切一刀：
+
+| 类型 | 词数 | 量 | 我们该不该写 |
+|---|---|---|---|
+| 短语/翻译（`good morning in spanish`、`colors in spanish`） | 16,305 | 8,025,610/mo | **不该。** 这是词典页，本站红线明禁批量模板页 |
+| 学习元问题（时长/难度/方法/等级） | 735 | 887,080/mo | 是我们的 |
+
+`keyword-report.mjs` 报 lingoda「12,234 个未覆盖」，**那个数字会骗人** ——
+大头是短语页。看竞对缺口时先按内容类型切，再看量。
+
+## 等级簇不是死的：10-20/月 → **35,350/月**
+
+本文原先写「CEFR 簇也是死的（10-20/月）」。lingoda 实测：
+
+| 语种 | 词数 | 量/月 | KD 中位数 | 头词 |
+|---|---|---|---|---|
+| Spanish | 53 | **10,160** | **15** | `spanish language levels` 1,000 |
+| English | 22 | 6,170 | 36 | `english language levels` 1,600 |
+| French | 33 | 4,620 | 23 | `french language levels` 480 |
+| German | 40 | 4,490 | 23 | `german language levels` 590 |
+| 不带语种 | 47 | 10,080 | — | `what is a1` 1,900 |
+| **合计** | **194** | **35,350** | | |
+
+lingoda 靠 `/blog/en/spanish-language-levels/` 一页拿下 `levels of spanish fluency`
+第 3、`spanish proficiency levels` 第 5、`spanish language proficiency levels` 第 1。
+
+### 为什么旧数据看不见它 —— 这才是要记住的部分
+
+**因为种子词是 `language` 和 `cefr`，而人不这么搜。**
+
+广泛匹配要求关键词里含种子词。`spanish proficiency levels` 里没有 "language"，
+也没有 "cefr" —— 它对这两个种子**结构上不可见**。旧的两份导出里
+「proficiency/fluency levels」类只有 19 个词、430/月，头词是
+`levels of language learning` 140/月。那不是这个簇小，那是漏斗口开错了。
+
+`cefr` 是行话，是我们内部的说法。用户搜的是 **levels**。
+
+> **教训：一个种子词查不出量，只能说明这个词没量，不能说明这个意图没需求。**
+> 竞对导出的价值正在这里 —— 它按「谁真的排上去了」列词，不按我们想到的词列。
+
+### 但「不建 180 个页面」仍然对
+
+按本文自己的 80% 判据：`a2 level spanish` 320、`b1 level spanish` 260、
+`b2 level spanish` 320 三页并排会 80% 一样。**它们是一个意图，一页承接。**
+
+数据支持的是**每语种一页**（3-4 页），不是每语种 × 每等级一页（180 页）。
+这属于新建落地页，按 CLAUDE.md 红线要先问用户，未擅自开工。
+
+## `is X hard` 的 KD 论据取错了样本
+
+本文原先写：`is the spanish language hard to learn` 1,000 KD **39** vs
+`how long does it take to learn spanish` 4,400 KD 18 → 「量少四倍、KD 高一倍」。
+
+那是拿簇里**最难的一个词**代表整簇。lingoda 实测该簇：
+
+**51 个词，14,370/月，KD 中位数 18** —— 和场景页头词的 KD 一样。且低难度的不少：
+
+| 关键词 | 量 | KD |
+|---|---|---|
+| `is german hard to learn for english speakers` | 880 | **9** |
+| `is it difficult to learn german` | 390 | **13** |
+| `is italian hard to learn` | 720 | **14** |
+| `how hard to learn german` | 390 | **16** |
+
+**结论不变（仍然不拆），但理由要换。** 不拆的依据是意图重合 ——
+场景页并排放会 80% 一样 —— 不是「量小难度高」。那句话不成立。
+
+实际动作应该是**把现有场景页的难度段做厚**去接这些词，不是建新页。
+
+---
+
+## 已核为非竞对：studytogether.com
+
+2026-08-21 拉过一份 Organic Positions，2026-08-30 实测：**708 个词里 0 条语言学习词。**
+
+它卖的是虚拟自习室 —— Zoom、Discord、study rooms、`study spots near me`。
+总流量 3,644/月，非品牌前 20 名的 290 个词**离题率 100%**。
+
+**不要再拉它。** `scripts/keyword-report.mjs` 现在会自动报这个形态：
+非品牌排名离题占比 >70% 就直接警告。
+
+顺带一个教训：那份数据第一次跑的时候，覆盖度判断把 290 个词里的 192 个
+报成「本站已覆盖」—— 因为 `study` 这个词出现在博客 slug `why-self-study-stalls`
+里，`study spots near me` 就匹配上了。**覆盖判断打在无关词上不只是噪音，
+它会把真正的缺口埋在一堆假命中后面。** 现在先过主题门再判覆盖。
+
+---
+
+## 已拉批次的状态
+
+| 批次 | 状态 |
+|---|---|
+| 1 语种量级 | ✅ 已消化，见上文语种排序表 |
+| 2 `is X hard to learn` | ✅ 已消化，结论：不拆 |
+| 3 排行页 | ✅ 已消化，easiest 改单数 |
+| 4 考试学时 HSK/JLPT/TOPIK | ❌ **仍缺**。现有两份文件里只有 9 个考试词，全是 20/mo 的 `how long does it take to learn hsk N`，判断不了任何事 |
+| 5 工具词 | ✅ 已消化，计算器簇确认是死的 |
+| 6 商业词 | ✅ 已消化，整簇 8,690/月，不投 SEO |
+| **7 竞对 Organic Positions** | ⬜ **新增，未拉** —— 喂 `/blog-topics` 第 2 步 |

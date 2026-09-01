@@ -1,64 +1,74 @@
 export const meta = {
-  title: 'FSI does say 600 hours for Spanish. It does not mean what you think',
+  title: 'The current NFATC schedule implies 690 Spanish class hours, not 600',
   description:
-    'The most reliable number in language learning is also the most misquoted. It is class hours, not total time; full-time small-group instruction, not an app; and it reaches professional proficiency, not conversation.',
+    'The State Department now lists Spanish at 30 weeks, with a typical week of 23 class hours and 17 hours of self-study. That makes 690 class hours to integrated ILR 3 in speaking and listening — not 600 hours of any study method.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/fsi-600-hours-misquoted.jpg',
   draft: false,
 };
 
-Most numbers in this field cannot be sourced. This one can: the Foreign Service Institute publishes how many class hours its students need per language, and Spanish is about 600.
+The most repeated number for Spanish is **600 hours**. It still appears in articles, course pages and old reproductions of the Foreign Service language table.
 
-It is the best-attested figure available, it is the foundation of every estimate on this site, and it is quoted wrongly almost everywhere — usually in the direction that makes learning look easier.
+It is not the figure on the State Department's current National Foreign Affairs Training Center page.
 
-## Four things the number assumes
+The current page lists Spanish at **30 weeks**. It also says a typical week contains **23 hours in class and 17 hours of self-study**. The class-hour figure used by this site's current model is therefore a transparent calculation:
 
-**1. Class hours, not total time.**
+**30 weeks × 23 class hours = 690 class hours.**
 
-600 is *instruction*. FSI students also do homework, and the usual framing of their programme is around five hours of class a day plus preparation. Somebody counting all study time would report a substantially larger number for the same outcome.
+That does not make every older use of 600 dishonest. It makes it versioned. If a page says 600 without naming the source version and endpoint, it is not safe to combine with the current table.
 
-So "600 hours to Spanish" and "600 hours of Duolingo" are not comparable quantities even before the method question.
+## Four things the current figure assumes
 
-**2. Full-time small-group instruction with qualified teachers.**
+**1. It is 690 class hours, not 690 total hours.**
 
-This is the method our model calls `intensive-class` and treats as the 1.0× baseline — the fastest realistic option short of living in the country. Every other way of studying costs more:
+The same official page describes another 17 hours of self-study in a typical week. Across 30 weeks that is about 510 additional hours, or about **1,200 scheduled class-and-self-study hours** in total.
+
+That does not mean every learner must log exactly 1,200 hours. It does mean that “690 hours to Spanish” and “690 hours in an app” are different quantities before we even discuss effectiveness.
+
+**2. It describes an intensive government training setting.**
+
+The official schedule inputs belong to NFATC's own training context. Our model transparently derives the 690-hour classroom baseline, then applies explicitly labelled estimates for other methods.
+
+For Spanish to B2, the current model returns:
 
 | Method | Spanish to B2 |
 |---|---|
-| Living in-country | 345 hours |
-| Intensive class (FSI-style) | 438 hours |
-| 1-on-1 tutor | 460 hours |
-| Structured self-study | 695 hours |
-| App only | 1,292 — and does not arrive |
+| Living in-country | 397 hours |
+| Intensive class (NFATC-style) | 504 hours |
+| 1-on-1 tutor | 529 hours |
+| Structured self-study | 800 hours |
+| App only | 1,486 hours — **unreachable as an app-only plan** |
 
-Quoting 600 at someone studying from an app has changed the method silently.
+The last row's arithmetic is not a promise that enough app time eventually produces B2. The model's app-only ceiling is B1, so B2 is unreachable as an app-only plan.
 
-**3. It reaches professional working proficiency, not conversation.**
+**3. The current endpoint is integrated ILR 3 in speaking and listening.**
 
-The endpoint is ILR Speaking-3 / Reading-3: arguing a point in your professional field, reading a newspaper unaided. On the CEFR scale we take that as C1, which is [a choice with no official basis](/blog/no-ilr-cefr-crosswalk) and the conservative one.
+The State Department page says its timelines are for an **integrated score of 3 in Speaking and Listening on the ILR scale**. It does not describe the current endpoint as Speaking-3 plus Reading-3, and it does not claim that the number covers all four skills.
 
-If what you want is B1 — hold a conversation, handle a trip — you need about half of it. Quoting the full figure at someone who wants conversational Spanish overstates their project by a factor of two, and quoting it as "conversational" understates the achievement by the same factor.
+This site maps that endpoint to C1 for planning. That is [a model choice, not an official ILR-to-CEFR crosswalk](/blog/no-ilr-cefr-crosswalk). A B1 conversation goal therefore uses only part of the full baseline in our model; NFATC does not publish that B1 fraction.
 
-**4. It is an average over selected, motivated adults.**
+**4. It is a planning baseline, not a personal guarantee.**
 
-FSI students are screened, paid to be there, and studying full time under professional instruction. They are not a random sample of anybody, and 600 is a mean over classes with variation around it.
+The official page calls these the timelines normally expected for its students. It does not establish that an arbitrary learner, using an arbitrary method, will finish on the same date.
 
-Same caveat as [the 10,000-hour rule](/blog/ten-thousand-hours), which came apart for exactly this reason: an average across a group, quoted as a threshold for an individual.
+The honest use is to preserve the source, its date, its training context and its endpoint — then label every adjustment layered on top.
 
 ## What the number is genuinely good for
 
-**Ratios.** This is where FSI data earns its place, and the ratios are far more robust than the absolute figures.
+The current table still gives a useful same-source comparison. Spanish is 690 derived class hours; Mandarin is listed at 2,200. On those baselines, Mandarin is about **3.2 times** Spanish:
 
-Spanish is 600 hours; Mandarin is 2,200. Whatever assumptions you disagree with about class hours or endpoints, they apply to both — so **Mandarin costs roughly 3.7 times what Spanish costs, for you, whoever you are and however you study.**
+**2,200 ÷ 690 ≈ 3.19.**
 
-That ratio is the most useful thing in this entire dataset, and it does not depend on any of the four assumptions above. It is why [the difficulty table](/how-long-to-learn) is worth reading even if you think every absolute number on it is wrong.
+That ratio is not a universal law about every learner or method. It is a comparison inside one current official schedule, with the same stated endpoint and training context. That narrower claim is strong enough to plan with.
 
 ## Using it honestly
 
-- **Adjust for your target level.** B1 is roughly half of C1, not a rounding difference.
-- **Adjust for your method.** This is the biggest correction and the one most often skipped.
-- **Treat it as a planning average, not a promise.**
-- **Trust the ratios more than the absolutes.**
+- **Say which version you mean.** The current Spanish baseline is derived from 30 weeks at 23 class hours per week.
+- **Keep class time and self-study separate.** The official page publishes both parts of the weekly workload.
+- **Name the endpoint.** It is integrated ILR 3 in Speaking and Listening.
+- **Label the model layers.** CEFR conversion, method multipliers and method ceilings are estimates, not NFATC findings.
+- **Treat the result as a planning range, not a promise.**
 
-[The calculator](/calculator) applies all of these and shows each adjustment separately, and [the methodology](/how-we-test) says which factors are published figures and which are our estimates. Only the baseline is published.
+[The calculator](/calculator) applies the current baseline and shows each adjustment separately. [The methodology](/how-we-test) records the source version, the official inputs and the parts that belong to our model.

@@ -19,10 +19,11 @@
 - 每个数据常量必须有来源注释：
 
 ```ts
-// FSI Category V — 2200 classroom hours to ILR Speaking-3/Reading-3.
-// Source: https://www.state.gov/foreign-language-training/
-// Fetched: 2026-08-07
-export const CATEGORY_V_HOURS = 2200;
+// Current NFATC Category IV — explicit 2,200 class hours to an integrated
+// ILR 3 in Speaking + Listening. Preserve the printed hours: 88 × 23 differs.
+// Source: https://www.state.gov/national-foreign-affairs-training-center/foreign-language-training/
+// Fetched: 2026-09-01
+export const CATEGORY_IV_HOURS = 2200;
 ```
 
 - 估算值必须显式标记，不许伪装成权威数据：

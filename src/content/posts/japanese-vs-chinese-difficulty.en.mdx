@@ -1,58 +1,56 @@
 export const meta = {
-  title: 'Japanese and Chinese sit in the same FSI band. Only one carries an asterisk',
+  title: 'The current NFATC table gives Japanese and Chinese the same 2,200 hours',
   description:
-    'Both are 2,200 class hours. FSI marks Japanese, and only Japanese, as harder than the rest of its group — a footnote with no second number attached. Here is what it is doing in our model and why the figure it produces is an estimate.',
+    'The current State Department page lists Japanese, Mandarin and Cantonese together at 88 weeks and 2,200 class hours. It contains no Japanese asterisk and supports no extra 15% penalty.',
   created_at: '2026-08-08',
+  updated_at: '2026-09-01',
   author_name: 'Kevin Fan',
   image: '/og/japanese-vs-chinese-difficulty.jpg',
   draft: false,
 };
 
-Mandarin, Cantonese, Japanese, Korean and Arabic are all in the Foreign Service Institute's hardest group: **2,200 class hours** to professional working proficiency.
+Japanese and Chinese are often presented with the same FSI band and then separated by an asterisk: Japanese is said to be “usually more difficult” than the other languages in the group.
 
-Of those five, FSI singles out one as usually harder still. It is Japanese, and the marking comes with no separate hour figure.
+That marking appears in legacy reproductions. It does **not** appear on the State Department's current National Foreign Affairs Training Center page.
 
-## What FSI actually publishes
+The current page lists Arabic, Chinese (Cantonese), Chinese (Mandarin), Japanese and Korean together in Category IV. For each, it gives the same schedule: **88 weeks and 2,200 class hours** to an integrated ILR score of 3 in Speaking and Listening.
 
-A band, and an asterisk. The band is 2,200 hours. The asterisk means "usually more difficult for native English speakers than other languages in the same category."
+## What the current source supports
 
-What it does not come with is a number. There is no published "Japanese = 2,500 hours" from the State Department. The footnote is qualitative, and every specific figure you have seen for it — including ours — is somebody's interpretation of a footnote.
+| Language | Current category | Current class hours |
+|---|---|---:|
+| Mandarin Chinese | IV | 2,200 |
+| Cantonese Chinese | IV | 2,200 |
+| Japanese | IV | 2,200 |
+| Korean | IV | 2,200 |
+| Arabic | IV | 2,200 |
 
-## What we do with it, and why it is marked as an estimate
+There is no separate Japanese number on that page. There is no asterisk attached to Japanese, no footnote saying it is harder than its peers, and no published instruction to multiply its hours.
 
-Our model applies a **1.15× penalty** to languages carrying that marking. That produces:
+## Why the old model produced 2,530
 
-| Language | Baseline | To C1 in our model |
-|---|---|---|
-| Mandarin Chinese | 2,200 | 2,200 hours |
-| Korean | 2,200 | 2,200 hours |
-| Arabic | 2,200 | 2,200 hours |
-| **Japanese** | 2,200 | **2,530 hours** |
+An earlier version of this site's model interpreted the legacy asterisk as a **1.15× Japanese penalty**:
 
-The 1.15 is not published anywhere. It is a coefficient we chose, and it is flagged as an estimate in the code and in the caveats attached to every Japanese estimate on this site.
+**2,200 × 1.15 = 2,530.**
 
-Fifteen percent is deliberately modest. The alternative — treating the asterisk as decorative — would mean claiming FSI's own instructors are wrong about their own students, which is a much stronger position than anything the data supports. A conservative penalty is the least bad option, and it is labelled rather than hidden.
+The arithmetic was transparent, but the coefficient was invented. No State Department source published 15%, 2,500 or 2,530 as a Japanese total.
 
-## What the asterisk is probably about
+That distinction matters. Labelling a coefficient as an estimate is better than hiding it, but a qualitative note from an older transcription still does not provide enough evidence to choose a numerical penalty — especially when the current official page no longer carries the note.
 
-The mechanism is not stated by FSI, so what follows is inference and should be read that way.
+The current model therefore removes the penalty. Japanese, Mandarin, Cantonese, Korean and Arabic all begin from the same 2,200-hour baseline.
 
-The obvious candidate is the writing system, and it is a real one: Japanese runs three scripts at once, and the kanji are read with multiple pronunciations depending on context, where Chinese characters are overwhelmingly one character to one syllable.
+## Does that mean Japanese and Chinese are equally difficult?
 
-But that cannot be the whole story, because Chinese requires more characters overall and Chinese does not carry the marking.
+No. It means the current official source does not resolve the difference more finely.
 
-The more plausible difference is that **Japanese has more distinct systems to hold at once**. Grammar that is genuinely unlike English where Chinese grammar is comparatively familiar in shape. An honorific register that changes verb forms according to social relationship, which is not optional and has no English equivalent. Plus the scripts.
+Japanese combines kana, kanji with context-dependent readings, grammar far removed from English and socially conditioned speech levels. Mandarin concentrates difficulty differently, including lexical tone and a large character inventory. Those observations can help a learner choose materials and anticipate friction. They do not justify converting one language's 2,200 into 2,530.
 
-Chinese concentrates its difficulty: tones and characters, both brutal, both learnable by grinding. Japanese distributes it across more fronts, and distributed difficulty resists grinding.
-
-That is a hypothesis consistent with the marking, and it is not evidence. Anyone telling you confidently why Japanese carries the asterisk is going beyond what FSI published.
+The official table is a broad planning schedule, not a ranking inside Category IV. Equal baselines mean **“the source gives us no supported numeric distinction here,”** not “every learner experiences both languages identically.”
 
 ## What this changes for you
 
-Very little, honestly, and that is worth saying plainly.
+If you are choosing between Japanese and Chinese, do not let an unsupported 15% decide. Choose according to the language you will use, the people and media you want access to, and the study environment you can sustain.
 
-The gap between 2,200 and 2,530 hours is around 15%. The gap between studying with a tutor and studying with an app is a factor of three, and above B1 the app does not arrive at all. **How you study dominates which of these you pick.**
+Method still changes the model's result, but those method multipliers are separately labelled estimates. They should not be smuggled into the official baseline, and neither should a historical asterisk.
 
-If you are choosing between Japanese and Chinese, choose on what you want to do with it. The difficulty difference is real, sourced to a footnote, worth about six months of an already very long project, and smaller than the difference your first method decision will make.
-
-[Run both through the calculator](/calculator) at your own pace, or read the [Japanese](/how-long-to-learn/japanese) and [Chinese](/how-long-to-learn/chinese) pages for what those hours are actually spent on.
+[Run both through the calculator](/calculator) at the same pace and method, or compare the [Japanese](/how-long-to-learn/japanese) and [Chinese](/how-long-to-learn/chinese) pages. Under the current source version, the baseline is deliberately the same.

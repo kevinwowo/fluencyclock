@@ -68,7 +68,7 @@ export const LEVEL_BLURBS: Record<string, string> = {
   A2: 'A2 — simple everyday exchanges',
   B1: 'B1 — hold a conversation, handle travel',
   B2: 'B2 — work, study, argue a point',
-  C1: 'C1 — professional working proficiency',
+  C1: 'C1 — precise, flexible use in demanding contexts',
   C2: 'C2 — near-native command',
 };
 
@@ -392,7 +392,7 @@ export function ToolExplainer({
             ? BASELINE_SOURCE_IDS
             : MODEL_SOURCE_IDS
         }
-        intro="Everything this tool rests on. The FSI baseline is published; the factors applied on top of it are ours and are marked as estimates."
+        intro="Everything this tool rests on. The current NFATC programme baseline is printed or transparently derived from the same page; the factors applied on top are ours and are marked as estimates."
       />
     </>
   );

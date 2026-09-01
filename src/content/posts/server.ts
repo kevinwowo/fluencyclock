@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 
 import type { BlogPost, BlogPostDetail } from './index';
-import { publishedPosts, loadLocalPost } from './index';
+import { publishedPosts, resolveLocalPost } from './index';
 
 /**
  * Posts come from MDX files in this directory, tracked in git — there is no
@@ -27,15 +27,19 @@ export const getBlogPostsFn = createServerFn()
 export const getBlogPostFn = createServerFn()
   .inputValidator((data: { slug: string; locale: string }) => data)
   .handler(async ({ data }): Promise<BlogPostDetail | null> => {
-    const mod = loadLocalPost(data.slug, data.locale);
-    if (!mod) return null;
-    const { meta } = mod;
+    const resolved = resolveLocalPost(data.slug, data.locale);
+    if (!resolved) return null;
+    const { meta } = resolved.mod;
     return {
       slug: data.slug,
       title: meta.title,
       description: meta.description,
+      seoTitle: meta.seo_title,
+      seoDescription: meta.seo_description,
+      contentLocale: resolved.locale,
       image: meta.image,
       createdAt: new Date(meta.created_at).toISOString(),
+      updatedAt: new Date(meta.updated_at ?? meta.created_at).toISOString(),
       authorName: meta.author_name,
       authorImage: meta.author_image,
       draft: meta.draft ?? false,
