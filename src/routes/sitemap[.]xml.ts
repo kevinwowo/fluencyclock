@@ -29,6 +29,8 @@ const STATIC_PATHS = [
   '/tools',
   '/privacy-policy',
   '/terms-of-service',
+  '/contact',
+  '/editorial-policy',
   // Live tools only. `liveTools()` is the same gate the nav uses, so a tool
   // cannot be submitted to search engines before it has a route.
   ...liveTools()

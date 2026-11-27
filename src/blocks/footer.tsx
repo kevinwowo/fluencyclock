@@ -61,6 +61,8 @@ export function Footer() {
       title: "Site",
       links: [
         { label: "About", href: "/about" },
+        { label: "Contact", href: "/contact" },
+        { label: "Editorial policy", href: "/editorial-policy" },
         // Same gate as the header: an empty blog is not a destination.
         ...(publishedPosts().length
           ? [{ label: m["landing.footer.blog"](), href: "/blog" }]

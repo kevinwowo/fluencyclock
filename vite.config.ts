@@ -83,6 +83,8 @@ export default defineConfig({
         { path: '/zh' },
         { path: '/zh/privacy-policy' },
         { path: '/zh/terms-of-service' },
+        { path: '/contact' },
+        { path: '/editorial-policy' },
         { path: '/calculator' },
         { path: '/how-we-test' },
         { path: '/how-long-to-learn' },
