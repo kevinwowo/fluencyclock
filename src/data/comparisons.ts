@@ -35,6 +35,22 @@ export type Comparison = {
    * usually the most useful line on the page.
    */
   neither?: string;
+  /**
+   * Search-result title, without the site suffix. Optional: pages without one
+   * fall back to "A vs B — which fits you".
+   *
+   * Added after GSC (3 months to 2026-11-27) showed four of these pages at
+   * position 6-10 with zero clicks across ~390 impressions. Position 6 with
+   * no clicks at all usually means the snippet does not answer the query:
+   * "which fits you" promises a verdict without saying what it turns on.
+   * These name the actual difference instead.
+   */
+  seoTitle?: string;
+  /**
+   * Meta description. Falls back to `theDifference`, which is written for the
+   * page and can run past what Google shows (~155 characters).
+   */
+  seoDescription?: string;
   updated_at: string;
 };
 
@@ -92,6 +108,9 @@ export const COMPARISONS: Comparison[] = [
     // The comparison nobody publishes because neither side pays: the honest
     // free stack against the thing people actually buy first.
     slug: 'anki-vs-language-reactor',
+    seoTitle: 'Anki vs Language Reactor: Two Free Tools, Opposite Jobs',
+    seoDescription:
+      'Both are free. Anki keeps what you have met; Language Reactor gets you more real input. Why most learners need both, and the gap neither covers.',
     aSlug: 'anki',
     bSlug: 'language-reactor',
     theDifference:
@@ -122,6 +141,9 @@ export const COMPARISONS: Comparison[] = [
     // The decision that actually costs money: keep paying for an app, or
     // start paying a person. Sits directly on the method ceiling.
     slug: 'babbel-vs-italki',
+    seoTitle: 'Babbel vs italki: App or Tutor, and When to Switch',
+    seoDescription:
+      'The app-or-person decision, not a product comparison. Below B1 a curriculum is worth paying for; past B1 you need someone correcting sentences you invent.',
     aSlug: 'babbel',
     bSlug: 'italki',
     theDifference:
@@ -171,6 +193,9 @@ export const COMPARISONS: Comparison[] = [
     // Both free, both zero-commission, and the pairing that decides how a
     // beginner with no money actually starts.
     slug: 'language-reactor-vs-babbel',
+    seoTitle: 'Language Reactor vs Babbel: Free Input or Paid Course?',
+    seoDescription:
+      'Language Reactor is free and makes real video watchable below your level. Babbel is a paid course that sets the order. Which fits depends on your level.',
     aSlug: 'language-reactor',
     bSlug: 'babbel',
     theDifference:
@@ -185,6 +210,9 @@ export const COMPARISONS: Comparison[] = [
   },
   {
     slug: 'babbel-vs-anki',
+    seoTitle: 'Babbel vs Anki: Paid Course or Free Flashcards?',
+    seoDescription:
+      'Babbel lays out a course and when to review it. Anki is a free flashcard scheduler you fill yourself. How to tell which problem you actually have.',
     aSlug: 'babbel',
     bSlug: 'anki',
     theDifference:

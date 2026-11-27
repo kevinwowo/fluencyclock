@@ -59,7 +59,16 @@ export const Route = createFileRoute('/go/$merchant')({
           locale: sanitiseField(query.get('locale'), 16),
           // Cloudflare sets this at the edge. No IP is stored — it answers no
           // question worth asking and would turn a click log into personal data.
-          country: sanitiseField(request.headers.get('cf-ipcountry'), 8),
+          // Vercel sets x-vercel-ip-country; cf-ipcountry is Cloudflare's. The
+          // site moved to Vercel in D-012 and this kept reading only the
+          // Cloudflare header, so country was empty on every click from
+          // 2026-08-13 to 2026-11-27. Rows before the fix are blank, not
+          // "unknown country" — do not read the gap as a traffic shift.
+          country: sanitiseField(
+            request.headers.get('x-vercel-ip-country') ??
+              request.headers.get('cf-ipcountry'),
+            8
+          ),
         });
 
         const { url } = resolveDestination(merchant);

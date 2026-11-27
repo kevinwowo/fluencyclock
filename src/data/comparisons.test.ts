@@ -65,3 +65,38 @@ describe('editorial requirements', () => {
     expect(listComparisons().length).toBeLessThan(possiblePairs / 2);
   });
 });
+
+describe('search snippets', () => {
+  // Four pages sat at position 6-10 with zero clicks (GSC, to 2026-11-27).
+  // The fix was a snippet that names the difference; these keep it from
+  // being undone by a description that Google truncates or a title that
+  // collides with another pair.
+  const withTitle = listComparisons().filter((c) => c.seoTitle);
+
+  it('keeps titles short enough to show before the site suffix', () => {
+    for (const c of withTitle) {
+      expect(c.seoTitle!.length, c.slug).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it('keeps descriptions inside what Google shows', () => {
+    for (const c of listComparisons().filter((c) => c.seoDescription)) {
+      expect(c.seoDescription!.length, c.slug).toBeLessThanOrEqual(155);
+    }
+  });
+
+  it('never gives two pairs the same title', () => {
+    const titles = withTitle.map((c) => c.seoTitle);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it('names both products in the title, in slug order', () => {
+    for (const c of withTitle) {
+      const r = resolveComparison(c.slug)!;
+      const t = c.seoTitle!;
+      expect(t.indexOf(r.a.name), c.slug).toBeGreaterThanOrEqual(0);
+      expect(t.indexOf(r.a.name), c.slug).toBeLessThan(t.indexOf(r.b.name));
+    }
+  });
+});
+

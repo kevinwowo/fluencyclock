@@ -2,7 +2,13 @@ import { createFileRoute, notFound } from '@tanstack/react-router';
 
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
-import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/json-ld';
+import {
+  JsonLd,
+  articleSchema,
+  breadcrumbSchema,
+  faqSchema,
+} from '@/components/seo/json-ld';
+import { AUTHOR, PUBLISHER } from '@/data/author';
 import { envConfigs } from '@/config';
 import { ComparisonAnalysis } from '@/components/comparison-analysis';
 import { Link } from '@/core/i18n/navigation';
@@ -74,6 +80,27 @@ function ComparePage() {
             : []),
         ])}
       />
+      {/* The only page type on the site without an author or Article schema
+          was this one — the page that carries the affiliate links, and so
+          the one where who wrote it matters most. */}
+      <JsonLd
+        data={articleSchema({
+          headline: `${a.name} vs ${b.name}`,
+          description: comparison.seoDescription ?? comparison.theDifference,
+          url,
+          datePublished: comparison.updated_at,
+          dateModified: comparison.updated_at,
+          authorName: AUTHOR.name,
+          authorUrl: `${envConfigs.app_url}${AUTHOR.url}`,
+          authorId: `${envConfigs.app_url}${AUTHOR.id}`,
+          image: ogImageUrl(),
+          publisherName: PUBLISHER.name,
+          publisherUrl: envConfigs.app_url,
+          publisherId: `${envConfigs.app_url}${PUBLISHER.id}`,
+          publisherLogo: `${envConfigs.app_url}${PUBLISHER.logo}`,
+          inLanguage: 'en',
+        })}
+      />
       <JsonLd
         data={breadcrumbSchema([
           { name: 'Home', url: envConfigs.app_url },
@@ -92,6 +119,22 @@ function ComparePage() {
           <h1 className="mt-8 font-serif text-3xl font-normal tracking-tight sm:text-4xl">
             {a.name} vs {b.name}
           </h1>
+
+          {/* States the basis plainly: published terms and method, not a
+              hands-on trial. Claiming testing that did not happen is the
+              failure this page type exists to avoid. */}
+          <p className="mt-3 text-sm text-muted-foreground">
+            By{' '}
+            <Link href={AUTHOR.url} className="underline underline-offset-4">
+              {AUTHOR.name}
+            </Link>
+            . Compared from published pricing and teaching method, not a
+            side-by-side trial. Last reviewed {comparison.updated_at}.{' '}
+            <Link href="/how-we-test" className="underline underline-offset-4">
+              How we compare
+            </Link>
+            .
+          </p>
 
           <p className="mt-6 border-l-2 border-foreground/40 pl-5 text-lg leading-relaxed">
             {comparison.theDifference}
@@ -114,7 +157,7 @@ function ComparePage() {
                       m.methods.map((x) => getMethodProfile(x).label).join(', ')
                     )}
                   </Row>
-                  <Row label="Supports up to">
+                  <Row label="Model planning ceiling (estimate)">
                     {[a.supportsUpTo, b.supportsUpTo]}
                   </Row>
                   <Row label="Typical cost">
@@ -247,13 +290,14 @@ export const Route = createFileRoute('/compare/$pair')({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const { comparison, url } = loaderData;
-    const title = `${comparison.a.name} vs ${comparison.b.name} — which fits you | ${envConfigs.app_name}`;
+    const title = `${comparison.seoTitle ?? `${comparison.a.name} vs ${comparison.b.name} — which fits you`} | ${envConfigs.app_name}`;
+    const description = comparison.seoDescription ?? comparison.theDifference;
     return {
       meta: [
         { title },
-        { name: 'description', content: comparison.theDifference },
+        { name: 'description', content: description },
         { property: 'og:title', content: title },
-        { property: 'og:description', content: comparison.theDifference },
+        { property: 'og:description', content: description },
         { property: 'og:type', content: 'article' },
         { property: 'og:url', content: url },
         {
