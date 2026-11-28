@@ -1,3 +1,4 @@
+import { TRANSLATED_PATHS } from '@/lib/urls';
 import { describe, expect, it } from 'vitest';
 
 import { buildSitemapXml, sitemapEntries } from './sitemap[.]xml';
@@ -32,10 +33,16 @@ describe('sitemap locale coverage', () => {
     }
   });
 
-  it('lists every English URL plus the three genuine Chinese URLs', () => {
+  it('lists every English URL plus one Chinese URL per translated page', () => {
     const xml = buildSitemapXml();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toHaveLength(sitemapEntries().length + 3);
+    // Derived rather than hard-coded: the count was "+ 3" until /contact and
+    // /editorial-policy were translated. Every translated path that is also
+    // in the sitemap contributes exactly one /zh URL.
+    const paths = new Set(sitemapEntries().map((e) => e.path || '/'));
+    const zh = [...TRANSLATED_PATHS].filter((p) => paths.has(p)).length;
+    expect(locs).toHaveLength(sitemapEntries().length + zh);
+    expect(locs.some((loc) => loc.endsWith('/zh/contact'))).toBe(true);
     expect(locs.some((loc) => loc.endsWith('/zh'))).toBe(true);
     expect(locs.some((loc) => loc.endsWith('/zh/privacy-policy'))).toBe(true);
     expect(locs.some((loc) => loc.endsWith('/zh/terms-of-service'))).toBe(true);

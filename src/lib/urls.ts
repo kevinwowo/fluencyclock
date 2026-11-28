@@ -54,6 +54,8 @@ export const TRANSLATED_PATHS = new Set([
   '/',
   '/privacy-policy',
   '/terms-of-service',
+  '/contact',
+  '/editorial-policy',
 ]);
 
 export function hasTranslation(path: string, locale: string): boolean {

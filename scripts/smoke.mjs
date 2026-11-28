@@ -78,6 +78,18 @@ try {
           badTranslated++;
           add('fail', `${path} is missing reciprocal en/zh alternates`);
         }
+        // The tags can all be right while the page itself is English. That
+        // is exactly how /zh/privacy-policy shipped: correct hreflang, correct
+        // sitemap entry, lang="en", zero Chinese characters. Check what was
+        // served, not what was declared.
+        if (path.startsWith('/zh')) {
+          const cjk = (html.match(/[\u4e00-\u9fff]/g) || []).length;
+          if (!/<html[^>]*lang="zh/.test(html) || cjk < 100) {
+            badTranslated++;
+            add('fail', `${path} is declared Chinese but served in English`,
+                `lang=${(html.match(/<html[^>]*lang="([^"]+)"/) || [])[1]}, ${cjk} CJK characters`);
+          }
+        }
       }
 
       if (!/property="og:image"/.test(html)) { noCard++; add('fail', `${path} has no og:image`); }

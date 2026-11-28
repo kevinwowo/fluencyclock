@@ -81,8 +81,6 @@ export default defineConfig({
       pages: [
         { path: '/' },
         { path: '/zh' },
-        { path: '/zh/privacy-policy' },
-        { path: '/zh/terms-of-service' },
         { path: '/contact' },
         { path: '/editorial-policy' },
         { path: '/calculator' },
@@ -125,12 +123,16 @@ export default defineConfig({
           // the answer depends on who is asking.
           if (/^\/courses\/[^/]+$/.test(pathname)) return false;
           if (path.includes('?')) return false;
-          if (
-            pathname.startsWith('/zh/') &&
-            !['/zh/privacy-policy', '/zh/terms-of-service'].includes(pathname)
-          ) {
-            return false;
-          }
+          // Every /zh/* page renders per request. The prerenderer calls the
+          // app handler directly, bypassing the paraglideMiddleware wrapper
+          // in src/server.ts, so getLocale() inside a loader falls back to
+          // the base locale. /zh/privacy-policy and /zh/terms-of-service
+          // were prerendered that way: listed in the sitemap and hreflang as
+          // Chinese, served with lang="en" and not one Chinese character,
+          // from launch until 2026-11-28. Server rendering goes through the
+          // middleware and gets it right. /zh itself is unaffected (its
+          // pattern is matched separately) and stays static.
+          if (pathname.startsWith('/zh/')) return false;
           return true;
         },
       },
@@ -143,6 +145,7 @@ export default defineConfig({
         '/go/**': { prerender: false },
         '/results': { prerender: false },
         '/courses/**': { prerender: false },
+        '/zh/**': { prerender: false },
         '/unsubscribe': { prerender: false },
       },
     }),
