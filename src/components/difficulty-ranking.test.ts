@@ -81,3 +81,35 @@ describe('buildRankingRows', () => {
     expect(a).toEqual(b);
   });
 });
+
+describe('the hardest ranking states its answer in numbers the model agrees with', () => {
+  // The lede and description name the tied languages and their hours in
+  // prose, because that is what a searcher reads first. Prose does not update
+  // itself when the model does, so this holds it to buildRankingRows.
+  const rows = buildRankingRows(RANKINGS.hardest, 'en');
+  const top = rows[0].hours;
+  const tied = rows.filter((r) => r.hours === top);
+  const spanish = rows.find((r) => r.code === 'es')!;
+  const fmt = (n: number) => n.toLocaleString('en-US');
+
+  it('names exactly the languages tied at the top', () => {
+    expect(tied).toHaveLength(5);
+    for (const word of ['Arabic', 'Cantonese', 'Japanese', 'Korean', 'Mandarin']) {
+      expect(tied.some((r) => r.name.includes(word)), word).toBe(true);
+      expect(RANKINGS.hardest.lede, word).toContain(word);
+    }
+  });
+
+  it('quotes the top figure and the Spanish comparison as the model has them', () => {
+    expect(RANKINGS.hardest.lede).toContain(`${fmt(top)} class hours`);
+    expect(RANKINGS.hardest.description).toContain(`${fmt(top)} class hours`);
+    expect(RANKINGS.hardest.lede).toContain(`Spanish's ${fmt(spanish.hours)}`);
+    expect(top / spanish.hours).toBeGreaterThan(3);
+  });
+
+  it('fits the title and description in what a search result shows', () => {
+    expect(RANKINGS.hardest.title.length).toBeLessThanOrEqual(60);
+    expect(RANKINGS.hardest.description.length).toBeLessThanOrEqual(155);
+  });
+});
+

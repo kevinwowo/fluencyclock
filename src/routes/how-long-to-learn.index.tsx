@@ -34,8 +34,25 @@ function ScenarioIndexPage() {
       <main className="flex-1 px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-[68ch]">
           <h1 className="font-serif text-3xl font-normal tracking-tight sm:text-4xl">
-            How long each language takes
+            How long does it take to learn a language?
           </h1>
+          {/* The answer, computed from the rows below so it cannot drift from
+              the table. This page is the natural home for "how long does it
+              take to learn a language" (1,900/mo, forums in the top two), and
+              it was titled "How long each language takes" and opened with
+              methodology — position 37.6 for that query (GSC, to 2026-11-27). */}
+          <p className="mt-4 text-lg leading-relaxed">
+            Between {fmtHours(rows[0].hours)} and{' '}
+            {fmtHours(rows[rows.length - 1].hours)} class hours for an English
+            speaker, depending almost entirely on which language.{' '}
+            {listNames(rows.filter((r) => r.hours === rows[0].hours))} sit at
+            the low end;{' '}
+            {listNames(
+              rows.filter((r) => r.hours === rows[rows.length - 1].hours)
+            )}{' '}
+            at the top. Your own timeline depends on hours a week and how you
+            study, which each language page below works out.
+          </p>
           <p className="mt-4 text-muted-foreground">
             Current NFATC programme baselines for reaching an integrated ILR 3
             in speaking and listening, and what those hours actually go on.
@@ -142,6 +159,16 @@ function ScenarioIndexPage() {
   );
 }
 
+function fmtHours(n: number): string {
+  return n.toLocaleString('en-US');
+}
+
+function listNames(rows: { name: string }[]): string {
+  const names = rows.map((r) => r.name);
+  if (names.length <= 1) return names.join('');
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
 export const Route = createFileRoute('/how-long-to-learn/')({
   loader: () => {
     const locale = getLocale();
@@ -167,9 +194,11 @@ export const Route = createFileRoute('/how-long-to-learn/')({
   },
   head: ({ loaderData }) => {
     const url = loaderData?.url ?? `${envConfigs.app_url}/how-long-to-learn`;
-    const title = `How long each language takes | ${envConfigs.app_name}`;
-    const description =
-      'Current NFATC class-hour baselines — printed for Categories II–IV and transparently derived from listed weeks for Category I — for every language with a scenario page.';
+    const rows = loaderData?.rows ?? [];
+    const title = `How Long Does It Take to Learn a Language? | ${envConfigs.app_name}`;
+    const description = rows.length
+      ? `${rows.length} languages compared, from ${fmtHours(rows[0].hours)} class hours for those closest to English to ${fmtHours(rows[rows.length - 1].hours)} for the hardest. See each timeline at your own pace.`
+      : 'Class hours for every language with a write-up, from the closest to English to the hardest.';
     return {
       meta: [
         { title },

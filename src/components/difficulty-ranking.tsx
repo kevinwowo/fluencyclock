@@ -64,11 +64,17 @@ export type RankingRow = {
 export const RANKINGS: Record<Ranking, RankingConfig> = {
   hardest: {
     slug: 'hardest-languages-to-learn',
-    title: 'The hardest languages to learn, by current NFATC baselines',
+    // Answer first. The previous title and lede opened with "NFATC programme
+    // baselines" and "weeks×23 derivations", and the page sat at position 47
+    // with no clicks across 202 queries (GSC, to 2026-11-27). Someone
+    // searching "hardest languages to learn" wants the languages; the method
+    // is still here, one sentence later. The figures are held to the model by
+    // difficulty-ranking.test.ts.
+    title: 'The Hardest Languages to Learn for English Speakers',
     h1: 'The hardest languages to learn',
     description:
-      'Ranked by current NFATC programme baselines rather than opinion — including Category I values derived transparently from its weekly schedule.',
-    lede: 'Every ranking of this kind is somebody\'s opinion dressed as a fact. This one uses the current NFATC programme baselines: direct hour totals where the source prints them and transparent weeks×23 derivations for Category I. That is a defensible comparison for its stated learners and endpoint, not a universal difficulty scale.',
+      'Arabic, Cantonese, Japanese, Korean and Mandarin tie at 2,200 class hours, over three times Spanish. Every language ranked from US government data.',
+    lede: "Five languages tie for hardest: Arabic, Cantonese, Japanese, Korean and Mandarin, each at 2,200 class hours in the US State Department's current training schedule — more than three times Spanish's 690. The data does not put one above the others, so neither does this page. The hardest groups have printed hour totals; for Category I, Spanish included, this site derives hours from the listed weeks at 23 class hours a week.",
     singularQuestion: {
       question: 'So what is the hardest language to learn?',
       answer:
