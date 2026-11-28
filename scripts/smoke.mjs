@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Post-deploy verification against a live origin.
 //
 //   node scripts/smoke.mjs --base-url=https://fluencyclock.com
@@ -33,7 +34,17 @@ async function get(path) {
 }
 
 const CONTENT = /^\/(how-long-to-learn|blog|tools)(\/|$)|^\/(calculator|hardest-languages-to-learn|easiest-languages-to-learn|how-we-test|about)$/;
-const TRANSLATED = new Set(['/', '/privacy-policy', '/terms-of-service']);
+// Read from the source of truth rather than restating it. This was a copy
+// of TRANSLATED_PATHS, and when /contact and /editorial-policy were
+// translated the copy kept failing a correct deployment six times over.
+// smoke.mjs runs under plain node and cannot import TypeScript, so it parses
+// the literal out of the file.
+const TRANSLATED = (() => {
+  const src = readFileSync(new URL('../src/lib/urls.ts', import.meta.url), 'utf8');
+  const body = src.match(/TRANSLATED_PATHS = new Set\(\[([\s\S]*?)\]\)/)?.[1];
+  if (!body) throw new Error('smoke: could not read TRANSLATED_PATHS from src/lib/urls.ts');
+  return new Set([...body.matchAll(/'([^']+)'/g)].map((m) => m[1]));
+})();
 
 try {
   // Sitemap first — it is the list of what the site claims to have.

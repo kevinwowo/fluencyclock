@@ -20,6 +20,7 @@
 | `docs/MISTAKES.md` | 犯过的错 | 每次开工时扫一遍 |
 | `docs/BLOG-HANDOFF.md` | **写博客的完整流程**（四步缺一测试就红）+ 已写的 30 篇 | 要写/改博客时 |
 | `docs/BLOG-WORKFLOW.md` | **博客流水线**（`/blog-topics` → `research` → `draft` → `check` → `publish`） | 要写博客时先读这条，机械步骤仍看 HANDOFF |
+| `docs/SEO-PLAN.md` | **当前关键词规划**：深耕/新上/不做，每项带门槛，第 6 周复核 | 想动 SEO 之前 |
 | `docs/KEYWORDS.md` | **关键词架构 + SEMrush 实测数据** | 想新建落地页时 |
 | `docs/KEYWORD-PULL.md` | 还没拉的关键词清单 | 有 SEMrush 访问时 |
 | `docs/LAUNCH.md` | 上线检查清单 | 准备部署时 |
