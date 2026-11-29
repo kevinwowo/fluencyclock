@@ -13,10 +13,11 @@ import { envConfigs } from '@/config';
 import { ComparisonAnalysis } from '@/components/comparison-analysis';
 import { Link } from '@/core/i18n/navigation';
 import {
-  STALE_AFTER_DAYS,
-  daysSinceFetched,
+  daysSincePriceCheck,
   describePrice,
   type Merchant,
+  pricingCheckedOn,
+  STALE_AFTER_DAYS,
 } from '@/data/merchants';
 import { resolveComparison } from '@/data/comparisons';
 import { getMethodProfile } from '@/lib/fsi';
@@ -164,7 +165,7 @@ function ComparePage() {
                     {[a, b].map((m) => describePrice(m.pricing))}
                   </Row>
                   <Row label="Last checked">
-                    {[a.fetchedAt, b.fetchedAt]}
+                    {[pricingCheckedOn(a), pricingCheckedOn(b)]}
                   </Row>
                 </tbody>
               </table>
@@ -283,8 +284,8 @@ export const Route = createFileRoute('/compare/$pair')({
       path,
       url: canonicalUrl(path, locale),
       stale:
-        daysSinceFetched(comparison.a, now) > STALE_AFTER_DAYS ||
-        daysSinceFetched(comparison.b, now) > STALE_AFTER_DAYS,
+        daysSincePriceCheck(comparison.a, now) > STALE_AFTER_DAYS ||
+        daysSincePriceCheck(comparison.b, now) > STALE_AFTER_DAYS,
     };
   },
   head: ({ loaderData }) => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Merchant } from '@/data/merchants';
-import { MERCHANTS } from '@/data/merchants';
+import { MERCHANTS, monthlyEquivalentUsd } from '@/data/merchants';
 
 import { estimate } from './estimate';
 import { recommend } from './match';
@@ -44,32 +44,38 @@ describe('commission independence', () => {
     expect(b).toEqual(c);
   });
 
-  it('puts the worst-paying merchant first when it is the best fit', () => {
-    // A learner who asked for a tutor gets Preply first. Preply's entry tier
-    // pays $6.49 — the lowest commission in the catalogue — and it wins
-    // because it is the cheapest tutor marketplace for the user. Fit and
-    // user cost decide the order; payout is not an input.
-    //
-    // (An earlier version of this test asserted the top pick is never the
-    // highest payer. That is not a real invariant — honest matching and a
-    // high payout coincide all the time, as they do for Babbel on
-    // app-only + A2.)
-    const paidRanked = run({ method: 'tutor', targetLevel: 'B1' })
-      .recommendations.filter((r) => !r.free)
-      .map((r) => r.merchant.slug);
+  it('orders tutor marketplaces by what the learner pays, whatever they pay us', () => {
+    // Previously asserted that Preply came first because it was the cheapest
+    // tutor marketplace and the lowest payer. On 2026-11-29 the prices were
+    // re-checked against the merchants' own pages: Preply moved to recurring
+    // 28-day plans (~$74/month at its smallest plan) and italki now comes in
+    // cheaper (~$60). The matcher put italki first, which is the rule working,
+    // not breaking. The test now derives the expectation from the data and
+    // checks the invariant directly, so a price change cannot make it lie.
+    const tutorMarketplaces = (result: ReturnType<typeof run>) =>
+      result.recommendations
+        .filter((r) => !r.free && r.merchant.pricing.model === 'per-lesson')
+        .map((r) => r.merchant);
 
-    expect(paidRanked[0]).toBe('preply');
+    const ranked = tutorMarketplaces(run({ method: 'tutor', targetLevel: 'B1' }));
+    expect(ranked.length).toBeGreaterThanOrEqual(2);
+    const cost = (m: Merchant) => monthlyEquivalentUsd(m.pricing);
+    expect(ranked.map(cost)).toEqual([...ranked.map(cost)].sort((a, b) => a - b));
 
-    // Preply's entry tier pays less than either other flat-rate merchant.
-    const flatPayout = (slug: string) => {
-      const c = MERCHANTS.find((m) => m.slug === slug)!.commission;
-      if (c.type !== 'cpa' && c.type !== 'tiered') {
-        throw new Error(`${slug} is not a flat-rate merchant`);
-      }
-      return c.amountUsd;
-    };
-    expect(flatPayout('preply')).toBeLessThan(flatPayout('italki'));
-    expect(flatPayout('preply')).toBeLessThan(flatPayout('babbel'));
+    // Now make the cheaper one pay nothing and the dearer one pay a fortune.
+    // The order must not move: payout is not an input.
+    const [cheaper, dearer] = ranked;
+    const rigged = MERCHANTS.map((m) =>
+      m.slug === cheaper.slug
+        ? { ...m, commission: { type: 'cpa' as const, amountUsd: 0 } }
+        : m.slug === dearer.slug
+          ? { ...m, commission: { type: 'cpa' as const, amountUsd: 10_000 } }
+          : m
+    );
+    const reranked = tutorMarketplaces(
+      run({ method: 'tutor', targetLevel: 'B1' }, rigged as Merchant[])
+    );
+    expect(reranked.map((m) => m.slug)).toEqual(ranked.map((m) => m.slug));
   });
 });
 

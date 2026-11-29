@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
   MERCHANTS,
+  ONE_OFF_AMORTISATION_MONTHS,
   STALE_AFTER_DAYS,
   daysSinceFetched,
+  daysSincePriceCheck,
+  pricingCheckedOn,
   describePrice,
   freeMerchants,
   getMerchant,
@@ -104,7 +107,13 @@ describe('pricing', () => {
   it('amortises a one-off purchase rather than treating it as costless', () => {
     const rocket = getMerchant('rocket-languages')!;
     expect(rocket.pricing.model).toBe('one-off');
-    expect(monthlyEquivalentUsd(rocket.pricing)).toBeGreaterThan(15);
+    // Derived, not a hard-coded threshold: the old "> 15" assumed the $260
+    // price recorded in August, and went false when the list price was
+    // re-checked at $149.95.
+    expect(monthlyEquivalentUsd(rocket.pricing)).toBe(
+      (rocket.pricing as { approxUsd: number }).approxUsd / ONE_OFF_AMORTISATION_MONTHS
+    );
+    expect(monthlyEquivalentUsd(rocket.pricing)).toBeGreaterThan(0);
     // …and shows the real figure, not the amortised one.
     expect(describePrice(rocket.pricing)).toContain('once');
   });
@@ -123,3 +132,32 @@ describe('staleness', () => {
     expect(daysSinceFetched(m, later)).toBeGreaterThan(STALE_AFTER_DAYS);
   });
 });
+
+describe('price and commission are dated separately', () => {
+  // Split on 2026-11-29: one date covered both, so a re-checked price could
+  // not be dated without also claiming the commission had been re-checked.
+  it('dates every price check in ISO form', () => {
+    for (const m of MERCHANTS) {
+      if (m.pricingCheckedAt) expect(m.pricingCheckedAt, m.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it('falls back to the commission date when the price has no date of its own', () => {
+    for (const m of MERCHANTS) {
+      expect(pricingCheckedOn(m), m.slug).toBe(m.pricingCheckedAt ?? m.fetchedAt);
+    }
+  });
+
+  it('never dates a price check before the record existed', () => {
+    for (const m of MERCHANTS) {
+      if (m.pricingCheckedAt) expect(m.pricingCheckedAt >= '2026-08-01', m.slug).toBe(true);
+    }
+  });
+
+  it('measures staleness from the price date', () => {
+    const m = { ...MERCHANTS[0], fetchedAt: '2026-01-01', pricingCheckedAt: '2026-11-29' };
+    expect(daysSincePriceCheck(m, new Date('2026-11-29T12:00:00Z'))).toBe(0);
+    expect(daysSinceFetched(m, new Date('2026-11-29T12:00:00Z'))).toBeGreaterThan(300);
+  });
+});
+

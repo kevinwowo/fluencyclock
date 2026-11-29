@@ -34,11 +34,15 @@ export type Pricing =
   /** Genuinely costs nothing. */
   | { model: 'free' }
   /** Recurring monthly charge. */
-  | { model: 'subscription'; approxMonthlyUsd: number }
+  | { model: 'subscription'; approxMonthlyUsd: number; note?: string }
   /** Bought once, used for a long time. */
   | { model: 'one-off'; approxUsd: number; note?: string }
-  /** Charged per lesson; the figure is a typical month at a normal cadence. */
-  | { model: 'per-lesson'; approxMonthlyUsd: number };
+  /**
+   * Charged per lesson; the figure is a month at one lesson a week. Every
+   * per-lesson merchant uses that same cadence so the comparison is like for
+   * like (D-013). Before 2026-11-29 the cadence was unstated and differed.
+   */
+  | { model: 'per-lesson'; approxMonthlyUsd: number; note?: string };
 
 /**
  * Months a one-off purchase is spread over when comparing against a monthly
@@ -83,7 +87,7 @@ export function describePrice(pricing: Pricing): string {
     case 'subscription':
       return `about $${pricing.approxMonthlyUsd}/month`;
     case 'per-lesson':
-      return `about $${pricing.approxMonthlyUsd}/month at a normal cadence`;
+      return `about $${pricing.approxMonthlyUsd}/month at one lesson a week`;
     case 'one-off':
       return `about $${pricing.approxUsd} once`;
   }
@@ -125,7 +129,23 @@ export type Merchant = {
   /** What the learner pays, and how. */
   pricing: Pricing;
 
+  /**
+   * When the commercial terms behind `commission` were last read off their
+   * source (`sourceUrl`). Internal: readers never see commission terms.
+   */
   fetchedAt: string;
+  /**
+   * When the price shown to readers was last read off the merchant's own
+   * pricing page. Falls back to `fetchedAt`.
+   *
+   * Split from `fetchedAt` on 2026-11-29. One date covered both price and
+   * commission, so a price re-checked against the merchant's page could not
+   * be dated without also claiming the commission had been re-checked —
+   * and several affiliate pages refuse automated reads or omit the rate.
+   * The reader-facing "last checked" line and the staleness warning are
+   * about price, so they read this.
+   */
+  pricingCheckedAt?: string;
   sourceUrl: string;
 };
 
@@ -137,7 +157,7 @@ export const MERCHANTS: Merchant[] = [
     commission: {
       type: 'revshare',
       percent: 40,
-      note: 'Direct programme pays 40% to content partners; ClickBank APV was $103.95 on 2026-08-06.',
+      note: 'Partner-program page on 2026-11-29: 20% for coupon and rebate sites, 40% for content partners, 60% for top performers. Cookie window and network not stated.',
     },
     cookieDays: 60,
     recurringCommission: false,
@@ -159,10 +179,10 @@ export const MERCHANTS: Merchant[] = [
     // list price that is discounted most weeks.
     pricing: {
       model: 'one-off',
-      approxUsd: 260,
-      note: 'Sold per level and heavily discounted at times; check the current offer.',
+      approxUsd: 150,
+      note: 'Rocket Spanish list prices on 2026-11-29: Level 1 $149.95, Levels 1–2 $299.90, Levels 1–3 $449.85, lifetime access. Time-limited coupons are common; the figure is the entry level at list price.',
     },
-    fetchedAt: '2026-08-07',
+    fetchedAt: '2026-11-29',
     sourceUrl: 'https://www.rocketlanguages.com/partner-program',
   },
   {
@@ -176,7 +196,11 @@ export const MERCHANTS: Merchant[] = [
     },
     cookieDays: 30,
     recurringCommission: false,
-    pricing: { model: 'subscription', approxMonthlyUsd: 14 },
+    pricing: {
+      model: 'subscription',
+      approxMonthlyUsd: 15,
+      note: 'No monthly plan. my.babbel.com/en/prices on 2026-11-29: 3 months $45.75 ($15.25/mo), 6 months $80.70, 12 months $107.40 ($8.95/mo), lifetime $299.99 (a Black Friday price). The figure is the shortest plan, which is what someone not committing to a year pays.',
+    },
     approvalRequired: false,
     urlEnvKey: 'AFFILIATE_URL_BABBEL',
     fallbackUrl: 'https://www.babbel.com/',
@@ -190,6 +214,7 @@ export const MERCHANTS: Merchant[] = [
     methods: ['app-only'],
     supportsUpTo: 'B1',
     fetchedAt: '2026-08-07',
+    pricingCheckedAt: '2026-11-29',
     sourceUrl: 'https://getlasso.co/affiliate/babbel/',
   },
   {
@@ -223,16 +248,21 @@ export const MERCHANTS: Merchant[] = [
     pricing: {
       model: 'one-off',
       approxUsd: 150,
-      note: 'Pimsleur also sells monthly subscriptions whose current pricing we could not verify — check before buying.',
+      note: 'Spanish (Latin American) list prices on 2026-11-29: $150 per level, $575 for Levels 1–5, $798 for All Access lifetime; all were discounted for Black Friday. Subscription prices not verified — check before buying.',
     },
     fetchedAt: '2026-08-08',
+    pricingCheckedAt: '2026-11-29',
     sourceUrl: 'https://www.pimsleur.com/affiliates',
   },
   {
     slug: 'italki',
     name: 'italki',
     network: 'direct / cj',
-    commission: { type: 'cpa', amountUsd: 18 },
+    commission: {
+      type: 'cpa',
+      amountUsd: 10,
+      note: 'italki.com/affiliate-program on 2026-11-29 (page last updated 2026-10-21): at least $10 for every new student who completes a purchase. Was $18 when first recorded. Cookie window not stated.',
+    },
     cookieDays: 45,
     recurringCommission: false,
     approvalRequired: false,
@@ -247,8 +277,13 @@ export const MERCHANTS: Merchant[] = [
     ],
     methods: ['tutor'],
     supportsUpTo: 'C2',
-    pricing: { model: 'per-lesson', approxMonthlyUsd: 60 },
-    fetchedAt: '2026-08-07',
+    pricing: {
+      model: 'per-lesson',
+      approxMonthlyUsd: 43,
+      note: 'Tutors set their own rates. The first 20 Spanish tutors on italki.com/en/teachers/spanish on 2026-11-29 listed $5–$19.95 an hour, median $10 — a sample of one page, not a figure italki publishes. The monthly figure is one lesson a week at that median (4.33 × $10), the same cadence used for Preply. It was $60 when first recorded.',
+    },
+    fetchedAt: '2026-11-29',
+    pricingCheckedAt: '2026-11-29',
     sourceUrl:
       'https://www.talkio.ai/blog/language-learning-affiliate-programs-the-honest-guide-for-content-creators-2026',
   },
@@ -275,8 +310,13 @@ export const MERCHANTS: Merchant[] = [
     ],
     methods: ['tutor'],
     supportsUpTo: 'C2',
-    pricing: { model: 'per-lesson', approxMonthlyUsd: 40 },
+    pricing: {
+      model: 'per-lesson',
+      approxMonthlyUsd: 74,
+      note: 'Billed every 28 days for a weekly plan of 1–5 hours (preply.com/en/how-it-works, 2026-11-29). Spanish classes start from $3 with an average of $17 (preply.com/en/online/spanish-tutors). The figure is the smallest plan, one lesson a week at the average (4.33 × $17), the same cadence used for italki: about $68 per 28 days, $74 a month. Preply does not say how long its average class is; italki rates are per hour. It was $40 when first recorded, before Preply moved to recurring plans.',
+    },
     fetchedAt: '2026-08-07',
+    pricingCheckedAt: '2026-11-29',
     sourceUrl: 'https://affiliateprogramsguru.com/programs/preply-affiliate-program/',
   },
 
@@ -304,7 +344,7 @@ export const MERCHANTS: Merchant[] = [
     methods: ['structured-self-study', 'app-only'],
     supportsUpTo: 'C2',
     pricing: { model: 'free' },
-    fetchedAt: '2026-08-07',
+    fetchedAt: '2026-11-29',
     sourceUrl: 'https://apps.ankiweb.net/',
   },
   {
@@ -325,7 +365,7 @@ export const MERCHANTS: Merchant[] = [
     methods: ['structured-self-study', 'immersion'],
     supportsUpTo: 'C1',
     pricing: { model: 'free' },
-    fetchedAt: '2026-08-07',
+    fetchedAt: '2026-11-29',
     sourceUrl: 'https://www.languagereactor.com/',
   },
 ];
@@ -350,7 +390,18 @@ export function launchableMerchants(): Merchant[] {
   return MERCHANTS.filter((m) => !m.approvalRequired);
 }
 
-/** Days since `fetchedAt`, for the staleness check in tests and in the UI. */
+/** The date the reader-facing price was last checked. */
+export function pricingCheckedOn(merchant: Merchant): string {
+  return merchant.pricingCheckedAt ?? merchant.fetchedAt;
+}
+
+/** Days since the price was checked — what the reader-facing staleness warning uses. */
+export function daysSincePriceCheck(merchant: Merchant, now: Date): number {
+  const checked = new Date(`${pricingCheckedOn(merchant)}T00:00:00Z`).getTime();
+  return Math.floor((now.getTime() - checked) / 86_400_000);
+}
+
+/** Days since `fetchedAt` (commission terms). */
 export function daysSinceFetched(merchant: Merchant, now: Date): number {
   const fetched = new Date(`${merchant.fetchedAt}T00:00:00Z`).getTime();
   return Math.floor((now.getTime() - fetched) / 86_400_000);

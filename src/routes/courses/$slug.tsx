@@ -12,11 +12,12 @@ import { envConfigs } from '@/config';
 import { absoluteUrl, ogImageUrl, canonicalUrl } from '@/lib/urls';
 import { Link } from '@/core/i18n/navigation';
 import {
-  STALE_AFTER_DAYS,
-  daysSinceFetched,
+  daysSincePriceCheck,
   describePrice,
   getMerchant,
   type Merchant,
+  pricingCheckedOn,
+  STALE_AFTER_DAYS,
 } from '@/data/merchants';
 import { getMethodProfile } from '@/lib/fsi';
 import { getLocale } from '@/paraglide/runtime.js';
@@ -96,7 +97,7 @@ function CoursePage() {
               )}
             </Row>
             <Row label="Last checked">
-              {merchant.fetchedAt}
+              {pricingCheckedOn(merchant)}
               {stale && (
                 <span className="ml-2 text-foreground">
                   — over {STALE_AFTER_DAYS} days ago, treat with caution
@@ -172,7 +173,7 @@ export const Route = createFileRoute('/courses/$slug')({
       profile: (deps.p ?? '').slice(0, 200),
       // Commercial terms expire. Say so on the page rather than quietly
       // serving a number that stopped being true three months ago.
-      stale: daysSinceFetched(merchant, new Date()) > STALE_AFTER_DAYS,
+      stale: daysSincePriceCheck(merchant, new Date()) > STALE_AFTER_DAYS,
     };
   },
   head: ({ loaderData }) => {

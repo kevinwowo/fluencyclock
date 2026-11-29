@@ -1,6 +1,10 @@
 import { Link } from '@/core/i18n/navigation';
 import { LanguagePageLink } from '@/components/language-page-link';
-import { describePrice, type Merchant } from '@/data/merchants';
+import {
+  describePrice,
+  type Merchant,
+  pricingCheckedOn,
+} from '@/data/merchants';
 import { cefrRank, estimate, getMethodProfile } from '@/lib/fsi';
 
 /**
@@ -162,7 +166,7 @@ export function ComparisonAnalysis({ a, b }: { a: Merchant; b: Merchant }) {
           })}
         </ul>
         <p className="mt-4 text-sm text-muted-foreground">
-          Prices were checked on {a.fetchedAt} and {b.fetchedAt} and go stale;
+          Prices were checked on {pricingCheckedOn(a)} and {pricingCheckedOn(b)} and go stale;
           confirm on each merchant's own site before paying. A one-off and a
           subscription are also not comparable as headline prices —{' '}
           <Link

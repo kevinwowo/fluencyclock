@@ -1,11 +1,12 @@
 import { Link } from '@/core/i18n/navigation';
 import { LanguagePageLink } from '@/components/language-page-link';
 import {
-  ONE_OFF_AMORTISATION_MONTHS,
   describePrice,
   listMerchants,
-  monthlyEquivalentUsd,
   type Merchant,
+  monthlyEquivalentUsd,
+  ONE_OFF_AMORTISATION_MONTHS,
+  pricingCheckedOn,
 } from '@/data/merchants';
 import {
   cefrRank,
@@ -204,7 +205,7 @@ export function MerchantAnalysis({ merchant }: { merchant: Merchant }) {
           </li>
           <li>
             <strong className="text-foreground">Prices change.</strong> Ours
-            was checked on {merchant.fetchedAt} and is recorded with that date
+            was checked on {pricingCheckedOn(merchant)} and is recorded with that date
             precisely so you can distrust it once it ages. Confirm on their
             site before paying.
           </li>
